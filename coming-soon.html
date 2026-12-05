@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="My ANJEM sedang bersiap. Antar jemput yang lebih dekat, nyaman, dan menyenangkan segera hadir.">
+  <meta property="og:title" content="My ANJEM — Segera Hadir">
+  <meta property="og:description" content="Satu perjalanan kecil menuju pengalaman antar jemput yang lebih menyenangkan.">
+  <meta property="og:type" content="website">
+  <title>My ANJEM — Segera Hadir!</title>
+  <link rel="icon" type="image/png" href="./logo.png.png">
+  <link rel="apple-touch-icon" href="./logo.png.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light;
+      --pink:#e83e8c;--pink-dark:#c92d75;--pink-deep:#a92562;--pink-soft:#fff0f6;--pink-pale:#fff8fb;
+      --ink:#302633;--muted:#827782;--line:#f0e5ec;--surface:rgba(255,255,255,.88);--bg:#fff9fc;
+      --lav:#f2edff;--lav-ink:#7963b3;--mint:#e9f8f1;--mint-ink:#39866b;--yellow:#fff5d9;--yellow-ink:#a77722;
+      --shadow:0 18px 55px rgba(111,53,87,.09);--shadow-soft:0 8px 25px rgba(111,53,87,.07);
+      --radius:26px;--max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body::before,body::after{content:"";position:fixed;z-index:-2;pointer-events:none;filter:blur(2px);border-radius:50%}
+    body::before{width:520px;height:520px;top:-235px;right:-170px;background:radial-gradient(circle,rgba(255,190,220,.32),rgba(255,190,220,0) 70%)}
+    body::after{width:560px;height:560px;bottom:-320px;left:-230px;background:radial-gradient(circle,rgba(216,203,255,.34),rgba(216,203,255,0) 70%)}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid rgba(232,62,140,.38);outline-offset:3px}
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#fff;border-radius:10px;color:var(--pink-dark);font-weight:900;box-shadow:var(--shadow)}.skip-link:focus{top:12px}
+    .shell{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .site-header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:5;animation:dropIn .65s cubic-bezier(.2,.8,.2,1) both}
+    .brand{display:inline-flex;align-items:center;gap:11px;min-width:0}.brand img{width:52px;height:52px;object-fit:contain;display:block}.brand-copy{display:grid;line-height:1.1}.brand-copy strong{font-size:20px;letter-spacing:-.7px;font-weight:1000}.brand-copy small{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-top:4px}
+    .header-right{display:flex;align-items:center;gap:10px}.live-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #f5d9e7;background:rgba(255,255,255,.8);border-radius:99px;padding:8px 13px;color:var(--pink-dark);font-size:11px;letter-spacing:.35px;font-weight:1000;text-transform:uppercase;box-shadow:0 4px 15px rgba(201,45,117,.05)}.live-dot{width:7px;height:7px;border-radius:50%;background:#39ba80;box-shadow:0 0 0 4px rgba(57,186,128,.13);animation:pulse 1.8s ease-in-out infinite}
+    .theme-toggle{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#766a76;display:grid;place-items:center;transition:transform .2s,background .2s}.theme-toggle:hover{transform:rotate(-12deg) scale(1.05);background:var(--pink-soft)}.theme-toggle svg{width:18px;height:18px}
+    main{padding-bottom:58px}.hero{min-height:590px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(390px,.97fr);align-items:center;gap:36px;padding:46px 0 70px;position:relative}
+    .hero-copy{position:relative;z-index:2;animation:riseIn .8s .08s cubic-bezier(.2,.8,.2,1) both}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #f4d5e4;background:rgba(255,255,255,.78);border-radius:99px;color:var(--pink-dark);font-size:11px;font-weight:1000;letter-spacing:.65px;text-transform:uppercase}.eyebrow .spark{font-size:15px;animation:twinkle 2.2s ease-in-out infinite}
+    h1{font-size:clamp(46px,6.1vw,76px);line-height:.99;letter-spacing:-3.6px;margin:22px 0 19px;font-weight:1000;max-width:640px}h1 .pink-word{color:var(--pink);position:relative;display:inline-block}h1 .pink-word::after{content:"";position:absolute;left:2px;right:5px;bottom:1px;height:9px;background:#ffd2e5;border-radius:99px;z-index:-1;transform:rotate(-1.5deg)}
+    .hero-description{max-width:540px;color:#766c78;font-size:17px;font-weight:600;line-height:1.75;margin:0}.hero-description strong{color:#4b3c4b;font-weight:900}
+    .hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:28px}.btn{min-height:49px;border:1px solid transparent;border-radius:15px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:1000;letter-spacing:.05px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(0) scale(.98)}.btn-primary{background:var(--pink);color:#fff;box-shadow:0 9px 22px rgba(232,62,140,.22)}.btn-primary:hover{background:var(--pink-dark);box-shadow:0 12px 27px rgba(232,62,140,.3)}.btn-quiet{background:rgba(255,255,255,.84);color:#665765;border-color:#efe3eb;box-shadow:0 5px 16px rgba(50,25,43,.035)}.btn-quiet:hover{border-color:#efb7d1;background:#fff}
+    .button-icon{width:19px;height:19px;display:block}.tiny-note{font-size:11px;color:#9a8d99;font-weight:800;margin-top:14px;display:flex;align-items:center;gap:7px}.tiny-note span{color:#f1a4c7;font-size:14px}
+    .hero-art{position:relative;min-height:490px;display:grid;place-items:center;isolation:isolate;animation:riseIn .9s .18s cubic-bezier(.2,.8,.2,1) both}.art-halo{position:absolute;width:min(100%,490px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 47%,#fff 0 34%,#fff0f6 35% 61%,rgba(255,240,246,.28) 62% 72%,transparent 73%);z-index:-3}.art-orbit{position:absolute;width:min(91%,445px);aspect-ratio:1;border:1px dashed #efc9db;border-radius:50%;animation:orbit 34s linear infinite;z-index:-2}.art-orbit::before,.art-orbit::after{content:"✦";position:absolute;color:#e98ab5;font-size:20px}.art-orbit::before{top:13%;right:11%}.art-orbit::after{bottom:10%;left:9%;font-size:14px;color:#b7a4e4}
+    .cloud{position:absolute;width:72px;height:26px;border-radius:30px;background:#fff;box-shadow:0 8px 23px rgba(156,105,132,.08);opacity:.9}.cloud::before,.cloud::after{content:"";position:absolute;bottom:5px;background:inherit;border-radius:50%}.cloud::before{width:29px;height:29px;left:12px}.cloud::after{width:39px;height:39px;right:11px;bottom:2px}.cloud-one{top:11%;left:1%;transform:scale(.72);animation:cloudDrift 6s ease-in-out infinite}.cloud-two{right:-1%;bottom:18%;transform:scale(.9);animation:cloudDrift 7s -2s ease-in-out infinite}.cloud-three{top:22%;right:3%;transform:scale(.48);animation:cloudDrift 8s -1s ease-in-out infinite}
+    .floating-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 13px;background:rgba(255,255,255,.92);border:1px solid rgba(242,220,232,.9);border-radius:15px;box-shadow:var(--shadow-soft);font-size:11px;font-weight:1000;color:#625361;backdrop-filter:blur(10px);animation:float 4.5s ease-in-out infinite}.floating-chip .chip-emoji{font-size:19px}.chip-top{top:13%;left:0;transform:rotate(-5deg)}.chip-bottom{right:0;bottom:13%;transform:rotate(4deg);animation-delay:-2s}.speech{position:absolute;top:7%;right:6%;z-index:3;background:white;padding:11px 15px;border-radius:15px 15px 3px 15px;box-shadow:var(--shadow-soft);font-size:12px;font-weight:1000;color:var(--pink-dark);transform:rotate(5deg);animation:float 3.6s -1s ease-in-out infinite}.speech::after{content:"";position:absolute;right:12px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);z-index:-1}
+    .scooter-stage{width:min(100%,470px);position:relative;z-index:1;filter:drop-shadow(0 20px 23px rgba(163,81,124,.11))}.scooter-svg{width:100%;height:auto;overflow:visible}.scooter-move{transform-origin:center;animation:scooterBob 2.8s ease-in-out infinite}.wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin 2.4s linear infinite}.headlight{animation:headlightPulse 2s ease-in-out infinite}.road-dash{animation:roadMove 1.5s linear infinite}.sparkle-float{animation:twinkle 2.1s ease-in-out infinite;transform-origin:center}.scooter-stage.honk .scooter-move{animation:honkShake .5s ease-in-out}.scooter-stage.honk .headlight{animation:headlightFlash .18s ease-in-out 4}
+    .art-caption{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:10px;color:#a294a2;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap}
+    .section-kicker{font-size:10px;color:var(--pink-dark);font-weight:1000;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}.section-heading{font-size:clamp(27px,3vw,36px);line-height:1.13;letter-spacing:-1.3px;margin:0;font-weight:1000}.section-lead{color:var(--muted);font-size:14px;max-width:590px;margin:10px auto 0;font-weight:600;line-height:1.7}.features-section{text-align:center;padding:25px 0 64px}.features-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;text-align:left}.feature-card{border:1px solid var(--line);background:rgba(255,255,255,.82);border-radius:21px;padding:19px;min-height:195px;box-shadow:0 5px 17px rgba(51,30,46,.025);position:relative;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;opacity:0;transform:translateY(15px)}.feature-card.revealed{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}.feature-card:hover{transform:translateY(-5px);border-color:#ebc0d5;box-shadow:var(--shadow-soft)}.feature-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;font-size:24px;margin-bottom:17px}.feature-card:nth-child(1) .feature-icon{background:#fff0f6}.feature-card:nth-child(2) .feature-icon{background:var(--lav)}.feature-card:nth-child(3) .feature-icon{background:var(--mint)}.feature-card:nth-child(4) .feature-icon{background:var(--yellow)}.feature-card h3{font-size:15px;margin:0 0 7px;font-weight:1000;letter-spacing:-.25px}.feature-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;font-weight:600}.feature-detail{margin-top:13px;border:0;padding:0;background:none;color:var(--pink-dark);font-size:11px;font-weight:1000;display:inline-flex;gap:5px;align-items:center}.feature-detail:hover{text-decoration:underline}
+    .play-section{padding:4px 0 64px}.play-card{border-radius:30px;padding:30px 34px;background:linear-gradient(112deg,#fff0f6 0%,#fff 53%,#f3efff 100%);border:1px solid #f2dfeb;box-shadow:var(--shadow-soft);display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;position:relative;overflow:hidden}.play-card::after{content:"✦";position:absolute;right:28%;top:-35px;font-size:130px;line-height:1;color:rgba(232,62,140,.05);transform:rotate(12deg);pointer-events:none}.play-copy{position:relative;z-index:1}.play-copy h2{font-size:23px;letter-spacing:-.8px;margin:0 0 5px;font-weight:1000}.play-copy p{font-size:12px;color:#847783;font-weight:700;margin:0}.star-game{display:flex;align-items:center;gap:9px;position:relative;z-index:1}.star-count{min-width:75px;text-align:center;color:#8a7488;font-size:11px;font-weight:1000}.star-count strong{display:block;color:var(--pink-dark);font-size:22px;line-height:1.1}.star-button{width:61px;height:61px;border:0;border-radius:20px;background:#fff;box-shadow:0 7px 18px rgba(100,57,86,.1);font-size:30px;transition:transform .18s,box-shadow .18s}.star-button:hover{transform:rotate(-9deg) scale(1.08);box-shadow:0 10px 23px rgba(100,57,86,.14)}.star-button:active{transform:scale(.9)}.star-button.pop{animation:starPop .45s ease}.game-message{position:absolute;right:32px;bottom:8px;font-size:10px;font-weight:900;color:var(--pink-dark);opacity:0;transform:translateY(5px);transition:.2s}.game-message.show{opacity:1;transform:translateY(0)}
+    .mood-section{padding:0 0 64px}.mood-panel{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:25px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 6px 22px rgba(50,30,44,.03)}.mood-copy h2{font-size:20px;letter-spacing:-.5px;margin:0 0 3px;font-weight:1000}.mood-copy p{font-size:12px;color:var(--muted);font-weight:700;margin:0}.mood-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.mood-choice{width:49px;height:49px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:24px;transition:transform .17s,border-color .17s,background .17s}.mood-choice:hover{transform:translateY(-4px) rotate(-4deg);border-color:#efbad3}.mood-choice[aria-pressed="true"]{background:var(--pink-soft);border-color:#e9a1c4;box-shadow:0 0 0 3px rgba(232,62,140,.08)}.mood-response{display:block;min-height:19px;margin-top:10px;color:var(--pink-dark);font-size:11px;font-weight:900}
+    .bottom-note{padding:0 0 45px;text-align:center}.bottom-note p{font-size:13px;color:#8d818d;font-weight:800;margin:0}.bottom-note strong{color:var(--pink-dark)}.bottom-heart{display:inline-block;color:var(--pink);animation:heartBeat 1.7s ease-in-out infinite}
+    .site-footer{border-top:1px solid #f0e5ec;padding:21px 0 calc(25px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9a8e99;font-size:11px;font-weight:800}.footer-brand{display:flex;align-items:center;gap:7px}.footer-brand img{width:24px;height:24px;object-fit:contain}.footer-note{display:flex;align-items:center;gap:6px}
+    .toast{position:fixed;left:50%;bottom:25px;z-index:30;max-width:calc(100% - 30px);padding:12px 16px;border:1px solid #f3d6e5;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 12px 36px rgba(77,37,65,.14);color:#5d465a;font-size:12px;font-weight:900;display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transform:translate(-50%,18px) scale(.97);transition:opacity .25s,transform .25s}.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}.toast .toast-emoji{font-size:19px}
+    .modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(42,25,39,.36);backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.modal-backdrop.open{opacity:1;visibility:visible}.feature-modal{width:min(430px,100%);background:#fff;border:1px solid #f3e4ec;border-radius:25px;padding:26px;box-shadow:0 24px 70px rgba(49,24,43,.22);transform:translateY(15px) scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1);position:relative}.modal-backdrop.open .feature-modal{transform:translateY(0) scale(1)}.modal-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#817482;font-size:19px;display:grid;place-items:center}.modal-emoji{width:58px;height:58px;background:var(--pink-soft);border-radius:18px;display:grid;place-items:center;font-size:29px;margin-bottom:14px}.feature-modal h3{margin:0 32px 8px 0;font-size:22px;letter-spacing:-.7px}.feature-modal p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;font-weight:600}.modal-foot{margin-top:19px;padding-top:14px;border-top:1px solid var(--line);color:#a0919f;font-size:10px;font-weight:900}
+    body.night{color-scheme:dark;--ink:#f5edf4;--muted:#bcafbc;--line:#483747;--surface:rgba(43,32,46,.9);--bg:#211923;--pink-soft:#4a283d;--pink-pale:#2c202c;--shadow:0 18px 55px rgba(0,0,0,.24);background:var(--bg)}body.night::before{opacity:.22}body.night::after{opacity:.18}body.night .site-header,body.night .feature-card,body.night .mood-panel,body.night .play-card,body.night .floating-chip,body.night .speech,body.night .live-pill,body.night .btn-quiet,body.night .theme-toggle,body.night .toast{background:#302432;color:#f3eaf2;border-color:#4b394a}body.night .brand-copy small,body.night .hero-description,body.night .section-lead,body.night .feature-card p,body.night .mood-copy p,body.night .play-copy p,body.night .bottom-note p,body.night .site-footer{color:#c0b1bf}body.night .hero-description strong,body.night .feature-card h3,body.night .mood-copy h2,body.night .play-copy h2{color:#fff}body.night .eyebrow{background:#3b2636;border-color:#634057}body.night h1 .pink-word::after{background:#60364d}body.night .art-halo{background:radial-gradient(circle at 50% 47%,#302432 0 34%,#3c2938 35% 61%,rgba(60,41,56,.28) 62% 72%,transparent 73%)}body.night .art-orbit{border-color:#644257}body.night .cloud{background:#49364a}body.night .play-card{background:linear-gradient(112deg,#382536,#302432 53%,#31283f)}body.night .star-button,body.night .mood-choice{background:#3b2d3c;border-color:#584557}body.night .feature-modal{background:#302432;color:#fff;border-color:#564255}body.night .modal-close{background:#3b2d3c;color:#eee;border-color:#59475a}body.night .site-footer{border-color:#493948}body.night .theme-toggle:hover{background:#4a3043}
+    .js-ready .hero-copy,.js-ready .hero-art{will-change:transform,opacity}.is-leaving{opacity:0!important;transform:translateY(8px) scale(.99)!important;transition:opacity .18s ease,transform .18s ease!important;pointer-events:none}
+    @keyframes dropIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(57,186,128,.12)}50%{box-shadow:0 0 0 7px rgba(57,186,128,0)}}
+    @keyframes twinkle{0%,100%{opacity:.65;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes cloudDrift{0%,100%{translate:0 0}50%{translate:14px -7px}}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+    @keyframes scooterBob{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-7px) rotate(.3deg)}}
+    @keyframes wheelSpin{to{transform:rotate(360deg)}}
+    @keyframes headlightPulse{0%,100%{opacity:.45}50%{opacity:1}}
+    @keyframes headlightFlash{50%{opacity:.15}}
+    @keyframes roadMove{to{stroke-dashoffset:-38}}
+    @keyframes honkShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+    @keyframes starPop{0%{transform:scale(.8) rotate(-15deg)}55%{transform:scale(1.2) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+    @keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
+    @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:12px;min-height:540px}.hero-art{min-height:420px}.features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.floating-chip{font-size:10px}.chip-top{left:-3%}.chip-bottom{right:-2%}}
+    @media(max-width:680px){.shell{width:min(100% - 30px,var(--max))}.site-header{height:70px}.brand img{width:45px;height:45px}.brand-copy strong{font-size:18px}.live-pill{font-size:9px;padding:7px 10px}.theme-toggle{width:36px;height:36px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:35px 0 40px;min-height:0}.hero-copy{order:1}.hero-art{order:2;min-height:365px;margin:7px 0 0}.hero h1{font-size:clamp(44px,12vw,61px);letter-spacing:-2.7px;margin:18px 0 14px;max-width:550px}.hero-description{font-size:14px;line-height:1.75}.hero-actions{margin-top:22px}.btn{min-height:46px;padding:11px 14px;font-size:12px}.tiny-note{margin-top:11px}.art-halo{width:min(100%,365px)}.art-orbit{width:min(90%,335px)}.scooter-stage{width:min(100%,380px)}.cloud-one{left:2%;top:8%}.cloud-two{right:0;bottom:17%}.chip-top{left:0;top:11%}.chip-bottom{right:0;bottom:11%}.speech{right:5%;top:4%;font-size:10px}.art-caption{font-size:9px;bottom:0}.features-section{padding:15px 0 47px}.section-heading{font-size:29px}.section-lead{font-size:12px}.features-grid{gap:10px;margin-top:23px}.feature-card{padding:15px;min-height:186px;border-radius:17px}.feature-icon{width:42px;height:42px;font-size:21px;margin-bottom:13px}.feature-card h3{font-size:13px}.feature-card p{font-size:11px}.feature-detail{font-size:10px}.play-section{padding-bottom:48px}.play-card{grid-template-columns:1fr;padding:22px;border-radius:23px;gap:15px}.play-copy h2{font-size:20px}.star-game{justify-content:flex-start}.star-button{width:53px;height:53px;border-radius:17px}.game-message{right:18px;bottom:8px}.mood-section{padding-bottom:48px}.mood-panel{align-items:flex-start;flex-direction:column;padding:22px;border-radius:22px;gap:15px}.mood-options{justify-content:flex-start}.mood-choice{width:45px;height:45px}.bottom-note{padding-bottom:33px}.site-footer{align-items:flex-start;flex-direction:column;gap:8px;padding-top:17px}.modal-backdrop{padding:13px}.feature-modal{padding:23px}}
+    @media(max-width:390px){.shell{width:calc(100% - 24px)}.brand{gap:7px}.brand img{width:40px;height:40px}.brand-copy strong{font-size:16px}.brand-copy small{font-size:8px}.live-pill{gap:6px;font-size:8px;padding:6px 8px}.header-right{gap:6px}.hero h1{font-size:43px}.hero-actions{gap:8px}.hero-actions .btn{flex:1 1 auto}.hero-art{min-height:325px}.floating-chip{padding:8px 9px;font-size:9px}.chip-emoji{font-size:15px!important}.features-grid{gap:8px}.feature-card{padding:13px;min-height:183px}.feature-card p{font-size:10px}.mood-options{gap:6px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.feature-card{opacity:1;transform:none}.art-orbit{animation:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header class="site-header shell">
+    <a class="brand" href="/coming-soon" aria-label="My ANJEM — halaman segera hadir">
+      <img src="./logo.png.png" alt="Logo My ANJEM" width="52" height="52">
+      <span class="brand-copy"><strong>My ANJEM</strong><small>Antar jemput jadi dekat</small></span>
+    </a>
+    <div class="header-right">
+      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Sedang disiapkan</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode malam" title="Ganti tema">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero shell" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark" aria-hidden="true">✦</span> A little ride, a big smile</div>
+        <h1 id="heroTitle">Sebentar lagi,<br>kita <span class="pink-word">jalan</span><br>bareng! ✨</h1>
+        <p class="hero-description">Hai, teman perjalanan! <strong>My ANJEM</strong> lagi diracik pelan-pelan supaya nanti setiap perjalanan terasa lebih mudah, nyaman, dan bikin hati tenang.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="honkButton" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
+            Pencet klakson!
+          </button>
+          <a class="btn btn-quiet" href="#fitur">Intip fitur seru <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="tiny-note"><span aria-hidden="true">♡</span> Dibuat dengan perhatian, bukan asal ngebut.</div>
+      </div>
+
+      <div class="hero-art" aria-label="Ilustrasi pengendara My ANJEM di atas skuter">
+        <div class="art-halo"></div><div class="art-orbit"></div>
+        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="cloud cloud-three"></div>
+        <div class="floating-chip chip-top"><span class="chip-emoji">🛵</span><span>Perjalanan makin asyik</span></div>
+        <div class="speech" id="speechBubble">Psst... tungguin ya! 💗</div>
+        <div class="scooter-stage" id="scooterStage">
+          <svg class="scooter-svg" viewBox="0 0 560 430" role="img" aria-labelledby="scooterTitle scooterDesc">
+            <title id="scooterTitle">Maskot skuter My ANJEM</title><desc id="scooterDesc">Pengendara bers helm pink sedang mengendarai skuter pink dengan ekspresi ceria.</desc>
+            <defs>
+              <linearGradient id="bodyPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff82b8"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
+              <linearGradient id="deepPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e83e8c"/><stop offset="1" stop-color="#bd286f"/></linearGradient>
+              <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb0d0"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <ellipse cx="286" cy="361" rx="185" ry="18" fill="#dca9c3" opacity=".24" filter="url(#softShadow)"/>
+            <g class="sparkle-float" fill="#f1a0c4"><path d="M83 140l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M465 184l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+            <g fill="none" stroke="#edbfd5" stroke-width="4" stroke-linecap="round" opacity=".7"><path class="road-dash" d="M66 338h55m21 0h36m266 0h39m-12 14h31" stroke-dasharray="17 13"/></g>
+            <g class="scooter-move">
+              <!-- rider legs and shoes -->
+              <path d="M273 226c-5 31-13 52-37 73l-14 17c-6 8 2 16 12 12l43-17 27-59z" fill="#5a3d59"/>
+              <path d="M311 230c10 31 32 49 58 65l13 18c4 8-4 15-13 11l-50-15-37-54z" fill="#6e4a69"/>
+              <path d="M213 324c-16 2-25 8-29 17-3 7 4 12 16 11l39-5 8-14z" fill="#fff"/>
+              <path d="M367 310c15 1 25 7 30 16 4 7-2 13-14 12l-38-4-10-14z" fill="#fff"/>
+              <!-- body -->
+              <path d="M247 148c-18 10-27 34-22 61l11 43c3 13 16 22 31 21l58-2c17-1 28-15 23-31l-15-51c-6-25-26-43-50-46z" fill="#fff" stroke="#f2c8dc" stroke-width="4"/>
+              <path d="M253 155c-13 15-15 35-9 56l13 42c3 9 12 15 22 15l40-3c13-1 20-12 16-24l-13-47c-7-25-28-42-54-42z" fill="url(#bodyPink)"/>
+              <path d="M270 174c18 13 33 17 51 13" fill="none" stroke="#ffc4dc" stroke-width="6" stroke-linecap="round"/>
+              <path d="M283 202l24 3" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+              <!-- neck -->
+              <path d="M274 137l-1 22c-1 10 8 17 19 15l20-4c9-2 13-11 8-19l-10-20z" fill="#f2b99f"/>
+              <!-- head -->
+              <path d="M263 82c7-23 33-34 58-24 23 9 35 35 28 60-4 16-17 31-33 36l-31 2c-20-10-32-28-30-49z" fill="#f5c3a9"/>
+              <path d="M279 117c6 7 17 11 29 9" stroke="#b86d78" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M286 103c2-3 6-4 9-2m20-3c3-2 7-1 9 2" stroke="#4d3549" stroke-width="4" stroke-linecap="round"/>
+              <path d="M304 110c3 3 6 3 9 0" stroke="#d77f83" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="277" cy="116" r="5" fill="#ed9c9c" opacity=".65"/><circle cx="332" cy="111" r="5" fill="#ed9c9c" opacity=".65"/>
+              <!-- helmet -->
+              <path d="M251 93c-1-30 23-53 52-55 29-2 52 18 57 47l-4 18-16 5c-3-21-19-36-41-35-18 1-30 12-35 29l-12 1z" fill="url(#helmet)" stroke="#d93080" stroke-width="4"/>
+              <path d="M254 94c13-6 28-9 45-9 23 0 42 7 57 19" fill="none" stroke="#ffcae0" stroke-width="6" stroke-linecap="round"/>
+              <path d="M348 100l23 10c5 2 7 8 4 12l-8 7-26-11z" fill="#e83e8c"/>
+              <path d="M267 60c9-12 22-18 38-18" stroke="#ffd8e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <!-- arm and hand -->
+              <path d="M242 170c-19 4-33 23-41 42l-20 13c-7 5-4 15 5 16l23-3c9-1 17-7 21-15l28-29z" fill="#f5c3a9"/>
+              <path d="M340 165c18 7 32 23 37 41l28 11c8 3 8 14 0 18l-18 6c-10 3-20-1-25-10l-35-35z" fill="#f5c3a9"/>
+              <!-- handle bar -->
+              <path d="M166 226l31-15 12 8-17 22-30 1c-8 0-12-11-4-16z" fill="#504052"/>
+              <path d="M370 222l31-15 14 8-14 21-28 2c-9 0-11-12-3-16z" fill="#504052"/>
+              <!-- scooter chassis -->
+              <path d="M176 239c-9 0-17 7-17 16v21c0 9 7 16 16 16h218c13 0 24-10 24-23v-8c0-8-6-14-14-14h-32l-22-22-38 6-26 36H203l-4-20c-2-5-10-8-23-8z" fill="url(#bodyPink)" stroke="#c92d75" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M191 255h58c12 0 21-9 21-21v-7h35l-26 42H204" fill="none" stroke="#ffb4d2" stroke-width="7" stroke-linecap="round"/>
+              <path d="M335 244l25 5 18 24h-66z" fill="#fff" opacity=".9"/>
+              <path d="M348 245l14 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M159 259l-14-4" stroke="#4f4051" stroke-width="6" stroke-linecap="round"/>
+              <path class="headlight" d="M414 248l18 3-4 13-18-3z" fill="#fff4ae"/>
+              <path d="M221 290h141" stroke="#9e245d" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+              <path d="M286 280l-8 37" stroke="#504052" stroke-width="7" stroke-linecap="round"/>
+              <path d="M269 317h33" stroke="#504052" stroke-width="7" stroke-linecap="round"/>
+              <!-- wheels -->
+              <g class="wheel"><circle cx="191" cy="289" r="40" fill="#302633"/><circle cx="191" cy="289" r="29" fill="#fff" stroke="#d5c5d0" stroke-width="5"/><circle cx="191" cy="289" r="10" fill="#e83e8c"/><path d="M191 263v52m-26-26h52m-44-18 36 36m0-36-36 36" stroke="#d8c5d2" stroke-width="4"/></g>
+              <g class="wheel"><circle cx="394" cy="289" r="40" fill="#302633"/><circle cx="394" cy="289" r="29" fill="#fff" stroke="#d5c5d0" stroke-width="5"/><circle cx="394" cy="289" r="10" fill="#e83e8c"/><path d="M394 263v52m-26-26h52m-44-18 36 36m0-36-36 36" stroke="#d8c5d2" stroke-width="4"/></g>
+              <path d="M160 245l-8-6 8-12 11 4" fill="#e83e8c"/>
+            </g>
+            <g class="sparkle-float" fill="#f0bd48"><path d="M433 91l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="118" cy="260" r="5"/></g>
+          </svg>
+        </div>
+        <div class="floating-chip chip-bottom"><span class="chip-emoji">💗</span><span>Pelan-pelan, yang penting nyaman</span></div>
+        <div class="art-caption">Teman perjalananmu sedang pemanasan</div>
+      </div>
+    </section>
+
+    <section class="features-section shell" id="fitur" aria-labelledby="featureTitle">
+      <div class="section-kicker">Yang sedang kami siapkan</div>
+      <h2 class="section-heading" id="featureTitle">Bukan cuma antar-jemput biasa.</h2>
+      <p class="section-lead">Ada beberapa hal kecil yang kami siapkan supaya perjalananmu terasa lebih praktis dan kamu tetap merasa ditemani.</p>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🛵</div><h3>Pesan tanpa ribet</h3><p>Alur pemesanan yang ringkas, jelas, dan mudah dipahami sejak awal.</p><button class="feature-detail" type="button" data-feature="order">Lihat bocorannya <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🪪</div><h3>Kenali drivermu</h3><p>Profil driver dan foto agar kamu tahu siapa teman perjalananmu.</p><button class="feature-detail" type="button" data-feature="driver">Lihat bocorannya <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📍</div><h3>Lacak perjalanan</h3><p>Pantau perjalanan dengan tampilan peta yang mudah dibaca.</p><button class="feature-detail" type="button" data-feature="track">Lihat bocorannya <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">💬</div><h3>Chat lebih dekat</h3><p>Koordinasi dengan driver tanpa harus berpindah aplikasi.</p><button class="feature-detail" type="button" data-feature="chat">Lihat bocorannya <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="play-section shell" aria-label="Mini game kumpulkan bintang">
+      <div class="play-card">
+        <div class="play-copy"><div class="section-kicker">Sambil menunggu...</div><h2>Bantu kami kumpulkan bintang! ⭐</h2><p>Ketuk bintangnya lima kali. Katanya, makin banyak bintang, makin cerah harinya.</p></div>
+        <div class="star-game">
+          <div class="star-count"><strong id="starCount">0 / 5</strong>bintang terkumpul</div>
+          <button class="star-button" id="starButton" type="button" aria-label="Kumpulkan satu bintang">⭐</button>
+        </div>
+        <div class="game-message" id="gameMessage" role="status" aria-live="polite">Yeay! Kamu bawa keberuntungan! ✨</div>
+      </div>
+    </section>
+
+    <section class="mood-section shell" aria-label="Pilih suasana hati">
+      <div class="mood-panel">
+        <div class="mood-copy"><h2>Ngomong-ngomong, kabarmu hari ini gimana?</h2><p>Pilih satu emoji. Kami kirimkan sedikit semangat buatmu. 🌷</p><span class="mood-response" id="moodResponse" role="status" aria-live="polite">Pilih yang paling menggambarkan harimu.</span></div>
+        <div class="mood-options" role="group" aria-label="Pilih suasana hati">
+          <button class="mood-choice" type="button" data-mood="great" aria-label="Senang" aria-pressed="false">😄</button>
+          <button class="mood-choice" type="button" data-mood="okay" aria-label="Baik-baik saja" aria-pressed="false">🙂</button>
+          <button class="mood-choice" type="button" data-mood="tired" aria-label="Lelah" aria-pressed="false">🥱</button>
+          <button class="mood-choice" type="button" data-mood="sad" aria-label="Sedih" aria-pressed="false">🥺</button>
+          <button class="mood-choice" type="button" data-mood="excited" aria-label="Semangat" aria-pressed="false">🤩</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-note shell"><p>Sampai bertemu di perjalanan pertamamu. <span class="bottom-heart" aria-hidden="true">♥</span><br><strong>My ANJEM</strong> — dekat di perjalanan, hangat di hati.</p></div>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-brand"><img src="./logo.png.png" alt="" width="24" height="24"><span>© <span id="yearNow"></span> My ANJEM</span></div>
+    <div class="footer-note">Diracik dengan <span class="bottom-heart" aria-hidden="true">♥</span> dan sedikit gula-gula.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-emoji" id="toastEmoji">📣</span><span id="toastText">Tin-tin! Halo, teman perjalanan!</span></div>
+  <div class="modal-backdrop" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <div class="feature-modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">×</button>
+      <div class="modal-emoji" id="modalEmoji">🛵</div><h3 id="modalTitle">Pesan tanpa ribet</h3><p id="modalText">Kami sedang menyiapkan pengalaman pemesanan yang lebih sederhana.</p><div class="modal-foot">SEDANG DISIAPKAN OLEH TIM MY ANJEM ✦</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add('js-ready');
+      $('#yearNow').textContent = new Date().getFullYear();
+
+      let toastTimer;
+      function showToast(message, emoji = '💗') {
+        $('#toastText').textContent = message;
+        $('#toastEmoji').textContent = emoji;
+        const toast = $('#toast');
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      // Klakson adalah respons visual, tidak memutar audio secara otomatis.
+      $('#honkButton').addEventListener('click', () => {
+        const stage = $('#scooterStage');
+        stage.classList.remove('honk');
+        void stage.offsetWidth;
+        stage.classList.add('honk');
+        $('#speechBubble').textContent = 'Tiin-tiin! Hai kamu! 💗';
+        showToast('Tiin-tiin! Semoga harimu semanis kamu. ✨', '📣');
+        window.setTimeout(() => stage.classList.remove('honk'), 550);
+      });
+
+      // Mode malam tersimpan di perangkat pengguna.
+      const themeButton = $('#themeToggle');
+      const themeIcon = $('#themeIcon');
+      function applyTheme(theme) {
+        const night = theme === 'night';
+        document.body.classList.toggle('night', night);
+        themeButton.setAttribute('aria-label', night ? 'Aktifkan mode terang' : 'Aktifkan mode malam');
+        themeIcon.innerHTML = night
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+          : '<path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/>';
+      }
+      let savedTheme = 'day';
+      try { savedTheme = localStorage.getItem('myanjem-coming-theme') || 'day'; } catch (_) {}
+      applyTheme(savedTheme);
+      themeButton.addEventListener('click', () => {
+        const next = document.body.classList.contains('night') ? 'day' : 'night';
+        applyTheme(next);
+        try { localStorage.setItem('myanjem-coming-theme', next); } catch (_) {}
+        showToast(next === 'night' ? 'Mode malam aktif. Adem seperti jalan sore. 🌙' : 'Mode terang aktif. Semangat pagiii! ☀️', next === 'night' ? '🌙' : '☀️');
+      });
+
+      // Reveal on scroll; cards tetap terlihat bila IntersectionObserver tidak tersedia.
+      const revealCards = $$('.feature-card');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const index = revealCards.indexOf(entry.target);
+              entry.target.style.transitionDelay = `${Math.max(0, index) * 85}ms`;
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealCards.forEach(card => observer.observe(card));
+      } else revealCards.forEach(card => card.classList.add('revealed'));
+
+      // Feature detail modal.
+      const featureDetails = {
+        order: { emoji: '🛵', title: 'Pesan tanpa ribet', text: 'Kami menyiapkan alur pemesanan yang ringkas: isi tujuan, lihat informasi perjalanan, lalu lanjutkan dengan langkah yang jelas. Tidak perlu menebak-nebak tombol berikutnya.' },
+        driver: { emoji: '🪪', title: 'Kenali drivermu', text: 'Profil driver akan membantu pelanggan mengenali teman perjalanannya. Informasi penting dibuat lebih mudah dilihat sebelum dan selama perjalanan.' },
+        track: { emoji: '📍', title: 'Lacak perjalanan', text: 'Tampilan pelacakan dirancang agar posisi dan progres perjalanan lebih mudah dipahami. Semoga menunggu jadi sedikit lebih tenang.' },
+        chat: { emoji: '💬', title: 'Chat lebih dekat', text: 'Koordinasi perjalanan dibuat lebih praktis lewat percakapan di dalam layanan, sehingga informasi penting tidak tercecer.' }
+      };
+      const modal = $('#featureModal');
+      const closeModal = () => {
+        modal.classList.remove('open');
+        window.setTimeout(() => { modal.style.display = 'none'; }, 230);
+      };
+      $$('[data-feature]').forEach(button => button.addEventListener('click', () => {
+        const detail = featureDetails[button.dataset.feature];
+        if (!detail) return;
+        $('#modalEmoji').textContent = detail.emoji;
+        $('#modalTitle').textContent = detail.title;
+        $('#modalText').textContent = detail.text;
+        modal.style.display = 'grid';
+        requestAnimationFrame(() => modal.classList.add('open'));
+        $('#modalClose').focus();
+      }));
+      $('#modalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+      // Mini game: lima ketukan memberi pesan kejutan, tidak mengumpulkan data pribadi.
+      let stars = 0;
+      let gameComplete = false;
+      const starButton = $('#starButton');
+      starButton.addEventListener('click', () => {
+        if (gameComplete) {
+          stars = 0;
+          gameComplete = false;
+          $('#gameMessage').classList.remove('show');
+        }
+        stars = Math.min(5, stars + 1);
+        $('#starCount').textContent = `${stars} / 5`;
+        starButton.classList.remove('pop');
+        void starButton.offsetWidth;
+        starButton.classList.add('pop');
+        if (stars === 5) {
+          gameComplete = true;
+          $('#gameMessage').classList.add('show');
+          showToast('Misi selesai! Kamu resmi pembawa good vibes. 🏆', '⭐');
+          starButton.setAttribute('aria-label', 'Mulai ulang permainan bintang');
+        } else {
+          showToast(`Satu bintang lagi terkumpul. ${5 - stars} lagi menuju kejutan!`, '⭐');
+        }
+      });
+
+      // Mood check-in hanya memberi respons di layar; pilihan tidak dikirim atau disimpan.
+      const moodMessages = {
+        great: 'Wah, ikut senang! Semoga senyummu awet sampai malam. 💗',
+        okay: 'Hari yang biasa juga tetap berarti. Pelan-pelan saja, ya. 🌷',
+        tired: 'Tarik napas sebentar. Kamu boleh istirahat tanpa merasa bersalah. 🫶',
+        sad: 'Semoga ada hal kecil yang membuat harimu terasa lebih ringan. Kamu tidak harus selalu kuat. 🤍',
+        excited: 'Energinya sampai sini! Simpan sedikit semangat itu buat hal-hal baik. ✨'
+      };
+      $$('[data-mood]').forEach(button => button.addEventListener('click', () => {
+        $$('[data-mood]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+        $('#moodResponse').textContent = moodMessages[button.dataset.mood] || 'Terima kasih sudah mampir. 💗';
+      }));
+
+      // Transisi keluar untuk tautan internal, tetap menghormati tab baru dan reduced motion.
+      document.addEventListener('click', event => {
+        const anchor = event.target.closest('a[href]');
+        if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (anchor.target || anchor.hasAttribute('download') || anchor.getAttribute('href').startsWith('#') || reducedMotion) return;
+        let target;
+        try { target = new URL(anchor.href, location.href); } catch (_) { return; }
+        if (target.origin !== location.origin || target.href === location.href) return;
+        event.preventDefault();
+        document.body.classList.add('is-leaving');
+        window.setTimeout(() => location.assign(target.href), 180);
+      }, true);
+    })();
+  </script>
+</body>
+</html>
