@@ -338,7 +338,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <script>
 'use strict';
   // Backend Google Database hanya sebagai API; website tetap di hosting statis.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbyuDsJCdPsN5gg8lEz6f-3ZDEP29vSbslDzFuaxRcccL9ymarNhv2up5oQ3-wAeNfY/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
   const BACKEND_MODE = /^https:\/\//i.test(API_URL) && !API_URL.includes('TEMPEL_URL');
   const $ = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
