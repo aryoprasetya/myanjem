@@ -17,7 +17,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 'use strict';
-const API_URL='https://script.google.com/macros/s/AKfycbyuDsJCdPsN5gg8lEz6f-3ZDEP29vSbslDzFuaxRcccL9ymarNhv2up5oQ3-wAeNfY/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0),phoneClean=s=>{let p=String(s||'').trim().replace(/[^0-9+]/g,'');if(p.startsWith('+62'))p='0'+p.slice(3);else if(p.startsWith('62'))p='0'+p.slice(2);else if(/^8\d{8,12}$/.test(p))p='0'+p;return p};
 const flow=['REQUESTED','ACCEPTED','ARRIVED','ON_TRIP','COMPLETED'];const labels={REQUESTED:'Mencari driver',ACCEPTED:'Driver menuju lokasi jemput',ARRIVED:'Driver sudah tiba',ON_TRIP:'Dalam perjalanan',COMPLETED:'Perjalanan selesai',CANCELLED:'Pesanan dibatalkan',DECLINED:'Pesanan ditolak',UNPAID:'Belum dibayar',WAITING_CONFIRMATION:'Menunggu verifikasi',PAID:'Lunas',PAID_CASH:'Dibayar tunai',PAY_ON_COMPLETION:'Bayar setelah perjalanan'};
 let riderToken=localStorage.getItem('ma2_rider_token')||'',currentOrder=null,lastDriverPoint=null,driverMarker=null,pickupMarker=null,dropoffMarker=null,routeLine=null,map=null,mapOrderId='',pollTimer=null,chatTimer=null,animFrame=0,authPhone='';
