@@ -2,7 +2,7 @@
   "redirects": [
     {
   "source": "/",
-  "destination": "/load",
+  "destination": "/",
   "permanent": false
     },
     {
