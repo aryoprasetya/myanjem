@@ -1,5 +1,5 @@
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const MAX_BYTES = 3 * 1024 * 1024;
+const MAX_BYTES = 6 * 1024 * 1024;
 const FILE_ID_RE = /^[A-Za-z0-9_-]{10,200}$/;
 
 function detectImageType(buffer) {
