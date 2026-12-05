@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-  "source": "/",
-  "destination": "/",
-  "permanent": false
-    },
-    {
       "source": "home.html",
       "destination": "/home",
       "permanent": true
