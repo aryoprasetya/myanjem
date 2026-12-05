@@ -2,46 +2,46 @@
   "redirects": [
     {
   "source": "/",
-  "destination": "/home",
+  "destination": "/load",
   "permanent": false
     },
     {
-      "source": "/myanjem/home.html",
+      "source": "home.html",
       "destination": "/home",
       "permanent": true
     },
     {
-      "source": "/myanjem/driver.html",
+      "source": "/driver.html",
       "destination": "/driver",
       "permanent": true
     },
     {
-      "source": "/myanjem/admin.html",
+      "source": "/admin.html",
       "destination": "/mimin",
       "permanent": true
     },
     {
-      "source": "/myanjem/about.html",
+      "source": "/about.html",
       "destination": "/about",
       "permanent": true
     },
     {
-      "source": "/myanjem/pesan.html",
+      "source": "/pesan.html",
       "destination": "/order",
       "permanent": true
     },
     {
-      "source": "/myanjem/lacak.html",
+      "source": "/lacak.html",
       "destination": "/track",
       "permanent": true
     },
     {
-      "source": "/myanjem/mentalhealth.html",
+      "source": "/mentalhealth.html",
       "destination": "/mentalhealth",
       "permanent": true
     },
     {
-      "source": "/myanjem/akun.html",
+      "source": "/akun.html",
       "destination": "/account",
       "permanent": true
     }
@@ -49,35 +49,35 @@
   "rewrites": [
     {
       "source": "/home",
-      "destination": "/myanjem/home.html"
+      "destination": "/home.html"
     },
     {
       "source": "/driver",
-      "destination": "/myanjem/driver.html"
+      "destination": "/driver.html"
     },
     {
       "source": "/mimin",
-      "destination": "/myanjem/admin.html"
+      "destination": "/admin.html"
     },
     {
       "source": "/about",
-      "destination": "/myanjem/about.html"
+      "destination": "/about.html"
     },
     {
       "source": "/order",
-      "destination": "/myanjem/pesan.html"
+      "destination": "/pesan.html"
     },
     {
       "source": "/track",
-      "destination": "/myanjem/lacak.html"
+      "destination": "/lacak.html"
     },
     {
       "source": "/mentalhealth",
-      "destination": "/myanjem/mentalhealth.html"
+      "destination": "/mentalhealth.html"
     },
     {
       "source": "/invoice",
-      "destination": "/myanjem/invoice.html"
+      "destination": "/invoice.html"
     },
     {
       "source": "/account",
