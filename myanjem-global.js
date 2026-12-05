@@ -1,20 +1,10 @@
 (function(){
   'use strict';
 
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzGW_SbJPh6xzeGzonBDIUYEkVcIk1TyWDtcbyXwoYv9Okc47HfZVoVSzzEljQVG_CI/exec';
-  const SEEN_KEY = 'myanjem:popup-ad:shown:v6.7';
-  const CLOSE_DELAY_MS = 20000;
-  const SHOW_DELAY_MS = 900;
-  let modalTimer = null;
-  let countdownTimer = null;
-  let closeEnabled = false;
-  let modal = null;
-  let previousOverflow = '';
-  let activeKeyHandler = null;
-
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  }[ch]));
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
+  const EXPECTED_BACKEND_VERSION = '6.8.0';
+  const ROTATE_MS = 8000;
+  let bannerRoot = null;
 
   function safeUrl(raw, allowPath){
     const value = String(raw || '').trim();
@@ -41,7 +31,7 @@
     } catch (_) { return ''; }
   }
 
-  function rpc(action){
+  function jsonp(action){
     return new Promise((resolve, reject) => {
       const callback = '__ma2_cb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
       const script = document.createElement('script');
@@ -54,7 +44,7 @@
         try { delete window[callback]; } catch (_) { window[callback] = undefined; }
         script.remove();
       };
-      timer = setTimeout(() => { cleanup(); reject(new Error('Endpoint popup tidak merespons dalam 15 detik.')); }, 15000);
+      timer = setTimeout(() => { cleanup(); reject(new Error('Endpoint banner footer tidak merespons dalam 15 detik.')); }, 15000);
       window[callback] = result => { cleanup(); resolve(result); };
       const url = new URL(API_URL);
       url.searchParams.set('ma2', '1');
@@ -62,156 +52,136 @@
       url.searchParams.set('callback', callback);
       url.searchParams.set('_', String(Date.now()));
       script.src = url.toString();
-      script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi endpoint popup My ANJEM.')); };
+      script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi endpoint banner My ANJEM.')); };
       document.head.appendChild(script);
     });
   }
 
-  function storageGet(){
-    try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (_) { return false; }
-  }
-  function storageSet(){
-    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
-  }
-
-  function setCloseState(button, status, count){
-    button.disabled = !closeEnabled;
-    button.setAttribute('aria-label', closeEnabled ? 'Tutup iklan' : 'Tombol tutup tersedia dalam ' + count + ' detik');
-    status.textContent = closeEnabled ? 'Iklan dapat ditutup' : 'Tutup dalam ' + count + ' dtk';
-    if (closeEnabled) status.classList.add('is-ready');
+  function findFooter(){
+    return document.querySelector('footer.site-footer')
+      || document.querySelector('footer.footer')
+      || document.querySelector('footer');
   }
 
-  function closePopup(){
-    if (!modal || !closeEnabled) return;
-    clearInterval(countdownTimer);
-    if (activeKeyHandler) { document.removeEventListener('keydown', activeKeyHandler); activeKeyHandler = null; }
-    modal.classList.add('is-closing');
-    document.body.style.overflow = previousOverflow;
-    const current = modal;
-    modal = null;
-    setTimeout(() => current.remove(), 260);
+  function makeElement(tag, className, text){
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
   }
 
-  function createPopup(items){
-    const overlay = document.createElement('div');
-    overlay.className = 'ma-ad-overlay';
-    overlay.setAttribute('data-ma-ad-popup', 'true');
-    const dialog = document.createElement('section');
-    dialog.className = 'ma-ad-dialog';
-    dialog.setAttribute('role', 'dialog');
-    dialog.setAttribute('aria-modal', 'true');
-    dialog.setAttribute('aria-label', 'Iklan dan informasi My ANJEM');
-    dialog.tabIndex = -1;
+  function createFooterBanner(items){
+    const footer = findFooter();
+    if (!footer || !footer.parentNode || !items.length) return;
 
-    const top = document.createElement('div');
-    top.className = 'ma-ad-topbar';
-    const brand = document.createElement('div');
-    brand.className = 'ma-ad-brand';
-    brand.innerHTML = '<span class="ma-ad-brand-mark">✦</span><span><b>My ANJEM</b><small>PROMO & INFORMASI</small></span>';
-    const closeGroup = document.createElement('div');
-    closeGroup.className = 'ma-ad-close-group';
-    const countdown = document.createElement('span');
-    countdown.className = 'ma-ad-countdown';
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'ma-ad-close';
-    close.disabled = true;
-    close.textContent = '×';
-    close.addEventListener('click', closePopup);
-    closeGroup.append(countdown, close);
-    top.append(brand, closeGroup);
+    const root = makeElement('section', 'myanjem-footer-ads');
+    root.id = 'myanjem-footer-ads';
+    root.setAttribute('aria-label', 'Banner promosi My ANJEM');
 
-    const media = document.createElement('div');
-    media.className = 'ma-ad-media';
-    const footer = document.createElement('div');
-    footer.className = 'ma-ad-footer';
-    const title = document.createElement('div');
-    title.className = 'ma-ad-title';
-    const navigation = document.createElement('div');
-    navigation.className = 'ma-ad-navigation';
-    const prev = document.createElement('button');
-    prev.type = 'button'; prev.className = 'ma-ad-nav'; prev.textContent = '‹'; prev.setAttribute('aria-label','Iklan sebelumnya');
-    const indicator = document.createElement('span'); indicator.className = 'ma-ad-indicator';
-    const next = document.createElement('button');
-    next.type = 'button'; next.className = 'ma-ad-nav'; next.textContent = '›'; next.setAttribute('aria-label','Iklan berikutnya');
-    navigation.append(prev, indicator, next);
-    footer.append(title, navigation);
-    dialog.append(top, media, footer);
-    overlay.append(dialog);
-    document.body.append(overlay);
+    const heading = makeElement('div', 'myanjem-footer-ad-heading');
+    const label = makeElement('span', 'myanjem-footer-ad-label', 'PROMO & INFORMASI');
+    const note = makeElement('span', 'myanjem-footer-ad-note', 'Pilihan penawaran untukmu');
+    heading.append(label, note);
 
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    modal = overlay;
+    const frame = makeElement('div', 'myanjem-footer-ad-frame');
+    const stage = makeElement('div', 'myanjem-footer-ad-stage');
+    const controls = makeElement('div', 'myanjem-footer-ad-controls');
+    const previous = makeElement('button', 'myanjem-footer-ad-arrow is-prev', '‹');
+    previous.type = 'button';
+    previous.setAttribute('aria-label', 'Banner sebelumnya');
+    const next = makeElement('button', 'myanjem-footer-ad-arrow is-next', '›');
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Banner berikutnya');
+    controls.append(previous, next);
+
+    const meta = makeElement('div', 'myanjem-footer-ad-meta');
+    const title = makeElement('div', 'myanjem-footer-ad-title');
+    const dots = makeElement('div', 'myanjem-footer-ad-dots');
+    meta.append(title, dots);
+    frame.append(stage, controls);
+    root.append(heading, frame, meta);
+    footer.parentNode.insertBefore(root, footer);
+    bannerRoot = root;
 
     let index = 0;
-    function renderSlide(){
+    let timer = null;
+    const dotButtons = items.map((item, i) => {
+      const dot = makeElement('button', 'myanjem-footer-ad-dot');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Tampilkan banner ' + (i + 1));
+      dot.addEventListener('click', () => show(i, true));
+      dots.append(dot);
+      return dot;
+    });
+
+    function stopRotation(){ if (timer) { clearInterval(timer); timer = null; } }
+    function startRotation(){
+      stopRotation();
+      if (items.length < 2 || document.hidden) return;
+      timer = setInterval(() => show((index + 1) % items.length, false), ROTATE_MS);
+    }
+
+    function show(nextIndex, interacted){
+      index = (nextIndex + items.length) % items.length;
       const item = items[index];
       const src = imageUrl(item.imageUrl);
-      media.replaceChildren();
-      const target = safeUrl(item.targetUrl, true);
-      const image = document.createElement('img');
-      image.className = 'ma-ad-image';
+      stage.replaceChildren();
+      const image = makeElement('img', 'myanjem-footer-ad-image');
       image.src = src;
-      image.alt = String(item.altText || item.title || 'Banner My ANJEM');
-      image.loading = 'eager';
+      image.alt = String(item.altText || item.title || 'Banner promosi My ANJEM');
+      image.loading = 'lazy';
       image.decoding = 'async';
       image.addEventListener('error', () => {
-        const fallback = document.createElement('div');
-        fallback.className = 'ma-ad-image-fallback';
-        fallback.textContent = 'Gambar iklan tidak dapat dimuat. Periksa URL gambar di dashboard admin.';
-        media.replaceChildren(fallback);
+        const fallback = makeElement('div', 'myanjem-footer-ad-fallback', 'Banner tidak dapat dimuat. Periksa URL gambar dan izin aksesnya di dashboard admin.');
+        stage.replaceChildren(fallback);
       }, { once: true });
-      if (target){
-        const link = document.createElement('a');
-        link.className = 'ma-ad-image-link';
-        link.href = target;
-        if (/^https:\/\//i.test(target)){ link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-        link.setAttribute('aria-label', 'Buka ' + String(item.title || 'iklan'));
-        link.append(image);
-        media.append(link);
-      } else media.append(image);
-      title.textContent = String(item.title || 'Informasi My ANJEM');
-      indicator.textContent = items.length > 1 ? (index + 1) + ' / ' + items.length : 'IKLAN';
-      prev.hidden = next.hidden = items.length < 2;
-    }
-    prev.addEventListener('click', () => { index = (index - 1 + items.length) % items.length; renderSlide(); });
-    next.addEventListener('click', () => { index = (index + 1) % items.length; renderSlide(); });
-    overlay.addEventListener('click', event => { if (event.target === overlay) closePopup(); });
-    activeKeyHandler = function(event){ if (event.key === 'Escape' && closeEnabled) closePopup(); };
-    document.addEventListener('keydown', activeKeyHandler);
 
-    closeEnabled = false;
-    const deadline = Date.now() + CLOSE_DELAY_MS;
-    function updateCountdown(){
-      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      if (remaining <= 0){
-        closeEnabled = true;
-        setCloseState(close, countdown, 0);
-        clearInterval(countdownTimer);
-        close.focus({ preventScroll: true });
-      } else setCloseState(close, countdown, remaining);
+      const target = safeUrl(item.targetUrl, true);
+      if (target){
+        const link = makeElement('a', 'myanjem-footer-ad-link');
+        link.href = target;
+        link.setAttribute('aria-label', 'Buka ' + String(item.title || 'informasi promosi'));
+        if (/^https:\/\//i.test(target)){ link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        link.append(image);
+        stage.append(link);
+      } else stage.append(image);
+
+      title.textContent = String(item.title || 'Informasi My ANJEM');
+      dotButtons.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+      previous.hidden = next.hidden = items.length < 2;
+      if (interacted) startRotation();
     }
-    updateCountdown();
-    countdownTimer = setInterval(updateCountdown, 250);
-    requestAnimationFrame(() => overlay.classList.add('is-visible'));
+
+    previous.addEventListener('click', () => show(index - 1, true));
+    next.addEventListener('click', () => show(index + 1, true));
+    root.addEventListener('mouseenter', stopRotation);
+    root.addEventListener('mouseleave', startRotation);
+    root.addEventListener('focusin', stopRotation);
+    root.addEventListener('focusout', event => {
+      if (!root.contains(event.relatedTarget)) startRotation();
+    });
+    document.addEventListener('visibilitychange', () => document.hidden ? stopRotation() : startRotation());
+
+    show(0, false);
+    startRotation();
   }
 
-  async function loadPopup(){
-    if (storageGet()) return;
+  async function loadFooterBanners(){
     try {
-      const result = await rpc('bannerPopup');
-      if (!result || result.ok !== true) throw new Error(result && result.message ? result.message : 'Respons endpoint popup tidak valid.');
-      if (String(result.version || '') !== '6.7.0') {
-        throw new Error('Backend belum v6.7.0 (terdeteksi ' + String(result.version || 'tanpa versi') + '). Deploy Code.gs v6.7 dan cek URL /exec.');
+      const result = await jsonp('footerBanners');
+      if (!result || result.ok !== true) throw new Error(result && result.message ? result.message : 'Respons API banner footer tidak valid.');
+      if (String(result.version || '') !== EXPECTED_BACKEND_VERSION) {
+        throw new Error('Backend banner harus versi ' + EXPECTED_BACKEND_VERSION + ' (terdeteksi ' + String(result.version || 'tanpa versi') + ').');
       }
-      const items = (Array.isArray(result.banners) ? result.banners : []).filter(item => imageUrl(item && item.imageUrl));
-      if (!items.length) { storageSet(); return; }
-      storageSet();
-      modalTimer = setTimeout(() => createPopup(items), SHOW_DELAY_MS);
+      const items = (Array.isArray(result.banners) ? result.banners : [])
+        .filter(item => item && imageUrl(item.imageUrl));
+      if (!items.length) return;
+      createFooterBanner(items);
     } catch (error) {
-      // Jangan membuat slot kosong. Log ini hanya untuk diagnosis teknis.
-      console.warn('[MyAnjem popup iklan]', error);
+      console.warn('[MyAnjem banner footer]', error);
     }
   }
 
@@ -229,8 +199,7 @@
     }, true);
   }
 
-  function boot(){ loadPopup(); enablePageTransitions(); }
+  function boot(){ loadFooterBanners(); enablePageTransitions(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
-  window.addEventListener('pagehide', () => { clearTimeout(modalTimer); clearInterval(countdownTimer); });
 })();
