@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const API_URL='https://script.google.com/macros/s/AKfycbxpXUKQeNXD1S4KyOAz2dWJ3YJiIOwiRa9nTWvX9Qi_4bZaxKEFP5AcePxjDyfp_9dh/exec';
+  const API_URL='https://script.google.com/macros/s/AKfycbygYKV7W8f9s0Mql_dr5_VXsq6nw1X_BDBsTI6APD9geNlTuARdZy0zLrhBpCwf3xVQ/exec';
   const SLOT_ID='myanjem-banner-slot';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
