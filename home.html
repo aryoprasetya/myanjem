@@ -341,9 +341,10 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(max-width:640px){.holiday-ticker{width:calc(100% - 24px);margin-top:10px;min-height:39px}.holiday-ticker-track{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.holiday-ticker-track span{animation:none;padding-left:0;white-space:normal}}
 </style>
+  <link rel="stylesheet" href="/myanjem-consistency.css">
 </head>
 <body data-page="home">
-  <header class="app-header"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem beranda"><div class="brand-mark" id="brandMark"><img src="logo.png.png" alt="Logo MyAnjem"></div><div>MyAnjem<small>Your Ride, Your Way</small></div></a><div class="header-actions"><a class="header-link" href="/order"><i class="bx bx-map-pin"></i> Pesan</a><a class="header-link" href="/about"><i class="bx bx-info-circle"></i> Tentang</a><a class="header-link" href="/account"><i class="bx bx-user-circle"></i> Akun</a><div class="header-datetime" aria-label="Waktu Indonesia Barat"><span class="header-clock" id="headerClockTime">--:-- WIB</span><span class="header-date" id="headerClockDate">Memuat tanggal…</span></div></div></div></header>
+  <header class="app-header"><div class="container header-inner"><a aria-label="MyAnjem beranda" class="brand" href="/home"><div class="brand-mark" id="brandMark"><img alt="Logo MyAnjem" src="logo.png.png"/></div><div>MyAnjem<small>Your Ride, Your Way</small></div></a><div class="header-actions"><a class="header-link" href="/order"><i class="bx bx-map-pin"></i> Pesan</a><a class="header-link" href="/track"><i class="bx bx-current-location"></i> Lacak</a><a class="header-link" href="/driver"><i class="bx bx-car"></i> Driver</a><a class="header-link" href="/about"><i class="bx bx-info-circle"></i> Tentang</a><a class="header-link" href="/account"><i class="bx bx-user-circle"></i> Akun</a><div aria-label="Waktu Indonesia Barat" class="header-datetime"><span class="header-clock" id="headerClockTime">--:-- WIB</span><span class="header-date" id="headerClockDate">Memuat tanggal…</span></div></div></div></header>
   
   <div class="holiday-ticker" role="status" aria-live="polite"><span class="holiday-ticker-icon"><i class="bx bx-heart-circle"></i></span><div class="holiday-ticker-track"><span id="holidayTickerText">Selamat datang di Website MyAnjem — semoga harimu menyenangkan!</span></div></div>
   <main>
@@ -379,7 +380,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
       </div></div>
     </section>
   </main>
-  <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class="active"><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/order#track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
+  <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class="active"><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
   <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
   <div id="modalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
   <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
@@ -387,7 +388,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   <script>
 'use strict';
   // Backend Google Database hanya sebagai API; website tetap di hosting statis.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxpXUKQeNXD1S4KyOAz2dWJ3YJiIOwiRa9nTWvX9Qi_4bZaxKEFP5AcePxjDyfp_9dh/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyuDsJCdPsN5gg8lEz6f-3ZDEP29vSbslDzFuaxRcccL9ymarNhv2up5oQ3-wAeNfY/exec';
   const BACKEND_MODE = /^https:\/\//i.test(API_URL) && !API_URL.includes('TEMPEL_URL');
   const $ = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -644,5 +645,6 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 })();
 </script>
 
+<script defer src="/myanjem-global.js"></script>
 </body>
 </html>
