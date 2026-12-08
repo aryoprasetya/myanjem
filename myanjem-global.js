@@ -1,7 +1,7 @@
 (function(){
   'use strict';
 
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxpXUKQeNXD1S4KyOAz2dWJ3YJiIOwiRa9nTWvX9Qi_4bZaxKEFP5AcePxjDyfp_9dh/exec';
   const EXPECTED_BACKEND_VERSION = '6.8.0';
   const ROTATE_MS = 8000;
   let bannerRoot = null;
@@ -31,7 +31,7 @@
     } catch (_) { return ''; }
   }
 
-  function jsonp(action){
+  function jsonp(action, payload){
     return new Promise((resolve, reject) => {
       const callback = '__ma2_cb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
       const script = document.createElement('script');
@@ -47,14 +47,27 @@
       timer = setTimeout(() => { cleanup(); reject(new Error('Endpoint banner footer tidak merespons dalam 15 detik.')); }, 15000);
       window[callback] = result => { cleanup(); resolve(result); };
       const url = new URL(API_URL);
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload || {})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
       url.searchParams.set('ma2', '1');
       url.searchParams.set('action', action);
+      if (encoded) url.searchParams.set('payload', encoded);
       url.searchParams.set('callback', callback);
       url.searchParams.set('_', String(Date.now()));
       script.src = url.toString();
       script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi endpoint banner My ANJEM.')); };
       document.head.appendChild(script);
     });
+  }
+
+  function adsVisitorId(){
+    try { let id=localStorage.getItem('myanjem_ads_visitor_id'); if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'v'+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem('myanjem_ads_visitor_id',id);} return id; }
+    catch(_){ return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2); }
+  }
+  function trackAd(item,eventType){
+    if(!item || !item.bannerId || !navigator.sendBeacon) return;
+    const payload={bannerId:String(item.bannerId),eventType,visitorId:adsVisitorId(),pagePath:location.pathname,referrer:document.referrer||'',userAgent:navigator.userAgent||''};
+    const body=new URLSearchParams({ma2:'1',action:'adsTrackEvent',payload:JSON.stringify(payload)});
+    try { navigator.sendBeacon(API_URL,body); } catch(_){ /* metrik tidak boleh mengganggu navigasi */ }
   }
 
   function findFooter(){
@@ -105,6 +118,26 @@
 
     let index = 0;
     let timer = null;
+    let currentItem = null;
+    let isInView = false;
+    let lastImpressionBanner = '';
+    function recordVisibleImpression(){
+      if(!isInView || !currentItem || !currentItem.bannerId) return;
+      const key=String(currentItem.bannerId);
+      if(key===lastImpressionBanner) return;
+      lastImpressionBanner=key;
+      trackAd(currentItem,'IMPRESSION');
+    }
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.target===root){isInView=entry.isIntersecting && entry.intersectionRatio>=0.5;recordVisibleImpression();}
+        });
+      },{threshold:[0,0.5,1]});
+      observer.observe(root);
+    }else{
+      isInView=true;
+    }
     const dotButtons = items.map((item, i) => {
       const dot = makeElement('button', 'myanjem-footer-ad-dot');
       dot.type = 'button';
@@ -124,6 +157,9 @@
     function show(nextIndex, interacted){
       index = (nextIndex + items.length) % items.length;
       const item = items[index];
+      currentItem=item;
+      lastImpressionBanner='';
+      recordVisibleImpression();
       const src = imageUrl(item.imageUrl);
       stage.replaceChildren();
       const image = makeElement('img', 'myanjem-footer-ad-image');
@@ -142,6 +178,7 @@
         link.href = target;
         link.setAttribute('aria-label', 'Buka ' + String(item.title || 'informasi promosi'));
         if (/^https:\/\//i.test(target)){ link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        link.addEventListener('click', () => trackAd(item,'CLICK'), { passive: true });
         link.append(image);
         stage.append(link);
       } else stage.append(image);
