@@ -57,7 +57,7 @@
 <body>
   <header class="app-header">
     <div class="container header-inner">
-      <a aria-label="MyAnjem beranda" class="brand" href="/home">
+      <a aria-label="MyAnjem beranda" class="brand" href="/">
         <div class="brand-mark"><img alt="Logo MyAnjem" src="/logo.png.png"></div>
         <div>MyAnjem<small>Your Ride, Your Way</small></div>
       </a>
@@ -109,7 +109,7 @@
       var back=document.getElementById('backButton');
       if(back) back.addEventListener('click',function(){
         if(window.history.length>1) window.history.back();
-        else window.location.assign('/home');
+        else window.location.assign('/');
       });
       function updateClock(){
         try{
