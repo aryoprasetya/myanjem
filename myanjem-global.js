@@ -1,7 +1,7 @@
 (function(){
   'use strict';
 
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxpXUKQeNXD1S4KyOAz2dWJ3YJiIOwiRa9nTWvX9Qi_4bZaxKEFP5AcePxjDyfp_9dh/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
   const EXPECTED_BACKEND_VERSION = '6.8.0';
   const ROTATE_MS = 8000;
   let bannerRoot = null;
