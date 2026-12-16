@@ -3,385 +3,563 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fff7fb">
-  <meta name="description" content="My ANJEM sedang bersiap. Antar jemput yang lebih dekat, nyaman, dan menyenangkan segera hadir.">
-  <meta property="og:title" content="My ANJEM — Segera Hadir">
-  <meta property="og:description" content="Satu perjalanan kecil menuju pengalaman antar jemput yang lebih menyenangkan.">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="description" content="My ANJEM adalah konsep layanan antar jemput mahasiswa dan ojek kampus di Semarang. Kenali My ANJEM, jelajahi mini game perjalanan, dan coba tes DISC serta SRQ-20.">
+  <meta name="keywords" content="anjem mahasiswa, anjem Semarang, anjem UNNES, ojek mahasiswa Semarang, ojek kampus, antar jemput mahasiswa, ojek online mahasiswa, My ANJEM">
+  <meta name="author" content="My ANJEM">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="website">
-  <title>My ANJEM — Segera Hadir!</title>
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="My ANJEM">
+  <meta property="og:title" content="My ANJEM — Teman Perjalanan Mahasiswa Semarang">
+  <meta property="og:description" content="Kenalan dengan My ANJEM, konsep layanan antar jemput mahasiswa di Semarang. Mainkan 5 mini game, kenali gaya DISC, dan isi SRQ-20.">
+  <meta property="og:image" content="https://myanjem.my.id/logo.png.png">
+  <meta property="og:url" content="https://myanjem.my.id/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://myanjem.my.id/">
   <link rel="icon" type="image/png" href="./logo.png.png">
   <link rel="apple-touch-icon" href="./logo.png.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <title>My ANJEM — Anjem Mahasiswa & Antar Jemput di Semarang</title>
   <style>
     :root{
       color-scheme:light;
-      --pink:#e83e8c;--pink-dark:#c92d75;--pink-deep:#a92562;--pink-soft:#fff0f6;--pink-pale:#fff8fb;
-      --ink:#302633;--muted:#827782;--line:#f0e5ec;--surface:rgba(255,255,255,.88);--bg:#fff9fc;
-      --lav:#f2edff;--lav-ink:#7963b3;--mint:#e9f8f1;--mint-ink:#39866b;--yellow:#fff5d9;--yellow-ink:#a77722;
-      --shadow:0 18px 55px rgba(111,53,87,.09);--shadow-soft:0 8px 25px rgba(111,53,87,.07);
-      --radius:26px;--max:1160px;
+      --pink:#e83e8c;--pink-dark:#c92d75;--pink-pale:#fff0f6;--pink-line:#f1cddd;
+      --ink:#29232b;--muted:#746b75;--paper:#fffafc;--white:#fff;--line:#eadfe6;
+      --navy:#302b3b;--green:#28795f;--green-pale:#eaf5ef;--yellow:#f4c85b;
+      --radius:18px;--max:1160px;--shadow:0 8px 26px rgba(55,31,47,.07)
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:28px}
-    body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-    body::before,body::after{content:"";position:fixed;z-index:-2;pointer-events:none;filter:blur(2px);border-radius:50%}
-    body::before{width:520px;height:520px;top:-235px;right:-170px;background:radial-gradient(circle,rgba(255,190,220,.32),rgba(255,190,220,0) 70%)}
-    body::after{width:560px;height:560px;bottom:-320px;left:-230px;background:radial-gradient(circle,rgba(216,203,255,.34),rgba(216,203,255,0) 70%)}
-    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid rgba(232,62,140,.38);outline-offset:3px}
-    .skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#fff;border-radius:10px;color:var(--pink-dark);font-weight:900;box-shadow:var(--shadow)}.skip-link:focus{top:12px}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Nunito,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:590px;background:#fff1f6;border-bottom:1px solid #f6e1eb}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed8fba;outline-offset:3px}
     .shell{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
-    .site-header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:5;animation:dropIn .65s cubic-bezier(.2,.8,.2,1) both}
-    .brand{display:inline-flex;align-items:center;gap:11px;min-width:0}.brand img{width:52px;height:52px;object-fit:contain;display:block}.brand-copy{display:grid;line-height:1.1}.brand-copy strong{font-size:20px;letter-spacing:-.7px;font-weight:1000}.brand-copy small{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-top:4px}
-    .header-right{display:flex;align-items:center;gap:10px}.live-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #f5d9e7;background:rgba(255,255,255,.8);border-radius:99px;padding:8px 13px;color:var(--pink-dark);font-size:11px;letter-spacing:.35px;font-weight:1000;text-transform:uppercase;box-shadow:0 4px 15px rgba(201,45,117,.05)}.live-dot{width:7px;height:7px;border-radius:50%;background:#39ba80;box-shadow:0 0 0 4px rgba(57,186,128,.13);animation:pulse 1.8s ease-in-out infinite}
-    .theme-toggle{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#766a76;display:grid;place-items:center;transition:transform .2s,background .2s}.theme-toggle:hover{transform:rotate(-12deg) scale(1.05);background:var(--pink-soft)}.theme-toggle svg{width:18px;height:18px}
-    main{padding-bottom:58px}.hero{min-height:590px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(390px,.97fr);align-items:center;gap:36px;padding:46px 0 70px;position:relative}
-    .hero-copy{position:relative;z-index:2;animation:riseIn .8s .08s cubic-bezier(.2,.8,.2,1) both}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #f4d5e4;background:rgba(255,255,255,.78);border-radius:99px;color:var(--pink-dark);font-size:11px;font-weight:1000;letter-spacing:.65px;text-transform:uppercase}.eyebrow .spark{font-size:15px;animation:twinkle 2.2s ease-in-out infinite}
-    h1{font-size:clamp(46px,6.1vw,76px);line-height:.99;letter-spacing:-3.6px;margin:22px 0 19px;font-weight:1000;max-width:640px}h1 .pink-word{color:var(--pink);position:relative;display:inline-block}h1 .pink-word::after{content:"";position:absolute;left:2px;right:5px;bottom:1px;height:9px;background:#ffd2e5;border-radius:99px;z-index:-1;transform:rotate(-1.5deg)}
-    .hero-description{max-width:540px;color:#766c78;font-size:17px;font-weight:600;line-height:1.75;margin:0}.hero-description strong{color:#4b3c4b;font-weight:900}
-    .hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:28px}.btn{min-height:49px;border:1px solid transparent;border-radius:15px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:1000;letter-spacing:.05px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(0) scale(.98)}.btn-primary{background:var(--pink);color:#fff;box-shadow:0 9px 22px rgba(232,62,140,.22)}.btn-primary:hover{background:var(--pink-dark);box-shadow:0 12px 27px rgba(232,62,140,.3)}.btn-quiet{background:rgba(255,255,255,.84);color:#665765;border-color:#efe3eb;box-shadow:0 5px 16px rgba(50,25,43,.035)}.btn-quiet:hover{border-color:#efb7d1;background:#fff}
-    .button-icon{width:19px;height:19px;display:block}.tiny-note{font-size:11px;color:#9a8d99;font-weight:800;margin-top:14px;display:flex;align-items:center;gap:7px}.tiny-note span{color:#f1a4c7;font-size:14px}
-    .hero-art{position:relative;min-height:490px;display:grid;place-items:center;isolation:isolate;animation:riseIn .9s .18s cubic-bezier(.2,.8,.2,1) both}.art-halo{position:absolute;width:min(100%,490px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 47%,#fff 0 34%,#fff0f6 35% 61%,rgba(255,240,246,.28) 62% 72%,transparent 73%);z-index:-3}.art-orbit{position:absolute;width:min(91%,445px);aspect-ratio:1;border:1px dashed #efc9db;border-radius:50%;animation:orbit 34s linear infinite;z-index:-2}.art-orbit::before,.art-orbit::after{content:"✦";position:absolute;color:#e98ab5;font-size:20px}.art-orbit::before{top:13%;right:11%}.art-orbit::after{bottom:10%;left:9%;font-size:14px;color:#b7a4e4}
-    .cloud{position:absolute;width:72px;height:26px;border-radius:30px;background:#fff;box-shadow:0 8px 23px rgba(156,105,132,.08);opacity:.9}.cloud::before,.cloud::after{content:"";position:absolute;bottom:5px;background:inherit;border-radius:50%}.cloud::before{width:29px;height:29px;left:12px}.cloud::after{width:39px;height:39px;right:11px;bottom:2px}.cloud-one{top:11%;left:1%;transform:scale(.72);animation:cloudDrift 6s ease-in-out infinite}.cloud-two{right:-1%;bottom:18%;transform:scale(.9);animation:cloudDrift 7s -2s ease-in-out infinite}.cloud-three{top:22%;right:3%;transform:scale(.48);animation:cloudDrift 8s -1s ease-in-out infinite}
-    .floating-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 13px;background:rgba(255,255,255,.92);border:1px solid rgba(242,220,232,.9);border-radius:15px;box-shadow:var(--shadow-soft);font-size:11px;font-weight:1000;color:#625361;backdrop-filter:blur(10px);animation:float 4.5s ease-in-out infinite}.floating-chip .chip-emoji{font-size:19px}.chip-top{top:13%;left:0;transform:rotate(-5deg)}.chip-bottom{right:0;bottom:13%;transform:rotate(4deg);animation-delay:-2s}.speech{position:absolute;top:7%;right:6%;z-index:3;background:white;padding:11px 15px;border-radius:15px 15px 3px 15px;box-shadow:var(--shadow-soft);font-size:12px;font-weight:1000;color:var(--pink-dark);transform:rotate(5deg);animation:float 3.6s -1s ease-in-out infinite}.speech::after{content:"";position:absolute;right:12px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);z-index:-1}
-    .scooter-stage{width:min(100%,470px);position:relative;z-index:1;filter:drop-shadow(0 20px 23px rgba(163,81,124,.11))}.scooter-svg{width:100%;height:auto;overflow:visible}.scooter-move{transform-origin:center;animation:scooterBob 2.8s ease-in-out infinite}.wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin 2.4s linear infinite}.headlight{animation:headlightPulse 2s ease-in-out infinite}.road-dash{animation:roadMove 1.5s linear infinite}.sparkle-float{animation:twinkle 2.1s ease-in-out infinite;transform-origin:center}.scooter-stage.honk .scooter-move{animation:honkShake .5s ease-in-out}.scooter-stage.honk .headlight{animation:headlightFlash .18s ease-in-out 4}
-    .art-caption{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:10px;color:#a294a2;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap}
-    .section-kicker{font-size:10px;color:var(--pink-dark);font-weight:1000;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}.section-heading{font-size:clamp(27px,3vw,36px);line-height:1.13;letter-spacing:-1.3px;margin:0;font-weight:1000}.section-lead{color:var(--muted);font-size:14px;max-width:590px;margin:10px auto 0;font-weight:600;line-height:1.7}.features-section{text-align:center;padding:25px 0 64px}.features-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;text-align:left}.feature-card{border:1px solid var(--line);background:rgba(255,255,255,.82);border-radius:21px;padding:19px;min-height:195px;box-shadow:0 5px 17px rgba(51,30,46,.025);position:relative;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;opacity:0;transform:translateY(15px)}.feature-card.revealed{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}.feature-card:hover{transform:translateY(-5px);border-color:#ebc0d5;box-shadow:var(--shadow-soft)}.feature-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;font-size:24px;margin-bottom:17px}.feature-card:nth-child(1) .feature-icon{background:#fff0f6}.feature-card:nth-child(2) .feature-icon{background:var(--lav)}.feature-card:nth-child(3) .feature-icon{background:var(--mint)}.feature-card:nth-child(4) .feature-icon{background:var(--yellow)}.feature-card h3{font-size:15px;margin:0 0 7px;font-weight:1000;letter-spacing:-.25px}.feature-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;font-weight:600}.feature-detail{margin-top:13px;border:0;padding:0;background:none;color:var(--pink-dark);font-size:11px;font-weight:1000;display:inline-flex;gap:5px;align-items:center}.feature-detail:hover{text-decoration:underline}
-    .play-section{padding:4px 0 64px}.play-card{border-radius:30px;padding:30px 34px;background:linear-gradient(112deg,#fff0f6 0%,#fff 53%,#f3efff 100%);border:1px solid #f2dfeb;box-shadow:var(--shadow-soft);display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;position:relative;overflow:hidden}.play-card::after{content:"✦";position:absolute;right:28%;top:-35px;font-size:130px;line-height:1;color:rgba(232,62,140,.05);transform:rotate(12deg);pointer-events:none}.play-copy{position:relative;z-index:1}.play-copy h2{font-size:23px;letter-spacing:-.8px;margin:0 0 5px;font-weight:1000}.play-copy p{font-size:12px;color:#847783;font-weight:700;margin:0}.star-game{display:flex;align-items:center;gap:9px;position:relative;z-index:1}.star-count{min-width:75px;text-align:center;color:#8a7488;font-size:11px;font-weight:1000}.star-count strong{display:block;color:var(--pink-dark);font-size:22px;line-height:1.1}.star-button{width:61px;height:61px;border:0;border-radius:20px;background:#fff;box-shadow:0 7px 18px rgba(100,57,86,.1);font-size:30px;transition:transform .18s,box-shadow .18s}.star-button:hover{transform:rotate(-9deg) scale(1.08);box-shadow:0 10px 23px rgba(100,57,86,.14)}.star-button:active{transform:scale(.9)}.star-button.pop{animation:starPop .45s ease}.game-message{position:absolute;right:32px;bottom:8px;font-size:10px;font-weight:900;color:var(--pink-dark);opacity:0;transform:translateY(5px);transition:.2s}.game-message.show{opacity:1;transform:translateY(0)}
-    .mood-section{padding:0 0 64px}.mood-panel{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:25px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 6px 22px rgba(50,30,44,.03)}.mood-copy h2{font-size:20px;letter-spacing:-.5px;margin:0 0 3px;font-weight:1000}.mood-copy p{font-size:12px;color:var(--muted);font-weight:700;margin:0}.mood-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.mood-choice{width:49px;height:49px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:24px;transition:transform .17s,border-color .17s,background .17s}.mood-choice:hover{transform:translateY(-4px) rotate(-4deg);border-color:#efbad3}.mood-choice[aria-pressed="true"]{background:var(--pink-soft);border-color:#e9a1c4;box-shadow:0 0 0 3px rgba(232,62,140,.08)}.mood-response{display:block;min-height:19px;margin-top:10px;color:var(--pink-dark);font-size:11px;font-weight:900}
-    .bottom-note{padding:0 0 45px;text-align:center}.bottom-note p{font-size:13px;color:#8d818d;font-weight:800;margin:0}.bottom-note strong{color:var(--pink-dark)}.bottom-heart{display:inline-block;color:var(--pink);animation:heartBeat 1.7s ease-in-out infinite}
-    .site-footer{border-top:1px solid #f0e5ec;padding:21px 0 calc(25px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9a8e99;font-size:11px;font-weight:800}.footer-brand{display:flex;align-items:center;gap:7px}.footer-brand img{width:24px;height:24px;object-fit:contain}.footer-note{display:flex;align-items:center;gap:6px}
-    .toast{position:fixed;left:50%;bottom:25px;z-index:30;max-width:calc(100% - 30px);padding:12px 16px;border:1px solid #f3d6e5;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 12px 36px rgba(77,37,65,.14);color:#5d465a;font-size:12px;font-weight:900;display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transform:translate(-50%,18px) scale(.97);transition:opacity .25s,transform .25s}.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}.toast .toast-emoji{font-size:19px}
-    .modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(42,25,39,.36);backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.modal-backdrop.open{opacity:1;visibility:visible}.feature-modal{width:min(430px,100%);background:#fff;border:1px solid #f3e4ec;border-radius:25px;padding:26px;box-shadow:0 24px 70px rgba(49,24,43,.22);transform:translateY(15px) scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1);position:relative}.modal-backdrop.open .feature-modal{transform:translateY(0) scale(1)}.modal-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#817482;font-size:19px;display:grid;place-items:center}.modal-emoji{width:58px;height:58px;background:var(--pink-soft);border-radius:18px;display:grid;place-items:center;font-size:29px;margin-bottom:14px}.feature-modal h3{margin:0 32px 8px 0;font-size:22px;letter-spacing:-.7px}.feature-modal p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;font-weight:600}.modal-foot{margin-top:19px;padding-top:14px;border-top:1px solid var(--line);color:#a0919f;font-size:10px;font-weight:900}
-    body.night{color-scheme:dark;--ink:#f5edf4;--muted:#bcafbc;--line:#483747;--surface:rgba(43,32,46,.9);--bg:#211923;--pink-soft:#4a283d;--pink-pale:#2c202c;--shadow:0 18px 55px rgba(0,0,0,.24);background:var(--bg)}body.night::before{opacity:.22}body.night::after{opacity:.18}body.night .site-header,body.night .feature-card,body.night .mood-panel,body.night .play-card,body.night .floating-chip,body.night .speech,body.night .live-pill,body.night .btn-quiet,body.night .theme-toggle,body.night .toast{background:#302432;color:#f3eaf2;border-color:#4b394a}body.night .brand-copy small,body.night .hero-description,body.night .section-lead,body.night .feature-card p,body.night .mood-copy p,body.night .play-copy p,body.night .bottom-note p,body.night .site-footer{color:#c0b1bf}body.night .hero-description strong,body.night .feature-card h3,body.night .mood-copy h2,body.night .play-copy h2{color:#fff}body.night .eyebrow{background:#3b2636;border-color:#634057}body.night h1 .pink-word::after{background:#60364d}body.night .art-halo{background:radial-gradient(circle at 50% 47%,#302432 0 34%,#3c2938 35% 61%,rgba(60,41,56,.28) 62% 72%,transparent 73%)}body.night .art-orbit{border-color:#644257}body.night .cloud{background:#49364a}body.night .play-card{background:linear-gradient(112deg,#382536,#302432 53%,#31283f)}body.night .star-button,body.night .mood-choice{background:#3b2d3c;border-color:#584557}body.night .feature-modal{background:#302432;color:#fff;border-color:#564255}body.night .modal-close{background:#3b2d3c;color:#eee;border-color:#59475a}body.night .site-footer{border-color:#493948}body.night .theme-toggle:hover{background:#4a3043}
-    .js-ready .hero-copy,.js-ready .hero-art{will-change:transform,opacity}.is-leaving{opacity:0!important;transform:translateY(8px) scale(.99)!important;transition:opacity .18s ease,transform .18s ease!important;pointer-events:none}
-    @keyframes dropIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(57,186,128,.12)}50%{box-shadow:0 0 0 7px rgba(57,186,128,0)}}
-    @keyframes twinkle{0%,100%{opacity:.65;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
-    @keyframes orbit{to{transform:rotate(360deg)}}
-    @keyframes cloudDrift{0%,100%{translate:0 0}50%{translate:14px -7px}}
-    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-    @keyframes scooterBob{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-7px) rotate(.3deg)}}
-    @keyframes wheelSpin{to{transform:rotate(360deg)}}
-    @keyframes headlightPulse{0%,100%{opacity:.45}50%{opacity:1}}
-    @keyframes headlightFlash{50%{opacity:.15}}
-    @keyframes roadMove{to{stroke-dashoffset:-38}}
-    @keyframes honkShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-    @keyframes starPop{0%{transform:scale(.8) rotate(-15deg)}55%{transform:scale(1.2) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
-    @keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
-    @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:12px;min-height:540px}.hero-art{min-height:420px}.features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.floating-chip{font-size:10px}.chip-top{left:-3%}.chip-bottom{right:-2%}}
-    @media(max-width:680px){.shell{width:min(100% - 30px,var(--max))}.site-header{height:70px}.brand img{width:45px;height:45px}.brand-copy strong{font-size:18px}.live-pill{font-size:9px;padding:7px 10px}.theme-toggle{width:36px;height:36px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:35px 0 40px;min-height:0}.hero-copy{order:1}.hero-art{order:2;min-height:365px;margin:7px 0 0}.hero h1{font-size:clamp(44px,12vw,61px);letter-spacing:-2.7px;margin:18px 0 14px;max-width:550px}.hero-description{font-size:14px;line-height:1.75}.hero-actions{margin-top:22px}.btn{min-height:46px;padding:11px 14px;font-size:12px}.tiny-note{margin-top:11px}.art-halo{width:min(100%,365px)}.art-orbit{width:min(90%,335px)}.scooter-stage{width:min(100%,380px)}.cloud-one{left:2%;top:8%}.cloud-two{right:0;bottom:17%}.chip-top{left:0;top:11%}.chip-bottom{right:0;bottom:11%}.speech{right:5%;top:4%;font-size:10px}.art-caption{font-size:9px;bottom:0}.features-section{padding:15px 0 47px}.section-heading{font-size:29px}.section-lead{font-size:12px}.features-grid{gap:10px;margin-top:23px}.feature-card{padding:15px;min-height:186px;border-radius:17px}.feature-icon{width:42px;height:42px;font-size:21px;margin-bottom:13px}.feature-card h3{font-size:13px}.feature-card p{font-size:11px}.feature-detail{font-size:10px}.play-section{padding-bottom:48px}.play-card{grid-template-columns:1fr;padding:22px;border-radius:23px;gap:15px}.play-copy h2{font-size:20px}.star-game{justify-content:flex-start}.star-button{width:53px;height:53px;border-radius:17px}.game-message{right:18px;bottom:8px}.mood-section{padding-bottom:48px}.mood-panel{align-items:flex-start;flex-direction:column;padding:22px;border-radius:22px;gap:15px}.mood-options{justify-content:flex-start}.mood-choice{width:45px;height:45px}.bottom-note{padding-bottom:33px}.site-footer{align-items:flex-start;flex-direction:column;gap:8px;padding-top:17px}.modal-backdrop{padding:13px}.feature-modal{padding:23px}}
-    @media(max-width:390px){.shell{width:calc(100% - 24px)}.brand{gap:7px}.brand img{width:40px;height:40px}.brand-copy strong{font-size:16px}.brand-copy small{font-size:8px}.live-pill{gap:6px;font-size:8px;padding:6px 8px}.header-right{gap:6px}.hero h1{font-size:43px}.hero-actions{gap:8px}.hero-actions .btn{flex:1 1 auto}.hero-art{min-height:325px}.floating-chip{padding:8px 9px;font-size:9px}.chip-emoji{font-size:15px!important}.features-grid{gap:8px}.feature-card{padding:13px;min-height:183px}.feature-card p{font-size:10px}.mood-options{gap:6px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.feature-card{opacity:1;transform:none}.art-orbit{animation:none}}
+    .skip{position:absolute;top:-60px;left:12px;background:#fff;padding:9px 14px;z-index:99;border:1px solid var(--line)}
+    .skip:focus{top:10px}
+    .header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .brand img{width:46px;height:46px;object-fit:contain}
+    .brand strong{display:block;font:700 19px Nunito,Arial,sans-serif;letter-spacing:-.5px}
+    .brand small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase;margin-top:2px}
+    .nav{display:flex;align-items:center;gap:25px}
+    .nav a{font-size:12px;font-weight:800;color:#5e535e}
+    .nav a:hover{color:var(--pink-dark)}
+    .header-actions{display:flex;align-items:center;gap:9px}
+    .status{background:#fff;border:1px solid var(--pink-line);color:var(--pink-dark);padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.4px}
+    .theme{width:37px;height:37px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;border-radius:50%}
+    .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:65px 0 82px;min-height:475px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--pink-dark);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--pink)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:700 clamp(42px,5.4vw,68px)/1.12 Nunito,Arial,sans-serif;letter-spacing:-2.5px;margin:17px 0 19px;max-width:650px}
+    h1 em{font-style:normal;color:var(--pink)}
+    .hero-desc{max-width:570px;color:#655c66;font-size:15px;line-height:1.9;margin-bottom:24px}
+    .hero-desc strong{color:var(--ink)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 17px;min-height:46px;border:1px solid transparent;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}
+    .btn-primary{background:var(--pink);color:#fff}
+    .btn-primary:hover{background:var(--pink-dark)}
+    .btn-secondary{background:#fff;border-color:var(--line);color:var(--ink)}
+    .btn-secondary:hover{border-color:var(--pink)}
+    .hero-foot{margin-top:18px;color:#887d88;font-size:10px;font-weight:700}
+    .hero-visual{background:#fff;border:1px solid #f0d9e4;padding:20px;box-shadow:var(--shadow);position:relative}
+    .visual-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}
+    .visual-top strong{font:700 14px Nunito,Arial,sans-serif}
+    .visual-top span{font-size:9px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+    .route-map{height:210px;background:#f7f4f6;position:relative;overflow:hidden;border:1px solid #eee5eb}
+    .route-map svg{width:100%;height:100%}
+    .map-tag{position:absolute;background:#fff;border:1px solid var(--line);padding:6px 9px;font-size:9px;font-weight:800;box-shadow:0 3px 10px #33233312}
+    .map-tag.start{left:10px;top:15px}.map-tag.end{right:10px;bottom:15px}
+    .visual-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .visual-stat{background:#fff6fa;padding:12px;border-left:3px solid var(--pink)}
+    .visual-stat small{display:block;color:var(--muted);font-size:9px;font-weight:700}
+    .visual-stat strong{font-size:13px}
+    .section{padding:65px 0}
+    .section-head{max-width:680px;margin-bottom:28px}
+    .kicker{font-size:10px;color:var(--pink-dark);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+    .section-title{font:700 clamp(27px,3vw,38px)/1.2 Nunito,Arial,sans-serif;letter-spacing:-1px;margin-bottom:10px}
+    .section-lead{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .feature{background:#fff;border:1px solid var(--line);padding:19px;min-height:190px}
+    .feature-no{font:700 12px Nunito,Arial,sans-serif;color:var(--pink);display:block;margin-bottom:23px}
+    .feature h3{font:700 15px Nunito,Arial,sans-serif;margin-bottom:8px}
+    .feature p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+    .notice{margin-top:18px;background:#fff6e5;border:1px solid #f0dfb7;padding:13px 15px;font-size:11px;color:#725c2d}
+    .games-section{background:#f5f1f4;border-block:1px solid #e9e0e7}
+    .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .game{--game-accent:#e83e8c;--game-soft:#fff0f6;background:#fff;border:1px solid var(--line);padding:22px;min-width:0;position:relative;overflow:hidden}
+    .game:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--game-accent)}
+    .game.full{grid-column:1/-1}
+    .game[data-color="orange"]{--game-accent:#e58b39;--game-soft:#fff4e9}
+    .game[data-color="purple"]{--game-accent:#8b6acb;--game-soft:#f4efff}
+    .game[data-color="green"]{--game-accent:#27866a;--game-soft:#eaf7f1}
+    .game[data-color="blue"]{--game-accent:#4487c7;--game-soft:#edf5ff}
+    .game-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+    .game-title-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+    .game-icon{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;background:var(--game-soft);color:var(--game-accent);font-size:25px;border:1px solid color-mix(in srgb,var(--game-accent) 20%,white)}
+    .game-index{font-size:9px;color:var(--game-accent);font-weight:1000;letter-spacing:1.2px}
+    .game h3{font-weight:1000;font-size:18px;line-height:1.2;margin:3px 0 0}
+    .game p{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 15px}
+    .game-tag{font-size:9px;font-weight:1000;background:var(--game-soft);color:var(--game-accent);padding:6px 9px;white-space:nowrap;letter-spacing:.5px}
+    .game-stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .game-stat{background:#f7f4f6;border:1px solid #eee6ec;padding:7px 10px;font-size:10px;color:#645965;font-weight:900}
+    .game-stat strong{color:var(--ink);font-size:12px;margin-left:4px}
+    .game-progress{height:8px;background:#f0e9ee;overflow:hidden;margin:11px 0 15px}
+    .game-progress span{height:100%;display:block;width:0;background:var(--game-accent);transition:width .2s}
+    .game-prompt{background:var(--game-soft);border:1px solid color-mix(in srgb,var(--game-accent) 20%,white);padding:15px;margin:12px 0}
+    .game-prompt small{display:block;color:var(--game-accent);font-size:9px;font-weight:1000;letter-spacing:1px;margin-bottom:5px}
+    .game-prompt strong{font-size:14px;line-height:1.5;display:block}
+    .game-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+    .game-btn{border:1px solid var(--line);background:#fff;padding:10px 14px;font-size:11px;font-weight:1000;color:var(--ink);transition:transform .15s,border-color .15s,background .15s}
+    .game-btn:hover{border-color:var(--game-accent,var(--pink));transform:translateY(-1px)}
+    .game-btn.primary{background:var(--game-accent,var(--pink));border-color:var(--game-accent,var(--pink));color:#fff}
+    .game-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .game-result{margin-top:12px;min-height:44px;background:#f8f5f7;border-left:4px solid var(--game-accent,var(--pink));padding:11px 13px;font-size:11px;font-weight:700;color:#514752;line-height:1.6}
+    .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .game-choice{border:1px solid var(--line);background:#fff;padding:12px;text-align:left;font-size:11px;font-weight:900;color:var(--ink);min-height:54px;display:flex;align-items:center;gap:9px}
+    .game-choice .choice-mark{width:26px;height:26px;display:grid;place-items:center;background:#f5f0f3;color:var(--game-accent);font-weight:1000;flex:0 0 26px}
+    .game-choice:hover:not(:disabled){border-color:var(--game-accent);background:var(--game-soft)}
+    .game-choice.correct{border-color:#3c9b75;background:#eaf7f0;color:#216349}
+    .game-choice.wrong{border-color:#d77a7a;background:#fff0f0;color:#963d3d}
+    .memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:520px}
+    .memory-card{aspect-ratio:1.22;border:0;background:#8b6acb;color:#fff;font-size:24px;font-weight:1000;box-shadow:inset 0 -4px 0 #6d4fa9;transition:transform .15s,background .15s;position:relative}
+    .memory-card:before{content:"✦";font-size:21px;opacity:.85}
+    .memory-card.open,.memory-card.matched{background:#f4efff;color:#4f397f;box-shadow:inset 0 0 0 1px #d8c9fa}
+    .memory-card.open:before,.memory-card.matched:before{content:none}
+    .memory-card.matched{background:#eaf7f1;color:#267354;box-shadow:inset 0 0 0 2px #a8d8c2}
+    .pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .pack-item{min-height:84px;border:1px solid var(--line);background:#fff;padding:10px 7px;color:var(--ink);font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+    .pack-item .pack-emoji{font-size:22px;line-height:1.1}
+    .pack-item[aria-pressed="true"]{background:#eaf7f1;border:2px solid #3c9b75;padding:9px 6px;color:#216349}
+    .pack-item[aria-pressed="true"] .pack-emoji:after{content:" ✓";font-size:11px}
+    .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .safety-meter{height:10px;background:#f0e9ee;overflow:hidden;margin:12px 0}
+    .safety-meter span{height:100%;display:block;width:0;background:#27866a;transition:width .2s}
+    .test-section{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .test-card{background:#fff;border:1px solid var(--line);padding:23px}
+    .test-card h3{font:700 20px Nunito,Arial,sans-serif;margin:5px 0 8px}
+    .test-card>p{font-size:11px;color:var(--muted);line-height:1.8}
+    .test-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .test-meta span{background:#f6f1f4;padding:5px 8px;font-size:9px;font-weight:800;color:#655b66}
+    .test-disclaimer{background:#fff6e5;border:1px solid #f0dfb7;padding:11px;font-size:10px;color:#715d32;line-height:1.7;margin:12px 0}
+    .test-launch{width:100%;margin-top:8px}
+    .test-panel{display:none;background:#fff;border:1px solid var(--line);padding:24px;margin-top:16px}
+    .test-panel.active{display:block}
+    .test-panel-head{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:16px}
+    .test-panel-head h3{font:700 19px Nunito,Arial,sans-serif;margin:0}
+    .progress{height:6px;background:#f0e8ed;margin:12px 0 18px}
+    .progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+    .question{border:1px solid var(--line);padding:15px;margin:10px 0}
+    .question legend,.question-title{font-size:12px;font-weight:800;line-height:1.65;padding:0 4px}
+    .answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+    .answer{display:flex;align-items:flex-start;gap:8px;border:1px solid #eee5eb;padding:9px;font-size:10px;line-height:1.5;cursor:pointer}
+    .answer:has(input:checked){background:#fff1f7;border-color:#e99bc0}
+    .answer input{accent-color:var(--pink);margin-top:2px}
+    .test-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+    .test-result{display:none;background:#fff5f9;border:1px solid var(--pink-line);padding:18px;margin-top:16px}
+    .test-result.show{display:block}
+    .result-score{font:700 34px Nunito,Arial,sans-serif;color:var(--pink-dark)}
+    .result-note{font-size:11px;color:#5f5660;line-height:1.8}
+    .about{background:var(--navy);color:#fff}
+    .about-inner{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+    .about .kicker{color:#ff9bc4}
+    .about .section-title{color:#fff}
+    .about p{max-width:690px;color:#d7d0da;font-size:12px;line-height:1.9;margin:0}
+    .about-mark{width:100px;height:100px;border:1px solid #716979;display:grid;place-items:center;color:#ff9bc4;font:700 25px Nunito,Arial,sans-serif}
+    .footer{padding:24px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#817783;font-size:10px}
+    .footer-brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink)}
+    .footer-brand img{width:27px;height:27px;object-fit:contain}
+    .footer-links{display:flex;gap:15px;flex-wrap:wrap}
+    .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#302b3b;color:#fff;padding:11px 16px;font-size:11px;font-weight:700;z-index:100;transition:.2s;max-width:calc(100% - 30px)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    body.dark{color-scheme:dark;--ink:#f4edf2;--muted:#b9acb7;--paper:#211d25;--white:#2d2731;--line:#4a3e4b;background:#211d25}
+    body.dark:before{background:#302430;border-color:#4a3947}
+    body.dark .header,body.dark .feature,body.dark .game,body.dark .test-card,body.dark .test-panel,body.dark .hero-visual{background:#2d2731;border-color:#4a3e4b}
+    body.dark .nav a,body.dark .hero-desc,body.dark .feature p,body.dark .game p,body.dark .test-card>p{color:#c6bac5}
+    body.dark .status,body.dark .theme,body.dark .btn-secondary,body.dark .game-btn,body.dark .field select,body.dark .field input,body.dark .quiz-option,body.dark .route-choice{background:#382f3b;color:#f4edf2;border-color:#554657}
+    body.dark .games-section{background:#28232c;border-color:#4a3e4b}
+    body.dark .game-result,body.dark .question,body.dark .answer,body.dark .visual-stat,body.dark .game-prompt{background:#382f3b;color:#eee;border-color:#554657}
+    body.dark .game-stat,body.dark .game-choice,body.dark .pack-item{background:#382f3b;color:#f4edf2;border-color:#554657}
+    body.dark .game-choice.correct,body.dark .pack-item[aria-pressed="true"]{background:#254638;color:#d8f6e7;border-color:#3e896b}
+    body.dark .game-choice.wrong{background:#4b2d33;color:#ffdada;border-color:#a95a65}
+    body.dark .memory-card.open,body.dark .memory-card.matched{background:#40364b;color:#f4edf2}
+    body.dark .memory-card.matched{background:#254638}
+    body.dark .route-map{background:#39333d}
+    body.dark .test-meta span{background:#403744;color:#eee}
+    body.dark .test-disclaimer{background:#453b2a;color:#f2dca4;border-color:#6a5834}
+    body.dark .test-result{background:#392c38;border-color:#70445d}
+    body.dark .result-note{color:#e4d9e2}
+    body.dark .footer{color:#b9acb7}
+    @media(max-width:900px){.nav{gap:14px}.nav a{font-size:10px}.hero{gap:22px}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){
+      .shell{width:calc(100% - 30px)}.header{height:70px;gap:10px}.brand img{width:39px;height:39px}.brand strong{font-size:16px}.brand small{font-size:8px}
+      .nav{position:fixed;z-index:50;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 8px calc(10px + env(safe-area-inset-bottom));justify-content:space-around;gap:3px}
+      .nav a{font-size:9px;text-align:center;padding:4px}.header-actions{gap:5px}.status{font-size:8px;padding:6px 7px}.theme{width:33px;height:33px}
+      .hero{grid-template-columns:1fr;padding:42px 0 55px;gap:25px}.hero h1{font-size:43px;letter-spacing:-1.8px}.hero-desc{font-size:13px}
+      .hero-visual{padding:14px}.route-map{height:175px}.section{padding:48px 0}.section-title{font-size:28px}.features{gap:9px}.feature{padding:14px;min-height:175px}.feature-no{margin-bottom:17px}.feature h3{font-size:13px}.feature p{font-size:10px}
+      .games-grid,.test-section{grid-template-columns:1fr}.game.full{grid-column:auto}.game{padding:17px}.game h3{font-size:16px}.memory-card{font-size:21px}.game h3{font-size:16px}
+      .test-card{padding:18px}.test-panel{padding:15px}.answer-list{grid-template-columns:1fr}.choice-grid,.quiz-options{grid-template-columns:1fr}.about-inner{grid-template-columns:1fr}.about-mark{display:none}
+      .footer{padding-bottom:78px;align-items:flex-start;flex-direction:column}.footer-links{gap:12px}
+    }
+    @media(max-width:380px){.hero h1{font-size:38px}.status{display:none}.features{grid-template-columns:1fr 1fr}.route-choices{grid-template-columns:1fr}.safety-list{grid-template-columns:1fr}.pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-bottom{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
-  <header class="site-header shell">
-    <a class="brand" href="/coming-soon" aria-label="My ANJEM — halaman segera hadir">
-      <img src="./logo.png.png" alt="Logo My ANJEM" width="52" height="52">
-      <span class="brand-copy"><strong>My ANJEM</strong><small>Your Ride, Your Way</small></span>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+  <header class="header shell">
+    <a class="brand" href="/coming-soon" aria-label="My ANJEM">
+      <img src="./logo.png.png" alt="Logo My ANJEM" width="46" height="46">
+      <span><strong>My ANJEM</strong><small>Your Ride, Your Way</small></span>
     </a>
-    <div class="header-right">
-      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Pengerjaan</span>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode malam" title="Ganti tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/></svg>
-      </button>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#fitur">Tentang</a><a href="#games">Mini Game</a><a href="#tes">Tes Diri</a><a href="#kontak">Kontak</a>
+    </nav>
+    <div class="header-actions">
+      <span class="status">● INFO LAYANAN</span>
+      <button class="theme" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
     </div>
   </header>
 
   <main id="konten">
-    <section class="hero shell" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="spark" aria-hidden="true">✦</span> A little ride, a big smile</div>
-        <h1 id="heroTitle">Sebentar lagi,<br>kita <span class="pink-word">jalan</span><br>bareng! ✨</h1>
-        <p class="hero-description">Hai, teman perjalanan! <strong>My ANJEM</strong> lagi diracik pelan-pelan supaya nanti setiap perjalanan terasa lebih mudah, nyaman, dan bikin hati tenang.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" id="honkButton" type="button">
-            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
-            Pencet klakson!
-          </button>
-          <a class="btn btn-quiet" href="#fitur">Intip fitur seru <span aria-hidden="true">↓</span></a>
+    <section class="hero shell">
+      <div>
+        <div class="eyebrow">Teman perjalanan mahasiswa</div>
+        <h1>Perjalanan kampus jadi lebih <em>dekat.</em></h1>
+        <p class="hero-desc"><strong>My ANJEM</strong> adalah konsep layanan antar jemput mahasiswa dan ojek kampus yang dirancang untuk membantu mobilitas sehari-hari. Berangkat kuliah, pulang ke kos, atau menuju titik janjian di Semarang—semua berawal dari perjalanan yang terencana.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">Jelajahi halaman <span>→</span></a>
+          <a class="btn btn-secondary" href="#tes">Coba tes diri</a>
         </div>
-        <div class="tiny-note"><span aria-hidden="true">♡</span> Dibuat dengan perhatian, bukan asal ngebut.</div>
+        <p class="hero-foot">Informasi: My ANJEM saat ini belum beroperasi. Halaman ini merupakan ruang informasi dan hiburan.</p>
       </div>
-
-      <div class="hero-art" aria-label="Ilustrasi pengendara My ANJEM di atas skuter">
-        <div class="art-halo"></div><div class="art-orbit"></div>
-        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="cloud cloud-three"></div>
-        <div class="floating-chip chip-top"><span class="chip-emoji">🛵</span><span>Perjalanan makin asyik</span></div>
-        <div class="speech" id="speechBubble">Psst... tungguin ya! 💗</div>
-        <div class="scooter-stage" id="scooterStage">
-          <svg class="scooter-svg" viewBox="0 0 560 430" role="img" aria-labelledby="scooterTitle scooterDesc">
-            <title id="scooterTitle">Maskot skuter My ANJEM</title><desc id="scooterDesc">Pengendara bers helm pink sedang mengendarai skuter pink dengan ekspresi ceria.</desc>
-            <defs>
-              <linearGradient id="bodyPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff82b8"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
-              <linearGradient id="deepPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e83e8c"/><stop offset="1" stop-color="#bd286f"/></linearGradient>
-              <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb0d0"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
-              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-            </defs>
-            <ellipse cx="286" cy="361" rx="185" ry="18" fill="#dca9c3" opacity=".24" filter="url(#softShadow)"/>
-            <g class="sparkle-float" fill="#f1a0c4"><path d="M83 140l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M465 184l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
-            <g fill="none" stroke="#edbfd5" stroke-width="4" stroke-linecap="round" opacity=".7"><path class="road-dash" d="M66 338h55m21 0h36m266 0h39m-12 14h31" stroke-dasharray="17 13"/></g>
-            <g class="scooter-move">
-              <!-- rider legs and shoes -->
-              <path d="M273 226c-5 31-13 52-37 73l-14 17c-6 8 2 16 12 12l43-17 27-59z" fill="#5a3d59"/>
-              <path d="M311 230c10 31 32 49 58 65l13 18c4 8-4 15-13 11l-50-15-37-54z" fill="#6e4a69"/>
-              <path d="M213 324c-16 2-25 8-29 17-3 7 4 12 16 11l39-5 8-14z" fill="#fff"/>
-              <path d="M367 310c15 1 25 7 30 16 4 7-2 13-14 12l-38-4-10-14z" fill="#fff"/>
-              <!-- body -->
-              <path d="M247 148c-18 10-27 34-22 61l11 43c3 13 16 22 31 21l58-2c17-1 28-15 23-31l-15-51c-6-25-26-43-50-46z" fill="#fff" stroke="#f2c8dc" stroke-width="4"/>
-              <path d="M253 155c-13 15-15 35-9 56l13 42c3 9 12 15 22 15l40-3c13-1 20-12 16-24l-13-47c-7-25-28-42-54-42z" fill="url(#bodyPink)"/>
-              <path d="M270 174c18 13 33 17 51 13" fill="none" stroke="#ffc4dc" stroke-width="6" stroke-linecap="round"/>
-              <path d="M283 202l24 3" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-              <!-- neck -->
-              <path d="M274 137l-1 22c-1 10 8 17 19 15l20-4c9-2 13-11 8-19l-10-20z" fill="#f2b99f"/>
-              <!-- head -->
-              <path d="M263 82c7-23 33-34 58-24 23 9 35 35 28 60-4 16-17 31-33 36l-31 2c-20-10-32-28-30-49z" fill="#f5c3a9"/>
-              <path d="M279 117c6 7 17 11 29 9" stroke="#b86d78" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M286 103c2-3 6-4 9-2m20-3c3-2 7-1 9 2" stroke="#4d3549" stroke-width="4" stroke-linecap="round"/>
-              <path d="M304 110c3 3 6 3 9 0" stroke="#d77f83" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <circle cx="277" cy="116" r="5" fill="#ed9c9c" opacity=".65"/><circle cx="332" cy="111" r="5" fill="#ed9c9c" opacity=".65"/>
-              <!-- helmet -->
-              <path d="M251 93c-1-30 23-53 52-55 29-2 52 18 57 47l-4 18-16 5c-3-21-19-36-41-35-18 1-30 12-35 29l-12 1z" fill="url(#helmet)" stroke="#d93080" stroke-width="4"/>
-              <path d="M254 94c13-6 28-9 45-9 23 0 42 7 57 19" fill="none" stroke="#ffcae0" stroke-width="6" stroke-linecap="round"/>
-              <path d="M348 100l23 10c5 2 7 8 4 12l-8 7-26-11z" fill="#e83e8c"/>
-              <path d="M267 60c9-12 22-18 38-18" stroke="#ffd8e8" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <!-- arm and hand -->
-              <path d="M242 170c-19 4-33 23-41 42l-20 13c-7 5-4 15 5 16l23-3c9-1 17-7 21-15l28-29z" fill="#f5c3a9"/>
-              <path d="M340 165c18 7 32 23 37 41l28 11c8 3 8 14 0 18l-18 6c-10 3-20-1-25-10l-35-35z" fill="#f5c3a9"/>
-              <!-- handle bar -->
-              <path d="M166 226l31-15 12 8-17 22-30 1c-8 0-12-11-4-16z" fill="#504052"/>
-              <path d="M370 222l31-15 14 8-14 21-28 2c-9 0-11-12-3-16z" fill="#504052"/>
-              <!-- scooter chassis -->
-              <path d="M176 239c-9 0-17 7-17 16v21c0 9 7 16 16 16h218c13 0 24-10 24-23v-8c0-8-6-14-14-14h-32l-22-22-38 6-26 36H203l-4-20c-2-5-10-8-23-8z" fill="url(#bodyPink)" stroke="#c92d75" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M191 255h58c12 0 21-9 21-21v-7h35l-26 42H204" fill="none" stroke="#ffb4d2" stroke-width="7" stroke-linecap="round"/>
-              <path d="M335 244l25 5 18 24h-66z" fill="#fff" opacity=".9"/>
-              <path d="M348 245l14 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-              <path d="M159 259l-14-4" stroke="#4f4051" stroke-width="6" stroke-linecap="round"/>
-              <path class="headlight" d="M414 248l18 3-4 13-18-3z" fill="#fff4ae"/>
-              <path d="M221 290h141" stroke="#9e245d" stroke-width="5" stroke-linecap="round" opacity=".5"/>
-              <path d="M286 280l-8 37" stroke="#504052" stroke-width="7" stroke-linecap="round"/>
-              <path d="M269 317h33" stroke="#504052" stroke-width="7" stroke-linecap="round"/>
-              <!-- wheels -->
-              <g class="wheel"><circle cx="191" cy="289" r="40" fill="#302633"/><circle cx="191" cy="289" r="29" fill="#fff" stroke="#d5c5d0" stroke-width="5"/><circle cx="191" cy="289" r="10" fill="#e83e8c"/><path d="M191 263v52m-26-26h52m-44-18 36 36m0-36-36 36" stroke="#d8c5d2" stroke-width="4"/></g>
-              <g class="wheel"><circle cx="394" cy="289" r="40" fill="#302633"/><circle cx="394" cy="289" r="29" fill="#fff" stroke="#d5c5d0" stroke-width="5"/><circle cx="394" cy="289" r="10" fill="#e83e8c"/><path d="M394 263v52m-26-26h52m-44-18 36 36m0-36-36 36" stroke="#d8c5d2" stroke-width="4"/></g>
-              <path d="M160 245l-8-6 8-12 11 4" fill="#e83e8c"/>
-            </g>
-            <g class="sparkle-float" fill="#f0bd48"><path d="M433 91l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="118" cy="260" r="5"/></g>
+      <div class="hero-visual" aria-label="Ilustrasi rute perjalanan mahasiswa">
+        <div class="visual-top"><strong>Perjalananmu, lebih terarah.</strong><span>MY ANJEM / TRIP</span></div>
+        <div class="route-map">
+          <svg viewBox="0 0 500 230" role="img" aria-label="Ilustrasi peta dengan rute perjalanan">
+            <rect width="500" height="230" fill="#f7f4f6"/>
+            <g fill="none" stroke="#e4dce3" stroke-width="12"><path d="M-20 45L520 180M65 -20L170 250M350 -20L300 250M-20 190L520 30"/></g>
+            <g fill="none" stroke="#fff" stroke-width="5"><path d="M-20 45L520 180M65 -20L170 250M350 -20L300 250M-20 190L520 30"/></g>
+            <path d="M85 165C145 145 145 75 235 100S330 170 410 60" fill="none" stroke="#e83e8c" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/>
+            <circle cx="85" cy="165" r="10" fill="#28795f" stroke="#fff" stroke-width="5"/><circle cx="410" cy="60" r="10" fill="#e83e8c" stroke="#fff" stroke-width="5"/>
+            <g fill="#d9cfd8"><rect x="210" y="20" width="35" height="19" rx="2"/><rect x="270" y="185" width="42" height="20" rx="2"/><rect x="25" y="80" width="45" height="18" rx="2"/><rect x="430" y="130" width="38" height="18" rx="2"/></g>
+            <g fill="#b7aab7"><circle cx="175" cy="50" r="4"/><circle cx="330" cy="110" r="4"/><circle cx="210" cy="190" r="4"/></g>
           </svg>
+          <span class="map-tag start">Titik jemput</span><span class="map-tag end">Tujuan</span>
         </div>
-        <div class="floating-chip chip-bottom"><span class="chip-emoji">💗</span><span>Pelan-pelan, yang penting nyaman</span></div>
-        <div class="art-caption">Teman perjalananmu sedang pemanasan</div>
-      </div>
-    </section>
-
-    <section class="features-section shell" id="fitur" aria-labelledby="featureTitle">
-      <div class="section-kicker">Yang sedang kami siapkan</div>
-      <h2 class="section-heading" id="featureTitle">Bukan cuma antar-jemput biasa.</h2>
-      <p class="section-lead">Ada beberapa hal kecil yang kami siapkan supaya perjalananmu terasa lebih praktis dan kamu tetap merasa ditemani.</p>
-      <div class="features-grid">
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🛵</div><h3>Pesan tanpa ribet</h3><p>Alur pemesanan yang ringkas, jelas, dan mudah dipahami sejak awal.</p><button class="feature-detail" type="button" data-feature="order">Lihat bocorannya <span aria-hidden="true">↗</span></button>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🪪</div><h3>Kenali drivermu</h3><p>Profil driver dan foto agar kamu tahu siapa teman perjalananmu.</p><button class="feature-detail" type="button" data-feature="driver">Lihat bocorannya <span aria-hidden="true">↗</span></button>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📍</div><h3>Lacak perjalanan</h3><p>Pantau perjalanan dengan tampilan peta yang mudah dibaca.</p><button class="feature-detail" type="button" data-feature="track">Lihat bocorannya <span aria-hidden="true">↗</span></button>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">💬</div><h3>Chat lebih dekat</h3><p>Koordinasi dengan driver tanpa harus berpindah aplikasi.</p><button class="feature-detail" type="button" data-feature="chat">Lihat bocorannya <span aria-hidden="true">↗</span></button>
-        </article>
-      </div>
-    </section>
-
-    <section class="play-section shell" aria-label="Mini game kumpulkan bintang">
-      <div class="play-card">
-        <div class="play-copy"><div class="section-kicker">Sambil menunggu...</div><h2>Bantu kami kumpulkan bintang! ⭐</h2><p>Ketuk bintangnya lima kali. Katanya, makin banyak bintang, makin cerah harinya.</p></div>
-        <div class="star-game">
-          <div class="star-count"><strong id="starCount">0 / 5</strong>bintang terkumpul</div>
-          <button class="star-button" id="starButton" type="button" aria-label="Kumpulkan satu bintang">⭐</button>
-        </div>
-        <div class="game-message" id="gameMessage" role="status" aria-live="polite">Yeay! Kamu bawa keberuntungan! ✨</div>
-      </div>
-    </section>
-
-    <section class="mood-section shell" aria-label="Pilih suasana hati">
-      <div class="mood-panel">
-        <div class="mood-copy"><h2>Ngomong-ngomong, kabarmu hari ini gimana?</h2><p>Pilih satu emoji. Kami kirimkan sedikit semangat buatmu. 🌷</p><span class="mood-response" id="moodResponse" role="status" aria-live="polite">Pilih yang paling menggambarkan harimu.</span></div>
-        <div class="mood-options" role="group" aria-label="Pilih suasana hati">
-          <button class="mood-choice" type="button" data-mood="great" aria-label="Senang" aria-pressed="false">😄</button>
-          <button class="mood-choice" type="button" data-mood="okay" aria-label="Baik-baik saja" aria-pressed="false">🙂</button>
-          <button class="mood-choice" type="button" data-mood="tired" aria-label="Lelah" aria-pressed="false">🥱</button>
-          <button class="mood-choice" type="button" data-mood="sad" aria-label="Sedih" aria-pressed="false">🥺</button>
-          <button class="mood-choice" type="button" data-mood="excited" aria-label="Semangat" aria-pressed="false">🤩</button>
+        <div class="visual-bottom">
+          <div class="visual-stat"><small>Fokus layanan</small><strong>Mahasiswa & kampus</strong></div>
+          <div class="visual-stat"><small>Area pengembangan</small><strong>Semarang</strong></div>
         </div>
       </div>
     </section>
 
-    <div class="bottom-note shell"><p>Sampai bertemu di perjalanan pertamamu. <span class="bottom-heart" aria-hidden="true">♥</span><br><strong>My ANJEM</strong> — dekat di perjalanan, hangat di hati.</p></div>
+    <section class="section shell" id="fitur">
+      <div class="section-head"><div class="kicker">Kenalan dengan My ANJEM</div><h2 class="section-title">Dibangun dari kebutuhan perjalanan sehari-hari.</h2><p class="section-lead">My ANJEM dikembangkan sebagai gagasan layanan antar jemput mahasiswa. Fokusnya bukan sekadar berpindah tempat, tetapi membuat informasi perjalanan lebih mudah dipahami.</p></div>
+      <div class="features">
+        <article class="feature"><span class="feature-no">01 / PEMESANAN</span><h3>Alur yang sederhana</h3><p>Informasi titik jemput, tujuan, dan detail perjalanan disusun agar mudah dipahami.</p></article>
+        <article class="feature"><span class="feature-no">02 / IDENTITAS</span><h3>Profil pengemudi</h3><p>Konsep profil dan identitas driver membantu pengguna mengenali mitra perjalanan.</p></article>
+        <article class="feature"><span class="feature-no">03 / PERJALANAN</span><h3>Informasi rute</h3><p>Rute dan detail perjalanan menjadi bagian dari pengalaman layanan yang direncanakan.</p></article>
+        <article class="feature"><span class="feature-no">04 / KOMUNIKASI</span><h3>Koordinasi mudah</h3><p>Komunikasi yang jelas membantu penumpang dan pengemudi menyamakan titik temu.</p></article>
+      </div>
+      <div class="notice"><strong>Catatan layanan:</strong> My ANJEM belum menerima pemesanan dan belum beroperasi. Jangan menggunakan halaman ini sebagai kanal pemesanan perjalanan.</div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <div class="shell">
+        <div class="section-head"><div class="kicker">ANJEM PLAYGROUND</div><h2 class="section-title">Lima game kecil, satu misi: jangan sampai salah jalan.</h2><p class="section-lead">Game ringan bertema ojek dan kehidupan mahasiswa. Semuanya statis, bisa dimainkan langsung di halaman ini, dan tidak membutuhkan akun.</p></div>
+        <div class="games-grid">
+          <article class="game" data-color="orange">
+            <div class="game-head"><div class="game-title-wrap"><span class="game-icon">🛵</span><div><span class="game-index">GAME 01 · ORDER RUSH</span><h3>Tebak Tarif Trip</h3></div></div><span class="game-tag">5 RONDE</span></div>
+            <p>Ambil order, hitung estimasi, lalu pilih nominal yang tepat. Semakin banyak jawaban benar, semakin tinggi skor kurirmu.</p>
+            <div class="game-stats"><span class="game-stat">RONDE<strong id="fareRound">1/5</strong></span><span class="game-stat">SKOR<strong id="farePoints">0</strong></span><span class="game-stat">STREAK<strong id="fareStreak">0 🔥</strong></span></div>
+            <div class="game-progress"><span id="fareProgress"></span></div>
+            <div class="game-prompt"><small id="fareBadge">ORDER MASUK</small><strong id="farePrompt">Siapkan order pertamamu...</strong></div>
+            <div class="choice-grid" id="fareChoices"></div>
+            <div class="game-result" id="fareResult" aria-live="polite">Pilih nominal yang menurutmu paling tepat.</div>
+            <div class="game-controls"><button class="game-btn primary" id="fareNext" disabled>Order berikutnya →</button><span style="font-size:10px;color:var(--muted)">Tarif simulasi, bukan tarif resmi.</span></div>
+          </article>
+
+          <article class="game" data-color="blue">
+            <div class="game-head"><div class="game-title-wrap"><span class="game-icon">🗺️</span><div><span class="game-index">GAME 02 · ROUTE MASTER</span><h3>Misi Cari Rute</h3></div></div><span class="game-tag">5 MISI</span></div>
+            <p>Setiap order punya kondisi berbeda. Pilih rute yang paling masuk akal—bukan cuma yang terlihat paling dekat.</p>
+            <div class="game-stats"><span class="game-stat">MISI<strong id="routeRound">1/5</strong></span><span class="game-stat">POIN<strong id="routePoints">0</strong></span></div>
+            <div class="game-progress"><span id="routeProgress"></span></div>
+            <div class="game-prompt"><small>INFO PENUMPANG</small><strong id="routeMission">Penumpang menunggu di titik jemput.</strong></div>
+            <div class="choice-grid" id="routeChoices"></div>
+            <div class="game-result" id="routeResult" aria-live="polite">Baca situasinya, lalu tentukan rute.</div>
+            <div class="game-controls"><button class="game-btn primary" id="routeNext" disabled>Misi berikutnya →</button></div>
+          </article>
+
+          <article class="game" data-color="purple">
+            <div class="game-head"><div class="game-title-wrap"><span class="game-icon">🧠</span><div><span class="game-index">GAME 03 · MEMORY RIDE</span><h3>Memory Perjalanan</h3></div></div><span class="game-tag">16 KARTU</span></div>
+            <p>Temukan delapan pasangan ikon yang sama. Uji ingatanmu dan selesaikan dengan langkah sesedikit mungkin.</p>
+            <div class="game-stats"><span class="game-stat">PASANGAN<strong id="memoryPairs">0/8</strong></span><span class="game-stat">LANGKAH<strong id="memoryMoves">0</strong></span><span class="game-stat">WAKTU<strong id="memoryTime">0 dtk</strong></span></div>
+            <div class="memory-board" id="memoryBoard" aria-label="Papan memory 16 kartu"></div>
+            <div class="game-controls"><button class="game-btn primary" id="memoryReset">Acak & main lagi ↻</button><span id="memoryStatus" style="font-size:10px;font-weight:900;color:var(--muted)">Cari semua pasangan.</span></div>
+          </article>
+
+          <article class="game" data-color="green">
+            <div class="game-head"><div class="game-title-wrap"><span class="game-icon">🎒</span><div><span class="game-index">GAME 04 · DRIVER KIT</span><h3>Packing Challenge</h3></div></div><span class="game-tag">PILIH 6 ITEM</span></div>
+            <p>Driver siap berangkat! Pilih enam perlengkapan yang perlu dibawa untuk perjalanan yang aman dan lancar. Hati-hati barang jebakan.</p>
+            <div class="game-stats"><span class="game-stat">DIPILIH<strong id="packCount">0/6</strong></span><span class="game-stat">NILAI<strong id="packPoints">—</strong></span></div>
+            <div class="safety-meter"><span id="packProgress"></span></div>
+            <div class="pack-grid" id="packGrid">
+              <button class="pack-item" type="button" data-pack="helmet" aria-pressed="false"><span class="pack-emoji">🪖</span>Helm</button>
+              <button class="pack-item" type="button" data-pack="raincoat" aria-pressed="false"><span class="pack-emoji">🧥</span>Jas hujan</button>
+              <button class="pack-item" type="button" data-pack="phone" aria-pressed="false"><span class="pack-emoji">📱</span>Ponsel</button>
+              <button class="pack-item" type="button" data-pack="license" aria-pressed="false"><span class="pack-emoji">🪪</span>SIM & identitas</button>
+              <button class="pack-item" type="button" data-pack="power" aria-pressed="false"><span class="pack-emoji">🔋</span>Power bank</button>
+              <button class="pack-item" type="button" data-pack="money" aria-pressed="false"><span class="pack-emoji">💵</span>Uang & e-money</button>
+              <button class="pack-item" type="button" data-pack="speaker" aria-pressed="false"><span class="pack-emoji">🔊</span>Speaker besar</button>
+              <button class="pack-item" type="button" data-pack="console" aria-pressed="false"><span class="pack-emoji">🎮</span>Game console</button>
+              <button class="pack-item" type="button" data-pack="pillow" aria-pressed="false"><span class="pack-emoji">🛏️</span>Bantal tidur</button>
+            </div>
+            <div class="game-controls"><button class="game-btn primary" id="packCheck">Cek perlengkapan ✓</button><button class="game-btn" id="packReset">Reset</button></div>
+            <div class="game-result" id="packResult" aria-live="polite">Pilih enam item, lalu periksa isi tasmu.</div>
+          </article>
+
+          <article class="game full" data-color="blue">
+            <div class="game-head"><div class="game-title-wrap"><span class="game-icon">🚦</span><div><span class="game-index">GAME 05 · ROAD SMART</span><h3>Road Safety: Keputusan Driver</h3></div></div><span class="game-tag">5 SKENARIO</span></div>
+            <p>Masuk ke lima situasi perjalanan. Pilih tindakan paling aman, kumpulkan poin, dan lihat seberapa siap kamu mengambil keputusan di jalan.</p>
+            <div class="game-stats"><span class="game-stat">SKENARIO<strong id="roadRound">1/5</strong></span><span class="game-stat">SKOR<strong id="roadScore">0</strong></span><span class="game-stat">BENAR<strong id="roadCorrect">0</strong></span></div>
+            <div class="game-progress"><span id="roadProgress"></span></div>
+            <div class="game-prompt"><small>APA YANG AKAN KAMU LAKUKAN?</small><strong id="roadQuestion">Saat hujan deras dan jarak pandang berkurang, apa yang sebaiknya dilakukan?</strong></div>
+            <div class="quiz-options" id="roadOptions"></div>
+            <div class="game-result" id="roadResult" aria-live="polite">Pilih keputusanmu. Setiap skenario punya penjelasan.</div>
+            <div class="game-controls"><button class="game-btn primary" id="nextRoadQuestion" disabled>Skenario berikutnya →</button><button class="game-btn" id="roadRestart">Ulangi tantangan ↻</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="tes">
+      <div class="section-head"><div class="kicker">Kenali diri, pahami kondisi</div><h2 class="section-title">Ruang refleksi dan pemeriksaan awal.</h2><p class="section-lead">Dua instrumen dengan tujuan berbeda. DISC membahas kecenderungan gaya perilaku, sedangkan SRQ-20 merupakan kuesioner skrining kesehatan mental.</p></div>
+      <div class="test-section">
+        <article class="test-card">
+          <div class="kicker">SELF-ASSESSMENT / 01</div><h3>Tes DISC</h3>
+          <p>Kenali kecenderungan gaya perilaku melalui pilihan respons pada situasi sehari-hari. Hasil menggambarkan kecenderungan dominan, bukan label kepribadian yang mutlak.</p>
+          <div class="test-meta"><span>20 pertanyaan</span><span>± 6 menit</span><span>4 dimensi</span></div>
+          <div class="test-disclaimer">Tes ringkas ini merupakan refleksi bergaya DISC yang dibuat untuk halaman My ANJEM, bukan alat psikometri resmi atau hasil asesmen profesional.</div>
+          <button class="btn btn-primary test-launch" id="startDisc">Mulai tes DISC →</button>
+        </article>
+        <article class="test-card">
+          <div class="kicker">SCREENING / 02</div><h3>SRQ-20</h3>
+          <p>Self Reporting Questionnaire berisi 20 pertanyaan ya/tidak untuk membantu mengenali keluhan psikologis yang mungkin dialami dalam 30 hari terakhir.</p>
+          <div class="test-meta"><span>20 pertanyaan</span><span>± 5 menit</span><span>Ya / Tidak</span></div>
+          <div class="test-disclaimer">SRQ-20 adalah alat skrining, bukan diagnosis. Hasil tidak dapat menggantikan wawancara atau pemeriksaan oleh tenaga kesehatan profesional. Jika merasa tidak aman atau memiliki pikiran menyakiti diri, segera cari bantuan langsung dari orang tepercaya atau layanan darurat setempat.</div>
+          <button class="btn btn-primary test-launch" id="startSrq">Mulai SRQ-20 →</button>
+        </article>
+      </div>
+
+      <section class="test-panel" id="discPanel" aria-label="Tes DISC">
+        <div class="test-panel-head"><div><div class="kicker">TES DISC</div><h3>Bagaimana biasanya kamu merespons?</h3></div><button class="game-btn close-test" type="button">Tutup ×</button></div>
+        <p style="font-size:11px;color:var(--muted)">Pilih satu jawaban yang paling mendekati kebiasaanmu. Tidak ada jawaban benar atau salah.</p>
+        <div class="progress"><span id="discProgress"></span></div>
+        <div id="discQuestions"></div>
+        <div class="test-actions"><span id="discStep" style="font-size:10px;color:var(--muted)">Pertanyaan 1 dari 20</span><button class="btn btn-primary" id="discNext">Lanjut →</button></div>
+        <div class="test-result" id="discResult" aria-live="polite"></div>
+      </section>
+
+      <section class="test-panel" id="srqPanel" aria-label="Kuesioner SRQ-20">
+        <div class="test-panel-head"><div><div class="kicker">SRQ-20</div><h3>Dalam 30 hari terakhir...</h3></div><button class="game-btn close-test" type="button">Tutup ×</button></div>
+        <p style="font-size:11px;color:var(--muted)">Jawab sesuai keadaan yang kamu alami selama 30 hari terakhir. Pilih “Ya” jika keluhan dirasakan, dan “Tidak” jika tidak.</p>
+        <div class="progress"><span id="srqProgress"></span></div>
+        <div id="srqQuestions"></div>
+        <div class="test-actions"><span id="srqStep" style="font-size:10px;color:var(--muted)">Pertanyaan 1 dari 20</span><button class="btn btn-primary" id="srqNext">Lanjut →</button></div>
+        <div class="test-result" id="srqResult" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="section about" id="kontak">
+      <div class="shell about-inner">
+        <div><div class="kicker">Tentang My ANJEM</div><h2 class="section-title">Teman perjalanan, tumbuh bersama mahasiswa.</h2><p>My ANJEM hadir sebagai gagasan layanan antar jemput mahasiswa yang berangkat dari kebutuhan mobilitas kampus. Informasi pada halaman ini ditujukan untuk memperkenalkan konsep, menyediakan hiburan ringan, dan memberi ruang refleksi. Untuk saat ini layanan belum beroperasi, sehingga belum ada pemesanan perjalanan yang dapat dilakukan.</p></div>
+        <div class="about-mark">MA.</div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer shell">
-    <div class="footer-brand"><img src="./logo.png.png" alt="" width="24" height="24"><span>© <span id="yearNow"></span> My ANJEM</span></div>
-    <div class="footer-note">Diracik dengan <span class="bottom-heart" aria-hidden="true">♥</span> dan sedikit gula-gula.</div>
+  <footer class="footer shell">
+    <div class="footer-brand"><img src="./logo.png.png" alt="" width="27" height="27"> © <span id="yearNow"></span> My ANJEM</div>
+    <div class="footer-links"><a href="#fitur">Tentang</a><a href="#games">Mini Game</a><a href="#tes">Tes Diri</a><a href="/coming-soon">Beranda</a></div>
+    <span>Your Ride, Your Way.</span>
   </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-emoji" id="toastEmoji">📣</span><span id="toastText">Tin-tin! Halo, teman perjalanan!</span></div>
-  <div class="modal-backdrop" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
-    <div class="feature-modal">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">×</button>
-      <div class="modal-emoji" id="modalEmoji">🛵</div><h3 id="modalTitle">Pesan tanpa ribet</h3><p id="modalText">Kami sedang menyiapkan pengalaman pemesanan yang lebih sederhana.</p><div class="modal-foot">SEDANG DISIAPKAN OLEH TIM MY ANJEM ✦</div>
-    </div>
-  </div>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  $('#yearNow').textContent = new Date().getFullYear();
+  let toastTimer;
+  function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
+  $('#themeToggle').addEventListener('click',()=>{
+    const dark=document.body.classList.toggle('dark');
+    $('#themeToggle').textContent=dark?'☀':'☾';
+    try{localStorage.setItem('myanjem-theme',dark?'dark':'light')}catch(e){}
+  });
+  try{if(localStorage.getItem('myanjem-theme')==='dark'){document.body.classList.add('dark');$('#themeToggle').textContent='☀'}}catch(e){}
 
-  <script>
-    (() => {
-      'use strict';
-      const $ = (selector, root = document) => root.querySelector(selector);
-      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.documentElement.classList.add('js-ready');
-      $('#yearNow').textContent = new Date().getFullYear();
+  // GAME 01 — Order Rush: tebak tarif simulasi untuk tiap order.
+  const money = n => `Rp${n.toLocaleString('id-ID')}`;
+  let fareRound=0, farePoints=0, fareStreak=0, fareCurrent=null, fareLocked=false;
+  function makeFareRound(){
+    const km=[2,3,4,5,6,8,10,12,15][Math.floor(Math.random()*9)];
+    const car=Math.random()>.68;
+    const base=car?15000:6000, per=car?2500:1500;
+    const price=base+Math.max(0,km-3)*per;
+    const options=[price,Math.max(4000,price-(car?5000:3000)),price+(car?5000:3000)].sort(()=>Math.random()-.5);
+    fareCurrent={km,car,price,options};fareLocked=false;
+    $('#fareRound').textContent=`${fareRound+1}/5`;$('#farePoints').textContent=farePoints;$('#fareStreak').textContent=`${fareStreak} 🔥`;
+    $('#fareProgress').style.width=`${fareRound/5*100}%`;
+    $('#fareBadge').textContent=car?'ORDER MOBIL MASUK':'ORDER MOTOR MASUK';
+    $('#farePrompt').textContent=`Penumpang menempuh ${km} km dengan ${car?'mobil':'motor'}. Berapa estimasi tarif simulasi?`;
+    $('#fareChoices').innerHTML='';
+    options.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='game-choice';b.innerHTML=`<span class="choice-mark">${String.fromCharCode(65+i)}</span>${money(v)}`;b.addEventListener('click',()=>{
+      if(fareLocked)return;fareLocked=true;const good=v===price;if(good){farePoints+=100+fareStreak*20;fareStreak++;b.classList.add('correct');$('#fareResult').textContent=`Mantap! +${100+(fareStreak-1)*20} poin. Perhitungan simulasi: ${money(base)} + ${Math.max(0,km-3)} × ${money(per)}.`;}else{fareStreak=0;b.classList.add('wrong');$('#fareResult').textContent=`Belum tepat. Jawaban simulasi: ${money(price)}. ${money(base)} + ${Math.max(0,km-3)} × ${money(per)}.`;}
+      [...$('#fareChoices').children].forEach(x=>{x.disabled=true;if(Number(x.textContent.replace(/[^0-9]/g,''))===price)x.classList.add('correct')});$('#farePoints').textContent=farePoints;$('#fareStreak').textContent=`${fareStreak} 🔥`;$('#fareNext').disabled=false;
+    });$('#fareChoices').appendChild(b)});
+    $('#fareResult').textContent='Pilih satu nominal. Perhatikan jenis kendaraan dan jaraknya.';$('#fareNext').disabled=true;
+  }
+  $('#fareNext').addEventListener('click',()=>{if($('#fareNext').dataset.finished==='1'){fareRound=0;farePoints=0;fareStreak=0;$('#fareNext').dataset.finished='';$('#fareNext').textContent='Order berikutnya →';makeFareRound();return;}fareRound++;if(fareRound===5){$('#fareProgress').style.width='100%';$('#farePrompt').textContent=`Order selesai! Skor akhir kamu ${farePoints} poin.`;$('#fareBadge').textContent='SHIFT SELESAI';$('#fareChoices').innerHTML='';$('#fareResult').textContent=farePoints>=500?'Keren, insting tarifmu tajam. Kamu menyelesaikan shift dengan sangat baik.':'Shift selesai. Coba lagi untuk meningkatkan akurasi dan streak-mu.';$('#fareNext').textContent='Main lagi ↻';$('#fareNext').disabled=false;$('#fareNext').dataset.finished='1';return;}makeFareRound();});
+  makeFareRound();
 
-      let toastTimer;
-      function showToast(message, emoji = '💗') {
-        $('#toastText').textContent = message;
-        $('#toastEmoji').textContent = emoji;
-        const toast = $('#toast');
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2500);
-      }
+  // GAME 02 — Route Master: five route scenarios with immediate feedback.
+  const routeMissions=[
+    {q:'Penumpang sedang menunggu di gerbang kampus. Jalan utama padat, tetapi ada jalur alternatif yang resmi dan terbuka.',o:['Lewat jalur alternatif yang aman','Menerobos trotoar agar cepat','Melawan arus sebentar'],a:0,w:'Pilih jalur alternatif yang legal dan aman. Kecepatan bukan alasan melanggar aturan.'},
+    {q:'Titik jemput yang dikirim penumpang berada di sisi jalan yang berlawanan.',o:['Berhenti mendadak di tengah jalan','Cari titik putar balik yang aman','Menyuruh penumpang menyeberang sembarang'],a:1,w:'Gunakan titik putar balik yang aman dan sesuai rambu; jangan berhenti mendadak.'},
+    {q:'Peta menunjukkan jalan kecil yang lebih dekat, tetapi penerangan minim dan permukaannya rusak.',o:['Tetap lewat karena lebih dekat','Pilih jalan lebih terang dan layak','Memacu kendaraan agar cepat keluar'],a:1,w:'Pertimbangkan kondisi jalan dan penerangan. Rute aman lebih penting daripada jarak terpendek.'},
+    {q:'Ada penutupan jalan karena kegiatan warga. Aplikasi belum memperbarui peta.',o:['Ikuti petunjuk pengalihan resmi','Terobos pembatas jalan','Masuk gang tanpa memastikan akses'],a:0,w:'Ikuti pengalihan resmi dan pastikan rute pengganti dapat dilalui.'},
+    {q:'Penumpang meminta turun tepat di tikungan yang ramai.',o:['Turunkan saja karena sudah dekat','Cari lokasi menepi yang aman','Berhenti di lajur kendaraan'],a:1,w:'Cari tempat berhenti yang aman, terlihat, dan tidak mengganggu arus lalu lintas.'}
+  ];
+  let routeRound=0,routePoints=0,routeLocked=false;
+  function renderRoute(){const q=routeMissions[routeRound];routeLocked=false;$('#routeRound').textContent=`${routeRound+1}/5`;$('#routePoints').textContent=routePoints;$('#routeProgress').style.width=`${routeRound/5*100}%`;$('#routeMission').textContent=q.q;$('#routeChoices').innerHTML='';q.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='game-choice';b.innerHTML=`<span class="choice-mark">${String.fromCharCode(65+i)}</span>${t}`;b.addEventListener('click',()=>{if(routeLocked)return;routeLocked=true;const good=i===q.a;if(good)routePoints+=100;b.classList.add(good?'correct':'wrong');$('#routeChoices').children[q.a].classList.add('correct');[...$('#routeChoices').children].forEach(x=>x.disabled=true);$('#routePoints').textContent=routePoints;$('#routeResult').textContent=`${good?'Tepat! +100 poin. ':'Belum tepat. '}${q.w}`;$('#routeNext').disabled=false;});$('#routeChoices').appendChild(b)});$('#routeResult').textContent='Analisis situasi dan pilih keputusan rute terbaik.';$('#routeNext').disabled=true;}
+  $('#routeNext').addEventListener('click',()=>{if($('#routeNext').dataset.finished==='1'){routeRound=0;routePoints=0;$('#routeNext').dataset.finished='';$('#routeNext').textContent='Misi berikutnya →';renderRoute();return;}routeRound++;if(routeRound===5){$('#routeProgress').style.width='100%';$('#routeMission').textContent=`Misi selesai! Skor kamu ${routePoints}/500.`;$('#routeChoices').innerHTML='';$('#routeResult').textContent=routePoints===500?'Route Master! Semua keputusanmu tepat.':'Bagus, kamu sudah menyelesaikan lima misi. Ulangi untuk mengasah pilihan rute.';$('#routeNext').textContent='Main lagi ↻';$('#routeNext').disabled=false;$('#routeNext').dataset.finished='1';return;}renderRoute();});
+  renderRoute();
 
-      // Klakson adalah respons visual, tidak memutar audio secara otomatis.
-      $('#honkButton').addEventListener('click', () => {
-        const stage = $('#scooterStage');
-        stage.classList.remove('honk');
-        void stage.offsetWidth;
-        stage.classList.add('honk');
-        $('#speechBubble').textContent = 'Tiin-tiin! Hai kamu! 💗';
-        showToast('Tiin-tiin! Semoga harimu semanis kamu. ✨', '📣');
-        window.setTimeout(() => stage.classList.remove('honk'), 550);
-      });
+  // GAME 03 — Memory match with 16 cards, move count, and elapsed time.
+  const memoryIcons=['🪖','🧭','🎒','🛵','📍','🧤','🧥','🔑'];
+  let memoryDeck=[],memoryFlipped=[],memoryMatched=0,memoryMoves=0,memoryLocked=false,memorySeconds=0,memoryClock=null,memoryStarted=false;
+  function stopMemoryClock(){if(memoryClock){clearInterval(memoryClock);memoryClock=null;}}
+  function setupMemory(){stopMemoryClock();memoryDeck=[...memoryIcons,...memoryIcons].sort(()=>Math.random()-.5);memoryFlipped=[];memoryMatched=0;memoryMoves=0;memoryLocked=false;memorySeconds=0;memoryStarted=false;$('#memoryPairs').textContent='0/8';$('#memoryMoves').textContent='0';$('#memoryTime').textContent='0 dtk';$('#memoryStatus').textContent='Cari semua pasangan.';$('#memoryBoard').innerHTML='';memoryDeck.forEach((icon,i)=>{const b=document.createElement('button');b.className='memory-card';b.type='button';b.textContent='';b.setAttribute('aria-label',`Kartu tertutup ${i+1}`);b.addEventListener('click',()=>flipMemory(i,b));$('#memoryBoard').appendChild(b)});}
+  function flipMemory(i,b){if(memoryLocked||b.classList.contains('open')||b.classList.contains('matched'))return;if(!memoryStarted){memoryStarted=true;memoryClock=setInterval(()=>{memorySeconds++;$('#memoryTime').textContent=`${memorySeconds} dtk`},1000)}b.textContent=memoryDeck[i];b.classList.add('open');b.setAttribute('aria-label',`Kartu ${memoryDeck[i]}`);memoryFlipped.push({i,b});if(memoryFlipped.length===2){memoryMoves++;$('#memoryMoves').textContent=memoryMoves;memoryLocked=true;const [a,c]=memoryFlipped;if(memoryDeck[a.i]===memoryDeck[c.i]){a.b.classList.add('matched');c.b.classList.add('matched');a.b.setAttribute('aria-label','Pasangan ditemukan');c.b.setAttribute('aria-label','Pasangan ditemukan');memoryMatched++;$('#memoryPairs').textContent=`${memoryMatched}/8`;memoryFlipped=[];memoryLocked=false;if(memoryMatched===8){stopMemoryClock();const rating=memoryMoves<=10?'Bintang tiga! Ingatanmu luar biasa.':memoryMoves<=15?'Bintang dua! Hasil yang bagus.':'Selesai! Coba lagi untuk lebih cepat.';$('#memoryStatus').textContent=rating;toast(`Memory selesai dalam ${memoryMoves} langkah.`)}}else{setTimeout(()=>{a.b.textContent='';c.b.textContent='';a.b.classList.remove('open');c.b.classList.remove('open');a.b.setAttribute('aria-label','Kartu tertutup');c.b.setAttribute('aria-label','Kartu tertutup');memoryFlipped=[];memoryLocked=false;},750)}}}
+  $('#memoryReset').addEventListener('click',setupMemory);setupMemory();
 
-      // Mode malam tersimpan di perangkat pengguna.
-      const themeButton = $('#themeToggle');
-      const themeIcon = $('#themeIcon');
-      function applyTheme(theme) {
-        const night = theme === 'night';
-        document.body.classList.toggle('night', night);
-        themeButton.setAttribute('aria-label', night ? 'Aktifkan mode terang' : 'Aktifkan mode malam');
-        themeIcon.innerHTML = night
-          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-          : '<path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/>';
-      }
-      let savedTheme = 'day';
-      try { savedTheme = localStorage.getItem('myanjem-coming-theme') || 'day'; } catch (_) {}
-      applyTheme(savedTheme);
-      themeButton.addEventListener('click', () => {
-        const next = document.body.classList.contains('night') ? 'day' : 'night';
-        applyTheme(next);
-        try { localStorage.setItem('myanjem-coming-theme', next); } catch (_) {}
-        showToast(next === 'night' ? 'Mode malam aktif. Adem seperti jalan sore. 🌙' : 'Mode terang aktif. Semangat pagiii! ☀️', next === 'night' ? '🌙' : '☀️');
-      });
+  // GAME 04 — Driver kit packing challenge.
+  const packCorrect=new Set(['helmet','raincoat','phone','license','power','money']);
+  function updatePackCount(){const n=$$('.pack-item[aria-pressed="true"]').length;$('#packCount').textContent=`${n}/6`;$('#packProgress').style.width=`${Math.min(n/6*100,100)}%`;}
+  $$('.pack-item').forEach(b=>b.addEventListener('click',()=>{const selected=b.getAttribute('aria-pressed')==='true';if(!selected&&$$('.pack-item[aria-pressed="true"]').length>=6){toast('Maksimal enam perlengkapan. Hapus satu pilihan dulu.');return;}b.setAttribute('aria-pressed',String(!selected));updatePackCount();}));
+  $('#packCheck').addEventListener('click',()=>{const selected=$$('.pack-item[aria-pressed="true"]');if(selected.length!==6){$('#packResult').textContent=`Kamu memilih ${selected.length} item. Pilih tepat enam perlengkapan sebelum memeriksa.`;return;}let good=0;selected.forEach(b=>{if(packCorrect.has(b.dataset.pack))good++});const score=Math.round(good/6*100);$('#packPoints').textContent=`${score}/100`;$('#packResult').textContent=score===100?'Perfect loadout! Semua perlengkapan pilihanmu tepat. Kamu siap berangkat dengan persiapan yang lebih baik.':`Nilai ${score}/100. ${good} dari 6 pilihan merupakan perlengkapan yang tepat. Periksa kembali barang yang benar-benar mendukung keselamatan dan perjalanan.`;});
+  $('#packReset').addEventListener('click',()=>{$$('.pack-item').forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});$('#packPoints').textContent='—';$('#packResult').textContent='Pilih enam item, lalu periksa isi tasmu.';updatePackCount()});
 
-      // Reveal on scroll; cards tetap terlihat bila IntersectionObserver tidak tersedia.
-      const revealCards = $$('.feature-card');
-      if ('IntersectionObserver' in window && !reducedMotion) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const index = revealCards.indexOf(entry.target);
-              entry.target.style.transitionDelay = `${Math.max(0, index) * 85}ms`;
-              entry.target.classList.add('revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealCards.forEach(card => observer.observe(card));
-      } else revealCards.forEach(card => card.classList.add('revealed'));
+  // GAME 05 — Road Smart scenario quiz.
+  const roadQs=[
+    {q:'Hujan deras membuat jarak pandang berkurang. Apa keputusan paling aman?',o:['Tetap melaju dengan kecepatan biasa','Kurangi kecepatan dan menepi bila kondisi tidak aman','Menempel kendaraan di depan','Membuka ponsel untuk melihat cuaca'],a:1,w:'Kurangi kecepatan, jaga jarak, dan berhenti di tempat aman bila kondisi tidak memungkinkan.'},
+    {q:'Ponsel berbunyi saat kendaraan sedang bergerak. Apa yang kamu lakukan?',o:['Membalas pesan sambil melaju pelan','Mengangkat telepon sebentar','Berhenti di lokasi aman sebelum memeriksa','Memegang ponsel dengan satu tangan'],a:2,w:'Hindari menggunakan ponsel saat berkendara. Berhenti di tempat yang aman terlebih dahulu.'},
+    {q:'Penumpang belum memasang helm dengan benar, tetapi meminta segera berangkat.',o:['Tetap berangkat karena jarak dekat','Pastikan helm terpasang benar sebelum jalan','Membiarkan tali helm terbuka','Menambah kecepatan agar cepat sampai'],a:1,w:'Perjalanan baru dimulai setelah pengemudi dan penumpang menggunakan perlengkapan keselamatan dengan benar.'},
+    {q:'Kamu mulai mengantuk saat perjalanan masih cukup jauh.',o:['Memaksakan diri agar cepat selesai','Memutar musik sangat keras dan lanjut','Menepi di tempat aman untuk beristirahat','Memacu kendaraan agar cepat sampai'],a:2,w:'Jangan memaksakan diri saat mengantuk. Beristirahatlah di tempat aman sebelum melanjutkan perjalanan.'},
+    {q:'Alamat tujuan tidak jelas dan titik jemput berbeda dari pesan awal.',o:['Menebak lokasi berdasarkan ingatan','Konfirmasi ulang dengan penumpang','Mengabaikan pesan dan memilih sendiri','Mengakhiri perjalanan tanpa penjelasan'],a:1,w:'Konfirmasi titik jemput dan tujuan agar tidak terjadi salah lokasi dan miskomunikasi.'}
+  ];
+  let roadIndex=0,roadScore=0,roadCorrect=0,roadAnswered=false;
+  function renderRoad(){const q=roadQs[roadIndex];roadAnswered=false;$('#roadRound').textContent=`${roadIndex+1}/5`;$('#roadScore').textContent=roadScore;$('#roadCorrect').textContent=roadCorrect;$('#roadProgress').style.width=`${roadIndex/5*100}%`;$('#roadQuestion').textContent=q.q;$('#roadOptions').innerHTML='';q.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='game-choice';b.innerHTML=`<span class="choice-mark">${String.fromCharCode(65+i)}</span>${t}`;b.addEventListener('click',()=>{if(roadAnswered)return;roadAnswered=true;const good=i===q.a;if(good){roadScore+=100;roadCorrect++}b.classList.add(good?'correct':'wrong');$('#roadOptions').children[q.a].classList.add('correct');[...$('#roadOptions').children].forEach(x=>x.disabled=true);$('#roadScore').textContent=roadScore;$('#roadCorrect').textContent=roadCorrect;$('#roadResult').textContent=`${good?'Tepat! +100 poin. ':'Belum tepat. '}${q.w}`;$('#nextRoadQuestion').disabled=false;});$('#roadOptions').appendChild(b)});$('#roadResult').textContent='Pilih keputusanmu untuk membuka penjelasan.';$('#nextRoadQuestion').disabled=true;}
+  $('#nextRoadQuestion').addEventListener('click',()=>{if($('#nextRoadQuestion').dataset.finished==='1'){roadIndex=0;roadScore=0;roadCorrect=0;$('#nextRoadQuestion').dataset.finished='';$('#nextRoadQuestion').textContent='Skenario berikutnya →';renderRoad();return;}if(roadIndex===4){$('#roadProgress').style.width='100%';$('#roadQuestion').textContent=`Tantangan selesai! Nilaimu ${roadScore}/500.`;$('#roadOptions').innerHTML='';$('#roadResult').textContent=roadScore===500?'Road Smart Champion! Semua keputusanmu tepat.':`Kamu menjawab benar ${roadCorrect} dari 5 skenario. Ulangi untuk meningkatkan skor.`;$('#nextRoadQuestion').textContent='Main lagi ↻';$('#nextRoadQuestion').dataset.finished='1';$('#nextRoadQuestion').disabled=false;return;}roadIndex++;renderRoad()});
+  $('#roadRestart').addEventListener('click',()=>{roadIndex=0;roadScore=0;roadCorrect=0;$('#nextRoadQuestion').dataset.finished='';$('#nextRoadQuestion').textContent='Skenario berikutnya →';renderRoad()});
+  renderRoad();
 
-      // Feature detail modal.
-      const featureDetails = {
-        order: { emoji: '🛵', title: 'Pesan tanpa ribet', text: 'Kami menyiapkan alur pemesanan yang ringkas: isi tujuan, lihat informasi perjalanan, lalu lanjutkan dengan langkah yang jelas. Tidak perlu menebak-nebak tombol berikutnya.' },
-        driver: { emoji: '🪪', title: 'Kenali drivermu', text: 'Profil driver akan membantu pelanggan mengenali teman perjalanannya. Informasi penting dibuat lebih mudah dilihat sebelum dan selama perjalanan.' },
-        track: { emoji: '📍', title: 'Lacak perjalanan', text: 'Tampilan pelacakan dirancang agar posisi dan progres perjalanan lebih mudah dipahami. Semoga menunggu jadi sedikit lebih tenang.' },
-        chat: { emoji: '💬', title: 'Chat lebih dekat', text: 'Koordinasi perjalanan dibuat lebih praktis lewat percakapan di dalam layanan, sehingga informasi penting tidak tercecer.' }
-      };
-      const modal = $('#featureModal');
-      const closeModal = () => {
-        modal.classList.remove('open');
-        window.setTimeout(() => { modal.style.display = 'none'; }, 230);
-      };
-      $$('[data-feature]').forEach(button => button.addEventListener('click', () => {
-        const detail = featureDetails[button.dataset.feature];
-        if (!detail) return;
-        $('#modalEmoji').textContent = detail.emoji;
-        $('#modalTitle').textContent = detail.title;
-        $('#modalText').textContent = detail.text;
-        modal.style.display = 'grid';
-        requestAnimationFrame(() => modal.classList.add('open'));
-        $('#modalClose').focus();
-      }));
-      $('#modalClose').addEventListener('click', closeModal);
-      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  // Test panels
+  function openPanel(id){$$('.test-panel').forEach(p=>p.classList.remove('active'));$('#'+id).classList.add('active');$('#'+id).scrollIntoView({behavior:'smooth',block:'start'});}
+  $$('.close-test').forEach(b=>b.addEventListener('click',()=>b.closest('.test-panel').classList.remove('active')));
+  // DISC-inspired reflection: 20 items, one best-fit response per item.
+  const discQs=[
+    {q:'Saat mengerjakan tugas kelompok, kamu biasanya...',a:[['Mengambil inisiatif dan menetapkan target','D'],['Menghidupkan diskusi dan mengajak semua terlibat','I'],['Menjaga pembagian tugas tetap nyaman dan seimbang','S'],['Menyusun alur kerja dan standar hasil','C']]},
+    {q:'Ketika muncul masalah yang harus segera diselesaikan, kamu...',a:[['Langsung menentukan tindakan','D'],['Mengumpulkan ide dari orang-orang','I'],['Menenangkan situasi agar semua bisa berpikir','S'],['Memeriksa fakta sebelum menentukan solusi','C']]},
+    {q:'Dalam perjalanan bersama teman, kamu lebih sering...',a:[['Menentukan tujuan dan memastikan rencana berjalan','D'],['Membuat suasana perjalanan lebih seru','I'],['Memastikan semua orang merasa nyaman','S'],['Memeriksa rute, waktu, dan detail perjalanan','C']]},
+    {q:'Hal yang paling memotivasimu dalam menyelesaikan pekerjaan adalah...',a:[['Tantangan dan pencapaian yang jelas','D'],['Kesempatan bertemu orang dan bertukar ide','I'],['Kerja sama yang stabil dan saling mendukung','S'],['Hasil yang akurat dan berkualitas','C']]},
+    {q:'Saat menerima kritik terhadap pekerjaanmu, kamu cenderung...',a:[['Segera menentukan cara memperbaikinya','D'],['Mendiskusikannya secara terbuka','I'],['Menerimanya dengan tenang dan menjaga hubungan','S'],['Memeriksa apakah kritik disertai alasan yang kuat','C']]},
+    {q:'Jika rencana yang sudah disusun tiba-tiba berubah, kamu...',a:[['Cepat membuat keputusan dan bergerak','D'],['Mencari alternatif sambil berdiskusi','I'],['Menyesuaikan diri secara bertahap','S'],['Menganalisis dampak perubahan terlebih dahulu','C']]},
+    {q:'Dalam komunikasi sehari-hari, kamu paling nyaman dengan...',a:[['Pesan singkat, tegas, dan langsung','D'],['Percakapan terbuka dan ekspresif','I'],['Nada tenang dan penuh perhatian','S'],['Informasi rinci dan tidak ambigu','C']]},
+    {q:'Ketika dipercaya menjadi koordinator, kamu akan memprioritaskan...',a:[['Target dan kecepatan pelaksanaan','D'],['Antusiasme serta partisipasi anggota','I'],['Kekompakan dan kestabilan tim','S'],['Prosedur, ketepatan, dan kualitas','C']]},
+    {q:'Situasi yang paling membuatmu tidak nyaman adalah...',a:[['Keputusan terus tertunda','D'],['Suasana terlalu kaku dan minim interaksi','I'],['Konflik yang mengganggu keharmonisan','S'],['Aturan dan informasi yang tidak jelas','C']]},
+    {q:'Saat mempelajari keterampilan baru, kamu biasanya...',a:[['Langsung mencoba dan belajar dari praktik','D'],['Belajar melalui obrolan atau demonstrasi','I'],['Mengikuti contoh langkah demi langkah','S'],['Membaca petunjuk dan memahami konsepnya','C']]},
+    {q:'Orang lain paling sering mengandalkanmu untuk...',a:[['Mengambil keputusan saat situasi mendesak','D'],['Membangun relasi dan menyemangati tim','I'],['Menjaga konsistensi dan membantu anggota','S'],['Memeriksa detail dan menemukan kesalahan','C']]},
+    {q:'Ketika harus memilih di antara beberapa alternatif, kamu cenderung...',a:[['Memilih yang paling cepat mencapai tujuan','D'],['Memilih yang membuka peluang dan pengalaman baru','I'],['Memilih yang dampaknya paling nyaman bagi semua','S'],['Membandingkan bukti dan konsekuensinya','C']]},
+    {q:'Dalam rapat atau diskusi, peran yang paling alami bagimu adalah...',a:[['Mendorong keputusan dan tindak lanjut','D'],['Menyampaikan ide dan menjaga diskusi hidup','I'],['Mendengarkan serta merangkum kebutuhan anggota','S'],['Mencatat poin dan menguji kelogisan ide','C']]},
+    {q:'Jika anggota tim tidak menjalankan tugas sesuai kesepakatan, kamu...',a:[['Menegur dan meminta penyelesaian segera','D'],['Mengajak bicara untuk membangkitkan semangatnya','I'],['Mencari tahu kendalanya dan membantu','S'],['Meninjau kembali pembagian tugas dan prosedurnya','C']]},
+    {q:'Kamu merasa pekerjaan berjalan baik ketika...',a:[['Tujuan tercapai dan ada kemajuan nyata','D'],['Banyak orang terlibat dengan antusias','I'],['Kerja sama berlangsung harmonis','S'],['Proses rapi dan hasil minim kesalahan','C']]},
+    {q:'Saat menghadapi tenggat waktu yang ketat, kamu biasanya...',a:[['Menentukan prioritas dan mengeksekusi cepat','D'],['Mengajak tim menjaga energi dan semangat','I'],['Menyelesaikan bagian demi bagian secara konsisten','S'],['Mengecek detail penting agar tidak keliru','C']]},
+    {q:'Jika bertemu orang baru dalam kegiatan kampus, kamu cenderung...',a:[['Langsung membahas tujuan atau kebutuhan kegiatan','D'],['Mudah memulai percakapan dan mencairkan suasana','I'],['Mengamati dulu lalu menyapa dengan hangat','S'],['Memilih percakapan yang jelas dan sesuai konteks','C']]},
+    {q:'Dalam mengambil risiko, kamu lebih sering...',a:[['Berani mencoba setelah menimbang hasil yang dituju','D'],['Tertarik pada peluang dan pengalaman baru','I'],['Memilih langkah yang stabil dan tidak terburu-buru','S'],['Membutuhkan data dan perhitungan yang cukup','C']]},
+    {q:'Ketika ada perbedaan pendapat, kamu cenderung...',a:[['Mendorong keputusan yang paling efektif','D'],['Mencari titik temu lewat dialog terbuka','I'],['Menjaga suasana agar semua tetap dihargai','S'],['Membandingkan argumen berdasarkan fakta','C']]},
+    {q:'Kamu paling puas ketika orang lain melihatmu sebagai pribadi yang...',a:[['Tegas dan mampu membawa hasil','D'],['Ramah dan mampu menginspirasi','I'],['Sabar dan dapat diandalkan','S'],['Teliti dan berpikir sistematis','C']]}
+  ];
+  let discAnswers=Array(20).fill(null),discIndex=0;
+  function renderDisc(){
+    const q=discQs[discIndex];$('#discProgress').style.width=`${discIndex/20*100}%`;$('#discStep').textContent=`Pertanyaan ${discIndex+1} dari 20`;
+    $('#discQuestions').innerHTML=`<div class="question"><div class="question-title">${discIndex+1}. ${q.q}</div><div class="answer-list">${q.a.map((v,i)=>`<label class="answer"><input type="radio" name="discAnswer" value="${i}" ${discAnswers[discIndex]===i?'checked':''}><span>${v[0]}</span></label>`).join('')}</div></div>`;
+    $('#discNext').textContent=discIndex===19?'Lihat hasil':'Lanjut →';
+  }
+  $('#startDisc').addEventListener('click',()=>{discAnswers=Array(20).fill(null);discIndex=0;$('#discResult').classList.remove('show');$('#discNext').style.display='inline-flex';openPanel('discPanel');renderDisc();});
+  $('#discNext').addEventListener('click',()=>{
+    const picked=$('input[name="discAnswer"]:checked');if(!picked){toast('Pilih satu jawaban untuk melanjutkan.');return;}discAnswers[discIndex]=Number(picked.value);
+    if(discIndex<19){discIndex++;renderDisc();return;}
+    const scores={D:0,I:0,S:0,C:0};discAnswers.forEach((v,i)=>scores[discQs[i].a[v][1]]++);
+    const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);const topScore=sorted[0][1];const leaders=sorted.filter(x=>x[1]===topScore).map(x=>x[0]);const top=leaders[0];
+    const desc={D:'Kecenderungan Dominance: berorientasi pada hasil, tegas, berani mengambil keputusan, dan menyukai tantangan. Dalam tim, kamu mungkin nyaman menggerakkan pekerjaan menuju target.',I:'Kecenderungan Influence: komunikatif, ekspresif, antusias, dan menikmati interaksi. Kamu mungkin mudah membangun relasi serta mengajak orang lain terlibat.',S:'Kecenderungan Steadiness: sabar, konsisten, suportif, dan memperhatikan kestabilan. Kamu mungkin menjadi sosok yang bisa diandalkan dalam kerja sama.',C:'Kecenderungan Conscientiousness: analitis, teliti, terstruktur, dan memperhatikan ketepatan. Kamu mungkin nyaman bekerja dengan standar, data, dan perencanaan.'};
+    const names={D:'Dominance (D)',I:'Influence (I)',S:'Steadiness (S)',C:'Conscientiousness (C)'};
+    const bars=Object.entries(scores).map(([k,v])=>`<div style="display:grid;grid-template-columns:25px 1fr 25px;gap:8px;align-items:center;margin:8px 0;font-size:11px;font-weight:900"><span>${k}</span><div style="height:9px;background:#f0e8ed"><span style="display:block;width:${v/20*100}%;height:100%;background:var(--pink)"></span></div><span>${v}</span></div>`).join('');
+    $('#discProgress').style.width='100%';$('#discQuestions').innerHTML='';$('#discStep').textContent='Hasil refleksi';
+    $('#discResult').innerHTML=`<div class="kicker">HASIL REFLEKSI DISC</div><div class="result-score">${leaders.join(' / ')}</div><h3 style="margin:0 0 8px">${leaders.map(k=>names[k]).join(' + ')}</h3><p class="result-note">${desc[top]}</p><div style="margin:16px 0">${bars}</div><p class="result-note">Skor dari 20 respons: D ${scores.D}, I ${scores.I}, S ${scores.S}, C ${scores.C}. ${leaders.length>1?'Terdapat skor tertinggi yang sama, sehingga hasilmu menunjukkan kombinasi kecenderungan.':'Dimensi dengan skor tertinggi adalah kecenderungan yang paling sering kamu pilih pada kuesioner ini.'}</p><p class="result-note"><strong>Catatan penting:</strong> Ini adalah refleksi bergaya DISC yang disusun untuk My ANJEM, bukan instrumen DISC resmi, tes psikometri terstandar, atau dasar tunggal untuk seleksi dan keputusan profesional. Perilaku dapat berubah menurut situasi dan lingkungan.</p><button class="game-btn primary" id="discRetry">Ulangi tes ↻</button>`;
+    $('#discResult').classList.add('show');$('#discNext').style.display='none';$('#discRetry').addEventListener('click',()=>{$('#discNext').style.display='inline-flex';discAnswers=Array(20).fill(null);discIndex=0;$('#discResult').classList.remove('show');renderDisc();});
+  });
 
-      // Mini game: lima ketukan memberi pesan kejutan, tidak mengumpulkan data pribadi.
-      let stars = 0;
-      let gameComplete = false;
-      const starButton = $('#starButton');
-      starButton.addEventListener('click', () => {
-        if (gameComplete) {
-          stars = 0;
-          gameComplete = false;
-          $('#gameMessage').classList.remove('show');
-        }
-        stars = Math.min(5, stars + 1);
-        $('#starCount').textContent = `${stars} / 5`;
-        starButton.classList.remove('pop');
-        void starButton.offsetWidth;
-        starButton.classList.add('pop');
-        if (stars === 5) {
-          gameComplete = true;
-          $('#gameMessage').classList.add('show');
-          showToast('Misi selesai! Kamu resmi pembawa good vibes. 🏆', '⭐');
-          starButton.setAttribute('aria-label', 'Mulai ulang permainan bintang');
-        } else {
-          showToast(`Satu bintang lagi terkumpul. ${5 - stars} lagi menuju kejutan!`, '⭐');
-        }
-      });
-
-      // Mood check-in hanya memberi respons di layar; pilihan tidak dikirim atau disimpan.
-      const moodMessages = {
-        great: 'Wah, ikut senang! Semoga senyummu awet sampai malam. 💗',
-        okay: 'Hari yang biasa juga tetap berarti. Pelan-pelan saja, ya. 🌷',
-        tired: 'Tarik napas sebentar. Kamu boleh istirahat tanpa merasa bersalah. 🫶',
-        sad: 'Semoga ada hal kecil yang membuat harimu terasa lebih ringan. Kamu tidak harus selalu kuat. 🤍',
-        excited: 'Energinya sampai sini! Simpan sedikit semangat itu buat hal-hal baik. ✨'
-      };
-      $$('[data-mood]').forEach(button => button.addEventListener('click', () => {
-        $$('[data-mood]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-        $('#moodResponse').textContent = moodMessages[button.dataset.mood] || 'Terima kasih sudah mampir. 💗';
-      }));
-
-      // Transisi keluar untuk tautan internal, tetap menghormati tab baru dan reduced motion.
-      document.addEventListener('click', event => {
-        const anchor = event.target.closest('a[href]');
-        if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (anchor.target || anchor.hasAttribute('download') || anchor.getAttribute('href').startsWith('#') || reducedMotion) return;
-        let target;
-        try { target = new URL(anchor.href, location.href); } catch (_) { return; }
-        if (target.origin !== location.origin || target.href === location.href) return;
-        event.preventDefault();
-        document.body.classList.add('is-leaving');
-        window.setTimeout(() => location.assign(target.href), 180);
-      }, true);
-    })();
-  </script>
+  // SRQ-20: common Indonesian-language rendering; yes=1, no=0.
+  const srqItems=[
+    'Apakah kamu sering mengalami sakit kepala?',
+    'Apakah nafsu makanmu berkurang?',
+    'Apakah tidurmu tidak nyenyak?',
+    'Apakah kamu mudah merasa takut?',
+    'Apakah tanganmu gemetar?',
+    'Apakah kamu merasa tegang, cemas, atau khawatir?',
+    'Apakah pencernaanmu terganggu?',
+    'Apakah kamu mengalami kesulitan berpikir jernih?',
+    'Apakah kamu merasa tidak bahagia?',
+    'Apakah kamu lebih sering menangis?',
+    'Apakah kamu merasa sulit menikmati kegiatan sehari-hari?',
+    'Apakah kamu mengalami kesulitan mengambil keputusan?',
+    'Apakah aktivitas atau pekerjaan sehari-harimu terasa terganggu?',
+    'Apakah kamu merasa tidak mampu berperan atau berguna dalam kehidupan?',
+    'Apakah kamu kehilangan minat terhadap banyak hal?',
+    'Apakah kamu merasa tidak berharga sebagai seseorang?',
+    'Apakah pernah terlintas pikiran untuk mengakhiri hidup?',
+    'Apakah kamu merasa lelah sepanjang waktu?',
+    'Apakah kamu mengalami rasa tidak nyaman di perut?',
+    'Apakah kamu mudah merasa lelah?'
+  ];
+  let srqAnswers=Array(20).fill(null),srqIndex=0;
+  function renderSrq(){
+    $('#srqProgress').style.width=`${srqIndex/20*100}%`;$('#srqStep').textContent=`Pertanyaan ${srqIndex+1} dari 20`;
+    $('#srqQuestions').innerHTML=`<div class="question"><div class="question-title">${srqIndex+1}. ${srqItems[srqIndex]}</div><div class="answer-list"><label class="answer"><input type="radio" name="srqAnswer" value="1" ${srqAnswers[srqIndex]===1?'checked':''}><span>Ya</span></label><label class="answer"><input type="radio" name="srqAnswer" value="0" ${srqAnswers[srqIndex]===0?'checked':''}><span>Tidak</span></label></div></div>`;
+    $('#srqNext').textContent=srqIndex===19?'Lihat hasil':'Lanjut →';
+  }
+  $('#startSrq').addEventListener('click',()=>{srqAnswers=Array(20).fill(null);srqIndex=0;$('#srqResult').classList.remove('show');$('#srqNext').style.display='inline-flex';openPanel('srqPanel');renderSrq();});
+  $('#srqNext').addEventListener('click',()=>{
+    const picked=$('input[name="srqAnswer"]:checked');if(!picked){toast('Jawab pertanyaan ini terlebih dahulu.');return;}srqAnswers[srqIndex]=Number(picked.value);
+    if(srqIndex<19){srqIndex++;renderSrq();return;}
+    const score=srqAnswers.reduce((a,b)=>a+b,0);
+    $('#srqProgress').style.width='100%';$('#srqQuestions').innerHTML='';$('#srqStep').textContent='Hasil skrining';$('#srqNext').style.display='none';
+    let interpretation=score>=6?'Jumlah jawaban “Ya” menunjukkan keluhan yang patut diperhatikan. Pertimbangkan untuk berbicara dengan psikolog, dokter, atau tenaga kesehatan mental agar mendapat penilaian lebih lanjut.':'Jumlah jawaban “Ya” relatif lebih sedikit pada pengisian ini. Tetap perhatikan kondisi diri; hasil rendah tidak selalu berarti tidak ada kesulitan.';
+    const selfHarm=srqAnswers[16]===1;
+    $('#srqResult').innerHTML=`<div class="kicker">HASIL SRQ-20</div><div class="result-score">${score}<span style="font:800 14px Nunito;color:var(--muted)"> / 20</span></div><p class="result-note">${interpretation}</p><p class="result-note">Skor SRQ-20 dihitung dari jumlah jawaban “Ya”. Ambang skrining dapat berbeda menurut populasi dan pedoman layanan; angka ini bukan diagnosis dan tidak boleh digunakan sendirian untuk menentukan kondisi seseorang.</p>${selfHarm?'<div class="test-disclaimer"><strong>Penting:</strong> Kamu menjawab “Ya” pada pertanyaan tentang pikiran mengakhiri hidup. Tolong jangan hadapi ini sendirian. Hubungi orang yang kamu percaya dan cari bantuan profesional secepatnya. Jika ada risiko langsung, datangi IGD atau hubungi layanan darurat setempat sekarang.</div>':''}<p class="result-note">Jawaban hanya diproses di halaman ini dan tidak dikirim ke server.</p><button class="game-btn" id="srqRetry">Isi ulang</button>`;
+    $('#srqResult').classList.add('show');$('#srqRetry').addEventListener('click',()=>{$('#srqNext').style.display='inline-flex';srqAnswers=Array(20).fill(null);srqIndex=0;$('#srqResult').classList.remove('show');renderSrq();});
+  });
+})();
+</script>
 </body>
 </html>
