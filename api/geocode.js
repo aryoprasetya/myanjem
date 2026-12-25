@@ -39,7 +39,9 @@ function cacheSet(key, value, ttlMs) {
 
 function buildPhotonUrl(mode, req) {
   const params = new URLSearchParams();
-  params.set('lang', 'id');
+  // Do not force lang=id: the public Photon index may not include Indonesian
+  // translations and some public instances reject unsupported lang values.
+  // Omitting lang returns the local OSM name, which is preferable for Indonesian addresses.
 
   if (mode === 'search') {
     const q = readQuery(req, 'q').trim();
@@ -65,8 +67,11 @@ function buildPhotonUrl(mode, req) {
     if (lat === null || lon === null) throw Object.assign(new Error('Koordinat latitude dan longitude tidak valid.'), { status: 400 });
     params.set('lat', String(lat));
     params.set('lon', String(lon));
-    params.set('limit', mode === 'nearby' ? '18' : '1');
+    params.set('limit', mode === 'nearby' ? '8' : '1');
     if (mode === 'nearby') {
+      // Keep reverse requests modest for the shared public Photon instance.
+      params.set('radius', '15');
+      params.set('distance_sort', 'true');
       params.append('osm_tag', 'amenity');
       params.append('osm_tag', 'shop');
     }
@@ -92,22 +97,44 @@ async function fetchPhoton(url) {
         signal: controller.signal,
         headers: {
           'Accept': 'application/geo+json, application/json',
-          'User-Agent': 'MyAnjemLocationSearch/6.11.5 (+https://www.myanjem.my.id; contact: anjem.my.id@gmail.com)'
+          // Let Photon use the local OSM place names. Avoid an unsupported
+          // forced language query parameter on public instances.
+          'User-Agent': 'MyAnjemLocationSearch/6.11.6 (+https://www.myanjem.my.id; contact: anjem.my.id@gmail.com)'
         }
       });
+      const raw = await response.text().catch(() => '');
       clearTimeout(timeout);
+
       if (response.ok) {
-        const raw = await response.text();
         let data;
         try { data = JSON.parse(raw); }
-        catch (_) { data = { statusText: String(raw || '').trim().slice(0, 200) }; }
-        if (!data || typeof data !== 'object') throw new Error('Respons geocoding tidak valid.');
+        catch (_) {
+          const error = new Error('Provider geocoding mengirim respons yang bukan JSON.');
+          error.providerStatus = 502;
+          throw error;
+        }
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          const error = new Error('Struktur respons geocoding tidak valid.');
+          error.providerStatus = 502;
+          throw error;
+        }
         return data;
       }
+
       const status = response.status;
-      try { await response.body?.cancel(); } catch (_) {}
+      let providerMessage = '';
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          providerMessage = String(parsed.message || parsed.error || parsed.error_description || '');
+        } catch (_) {
+          providerMessage = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+      }
+      providerMessage = providerMessage.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 240);
       const error = new Error('Layanan Photon mengembalikan HTTP ' + status + '.');
       error.providerStatus = status;
+      error.providerMessage = providerMessage;
       lastError = error;
       if (![429, 500, 502, 503, 504].includes(status) || attempt === 1) break;
       const retryHeader = Number(response.headers.get('retry-after') || 0);
@@ -115,7 +142,7 @@ async function fetchPhoton(url) {
     } catch (error) {
       clearTimeout(timeout);
       lastError = error;
-      if (attempt === 1) break;
+      if (attempt === 1 || error.providerStatus) break;
       await new Promise(resolve => setTimeout(resolve, 250));
     }
   }
@@ -145,14 +172,15 @@ module.exports = async function geocode(req, res) {
   } catch (error) {
     const status = Number(error && error.status) || 502;
     const providerStatus = Number(error && error.providerStatus) || null;
+    const providerMessage = String(error && error.providerMessage || '').trim();
     console.error('[MyAnjem geocode]', error && error.message ? error.message : error);
     let message;
     if (status === 400) message = error.message;
     else if (providerStatus === 429) message = 'Layanan pencarian lokasi sedang membatasi permintaan (HTTP 429). Coba lagi sebentar.';
     else if (providerStatus && providerStatus >= 500) message = 'Layanan peta sedang mengalami gangguan (HTTP ' + providerStatus + '). Coba lagi beberapa saat.';
-    else if (providerStatus) message = 'Layanan peta menolak permintaan (HTTP ' + providerStatus + '). Coba lagi nanti.';
+    else if (providerStatus) message = 'Layanan peta menolak permintaan (HTTP ' + providerStatus + ').' + (providerMessage ? ' Detail: ' + providerMessage : '') + ' Coba lagi nanti.';
     else message = 'Server pencarian lokasi tidak dapat menghubungi provider. Coba lagi beberapa saat.';
     res.setHeader('X-Geo-Provider', 'photon-error');
-    return json(res, status, { ok: false, code: providerStatus ? 'UPSTREAM_HTTP_ERROR' : 'GEOCODE_UNAVAILABLE', message, providerStatus });
+    return json(res, status, { ok: false, code: providerStatus ? 'UPSTREAM_HTTP_ERROR' : 'GEOCODE_UNAVAILABLE', message, providerStatus, providerMessage: providerMessage || undefined });
   }
 };
