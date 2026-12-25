@@ -1,5 +1,5 @@
 /* Public configuration only. Never place the Turnstile secret in this file. */
 window.MYANJEM_CONFIG = Object.freeze({
-  turnstileSiteKey: 'PASTE_CLOUDFLARE_TURNSTILE_SITE_KEY',
+  turnstileSiteKey: '0x4AAAAAAHA4QHhkYhtUiH5a',
   canonicalOrigin: 'https://www.myanjem.my.id'
 });
