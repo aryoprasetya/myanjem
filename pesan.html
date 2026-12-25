@@ -249,7 +249,13 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.3">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.4">
+
+<style id="myanjem-location-search-v6-11-4">
+.ma-location-field{position:relative;min-width:0}.ma-location-input-row{align-items:stretch}.ma-location-input-row input{min-width:0}.ma-location-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.ma-location-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0d8e4;background:#fff7fb;color:#a52b68;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}.ma-location-chip:hover{background:#ffeaf4;border-color:#eab1cc}.ma-location-hint{font-size:11px;color:#817985;margin-top:7px}.ma-location-hint code{background:#f7f2f6;padding:2px 5px;border-radius:5px;color:#66515e}.ma-share-hint{font-size:11px;color:#887b86;display:inline-flex;align-items:center;gap:4px}.ma-location-results:empty{display:none}.ma-location-results .suggestions{margin-top:7px;max-height:300px}.ma-location-results .suggestion{padding:10px 12px}.ma-place-result{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ma-place-result-main{min-width:0;display:grid;gap:2px}.ma-place-result-title{font-size:13px;font-weight:700;color:#302832;overflow-wrap:anywhere}.ma-place-result-subtitle{font-size:11px;color:#77717b;line-height:1.35;overflow-wrap:anywhere}.ma-place-result-meta{display:flex;align-items:center;gap:6px;flex:none}.ma-place-category{font-size:10px;color:#a52b68;background:#fff0f6;border-radius:99px;padding:3px 6px;white-space:nowrap}.ma-place-distance{font-size:10px;color:#77717b;white-space:nowrap}.ma-place-empty{padding:10px 12px;font-size:12px;color:#77717b}.ma-place-loading{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;color:#77717b}.ma-place-loading i{font-size:16px;color:#e83e8c;animation:ma-place-spin .8s linear infinite}@keyframes ma-place-spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.ma-location-input-row{flex-direction:column}.ma-location-input-row .btn{width:100%;min-height:42px}.ma-location-quick-actions{gap:6px}.ma-location-chip{font-size:10px;padding:7px 9px}.ma-share-hint{width:100%;margin-top:2px}.ma-location-results .suggestions{max-height:260px}}
+</style>
+
 </head>
 <body data-page="passenger">
 <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -283,11 +289,23 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <div class="form-grid">
 <div class="field"><label for="riderName">Nama penumpang</label><input autocomplete="name" id="riderName" maxlength="90" placeholder="Nama lengkap"/></div>
 <div class="field"><label for="riderPhone">Nomor WhatsApp</label><input autocomplete="tel" id="riderPhone" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"/></div>
-<div class="field full"><label for="pickupInput">Lokasi penjemputan</label><div class="input-row"><input autocomplete="off" id="pickupInput" oninput="schedulePlaceSearch('pickup')" placeholder="Cari alamat atau nama tempat"/><button class="btn btn-light btn-sm" onclick="useMyLocation('pickup')" title="Gunakan lokasi saat ini"><i class="bx bx-current-location"></i> Lokasi saya</button></div><div id="pickupSuggestions"></div></div>
-<div class="field full"><label for="dropoffInput">Lokasi tujuan</label><div class="input-row"><input autocomplete="off" id="dropoffInput" oninput="schedulePlaceSearch('dropoff')" placeholder="Cari alamat tujuan"/><button class="btn btn-light btn-sm" onclick="searchPlaceNow('dropoff')"><i class="bx bx-search"></i> Cari</button></div><div id="dropoffSuggestions"></div></div>
+<div class="field full ma-location-field">
+<label for="pickupInput">Lokasi penjemputan</label>
+<div class="input-row ma-location-input-row"><input autocomplete="off" id="pickupInput" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickupSuggestions" oninput="schedulePlaceSearch('pickup')" onkeydown="handleLocationInputKeydown(event,'pickup')" placeholder="Cari mall, gedung, jalan, atau alamat…"/><button class="btn btn-light btn-sm" type="button" onclick="useMyLocation('pickup')" title="Gunakan lokasi saat ini"><i class="bx bx-current-location"></i><span>Lokasi saya</span></button></div>
+<div class="ma-location-quick-actions"><button class="ma-location-chip" type="button" onclick="findNearbyPlaces('pickup','mall')"><i class="bx bx-building-house"></i> Mall terdekat</button><button class="ma-location-chip" type="button" onclick="findNearbyPlaces('pickup','place')"><i class="bx bx-map-pin"></i> Tempat sekitar</button></div>
+<div class="ma-location-hint">Ketik nama tempat/alamat atau koordinat, contoh: <code>-7.6298, 111.5239</code>.</div>
+<div id="pickupSuggestions" class="ma-location-results" role="listbox" aria-label="Hasil lokasi penjemputan"></div>
+</div>
+<div class="field full ma-location-field">
+<label for="dropoffInput">Lokasi tujuan</label>
+<div class="input-row ma-location-input-row"><input autocomplete="off" id="dropoffInput" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dropoffSuggestions" oninput="schedulePlaceSearch('dropoff')" onkeydown="handleLocationInputKeydown(event,'dropoff')" placeholder="Mau ke mana? Cari mall, nama tempat, atau alamat…"/><button class="btn btn-light btn-sm" type="button" onclick="useMyLocation('dropoff')" title="Gunakan lokasi saat ini"><i class="bx bx-current-location"></i><span>Lokasi saya</span></button></div>
+<div class="ma-location-quick-actions"><button class="ma-location-chip" type="button" onclick="findNearbyPlaces('dropoff','mall')"><i class="bx bx-building-house"></i> Mall terdekat</button><button class="ma-location-chip" type="button" onclick="findNearbyPlaces('dropoff','place')"><i class="bx bx-map-pin"></i> Tempat sekitar</button><span class="ma-share-hint"><i class="bx bx-share-alt"></i> Bisa menerima lokasi dari menu Bagikan</span></div>
+<div class="ma-location-hint">Bisa juga tempel tautan Google Maps atau koordinat latitude, longitude.</div>
+<div id="dropoffSuggestions" class="ma-location-results" role="listbox" aria-label="Hasil lokasi tujuan"></div>
+</div>
 <div class="field full"><label for="riderNote">Catatan untuk driver (opsional)</label><textarea id="riderNote" placeholder="Contoh: jemput di depan minimarket, memakai jaket hitam..."></textarea></div>
 </div>
-<div style="margin-top:16px"><div class="panel-title">Peta perjalanan <span class="tiny muted">Pilih hasil alamat agar titik tersimpan</span></div><div class="map-box" id="riderMap"></div><div class="map-actions"><button class="btn btn-light btn-sm" onclick="openRiderGoogleMaps()"><i class="bx bx-map"></i> Buka Google Maps</button><button class="btn btn-light btn-sm" onclick="fitRiderMap()"><i class="bx bx-fullscreen"></i> Lihat semua titik</button></div><p class="map-note"></p></div>
+<div style="margin-top:16px"><div class="panel-title">Peta perjalanan <span class="tiny muted">Pilih hasil alamat agar titik tersimpan</span></div><div class="map-box" id="riderMap"></div><div class="map-actions"><button class="btn btn-light btn-sm" onclick="openRiderGoogleMaps()"><i class="bx bx-map"></i> Buka Google Maps</button><button class="btn btn-light btn-sm" onclick="fitRiderMap()"><i class="bx bx-fullscreen"></i> Lihat semua titik</button></div><p class="map-note">Pencarian lokasi menggunakan data OpenStreetMap melalui Photon. Periksa kembali titik jemput dan tujuan sebelum memesan.</p></div>
 </div>
 <div class="panel panel-pad">
 <h2 class="panel-title">Pilihan layanan</h2>
@@ -328,7 +346,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class="active"><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
 <div id="modalHost"></div><div aria-live="polite" class="toast-host" id="toastHost"></div>
-<script src="/myanjem-config.js?v=6.11.3"></script><script src="/myanjem-turnstile.js?v=6.11.3"></script>
+<script src="/myanjem-config.js?v=6.11.4"></script><script src="/myanjem-turnstile.js?v=6.11.4"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -522,7 +540,7 @@ function apiPostFrame(action, payload = {}) {
   function showPassengerAuth(tab='login'){hideViews();stopTrackingPoll();$('riderAuthView').classList.remove('hidden');switchPassengerAuth(tab);setMobileActive('book');window.scrollTo({top:0,behavior:'smooth'});}
   function switchPassengerAuth(tab){const login=tab!=='register';$('riderLoginForm').classList.toggle('hidden',!login);$('riderRegisterForm').classList.toggle('hidden',login);$('riderLoginTab').classList.toggle('active',login);$('riderRegisterTab').classList.toggle('active',!login);}
   function continueAsGuest(){passengerMode='guest';riderData=null;$('riderName').disabled=false;$('riderPhone').disabled=false;$('riderName').value='';$('riderPhone').value='';$('passengerAccountBar').classList.remove('hidden');$('passengerAccountName').textContent='Mode tamu';$('passengerAccountMode').textContent='Tidak menggunakan akun';$('passengerLogoutBtn').classList.add('hidden');$('passengerModeBadge').textContent='Tamu';$('passengerHistoryPanel').classList.add('hidden');openPassengerBooking();}
-  function openPassengerBooking(){hideViews();$('riderView').classList.remove('hidden');setMobileActive('book');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>ensureMap('riderMap'),160);refreshQuote();loadPublicDrivers();}
+  function openPassengerBooking(){hideViews();$('riderView').classList.remove('hidden');setMobileActive('book');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{ensureMap('riderMap');applyPendingSharedDestination();},220);refreshQuote();loadPublicDrivers();}
   function activateRiderAccount(data,token){riderData=data;riderToken=token;passengerMode='account';localStorage.setItem('ma2_rider_token',token);sessionStorage.setItem('ma2_rider_token',token);localStorage.setItem('ma2_rider_snapshot',JSON.stringify(data));sessionStorage.setItem('ma2_rider_snapshot',JSON.stringify(data));window.dispatchEvent(new Event('ma:authchange'));$('riderName').value=data.name||'';$('riderPhone').value=data.phone||'';$('riderName').disabled=true;$('riderPhone').disabled=true;$('passengerAccountBar').classList.remove('hidden');$('passengerAccountName').textContent=data.name||'Penumpang';$('passengerAccountMode').textContent='Masuk sebagai penumpang';$('passengerLogoutBtn').classList.remove('hidden');$('passengerModeBadge').textContent='Akun aktif';$('passengerHistoryPanel').classList.remove('hidden');openPassengerBooking();loadPassengerHistory();toast('Berhasil masuk ke MyAnjem.','success');}
   function forgotPasswordForm(role){openModal('Lupa kata sandi','Masukkan email yang terdaftar. Kata sandi sementara akan dikirim ke email tersebut.',`<div class=\"field full\"><input id=\"resetEmailInput\" type=\"email\" placeholder=\"Email terdaftar\"></div><button type=\"button\" class=\"btn btn-primary\" onclick=\"sendTemporaryPassword('${role}')\">Kirim kata sandi sementara</button><button type=\"button\" class=\"btn btn-light\" onclick=\"closeModal()\">Batal</button>`)}
   async function sendTemporaryPassword(role){const email=$('resetEmailInput')?.value.trim().toLowerCase();if(!email){toast('Masukkan email terdaftar.','error');return}try{await apiCall('forgotPassword',{role,email});closeModal();toast('Jika email terdaftar, kata sandi sementara akan dikirim.','success')}catch(e){toast(e.message,'error')}}
@@ -558,14 +576,129 @@ function apiPostFrame(action, payload = {}) {
   }
   function pointIcon(kind){return L.divIcon({className:'',html:`<div style="width:18px;height:18px;border:4px solid #fff;border-radius:50%;background:${kind==='driver'?'#2465c8':kind==='dropoff'?'#28232a':'#e83e8c'};box-shadow:0 1px 7px #0005"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}
   function setMarker(mapId,key,loc,kind,label){if(!window.L||!loc)return;const map=ensureMap(mapId);if(!map)return;const group=markers[mapId]||(markers[mapId]={});if(group[key])group[key].remove();group[key]=L.marker([loc.lat,loc.lng],{icon:pointIcon(kind)}).addTo(map);if(label)group[key].bindPopup(esc(label));}
-  function updateRiderMap(){if(!riderLoc.pickup&&!riderLoc.dropoff)return;const map=ensureMap('riderMap');if(!map)return;if(riderLoc.pickup)setMarker('riderMap','pickup',riderLoc.pickup,'pickup','Penjemputan');if(riderLoc.dropoff)setMarker('riderMap','dropoff',riderLoc.dropoff,'dropoff','Tujuan');if(riderLoc.pickup&&riderLoc.dropoff){const b=L.latLngBounds([[riderLoc.pickup.lat,riderLoc.pickup.lng],[riderLoc.dropoff.lat,riderLoc.dropoff.lng]]);map.fitBounds(b.pad(.18));drawRiderRoute()}else{const p=riderLoc.pickup||riderLoc.dropoff;map.setView([p.lat,p.lng],15)}}
+  function updateRiderMap(){if(!riderLoc.pickup&&!riderLoc.dropoff)return;const map=ensureMap('riderMap');if(!map)return;if(riderLoc.pickup)setMarker('riderMap','pickup',riderLoc.pickup,'pickup','Penjemputan');if(riderLoc.dropoff)setMarker('riderMap','dropoff',riderLoc.dropoff,'dropoff','Tujuan');if(riderLoc.pickup&&riderLoc.dropoff){const b=L.latLngBounds([[riderLoc.pickup.lat,riderLoc.pickup.lng],[riderLoc.dropoff.lat,riderLoc.dropoff.lng]]);map.fitBounds(b.pad(.18));}else{const p=riderLoc.pickup||riderLoc.dropoff;map.setView([p.lat,p.lng],15)}}
   async function drawRiderRoute(){if(!riderLoc.pickup||!riderLoc.dropoff||!window.L)return;try{const a=riderLoc.pickup,b=riderLoc.dropoff;const url=`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`;const res=await fetch(url);const j=await res.json();if(j.code==='Ok'&&j.routes?.[0]){const r=j.routes[0];routeInfo={distanceKm:r.distance/1000,durationMin:r.duration/60,geometry:r.geometry.coordinates.map(x=>[x[1],x[0]])};if(routeLine)routeLine.remove();routeLine=L.polyline(routeInfo.geometry,{color:'#e83e8c',weight:5,opacity:.8}).addTo(maps.riderMap);refreshQuote();}else throw new Error('Rute tidak tersedia')}catch(e){const km=haversine(riderLoc.pickup,riderLoc.dropoff)*1.25;routeInfo={distanceKm:km,durationMin:km/25*60,geometry:null};refreshQuote();toast('Jarak memakai estimasi sementara. Rute jalan tidak berhasil dimuat.','error')}}
   function haversine(a,b){const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lng-a.lng)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-  function schedulePlaceSearch(kind){clearTimeout(searchTimers[kind]);searchTimers[kind]=setTimeout(()=>searchPlaceNow(kind),650)}
-  async function searchPlaceNow(kind){const input=$(kind==='pickup'?'pickupInput':'dropoffInput');const q=input.value.trim();if(q.length<3)return;const target=$(kind==='pickup'?'pickupSuggestions':'dropoffSuggestions');target.innerHTML='<div class="tiny muted" style="padding:8px">Mencari alamat…</div>';try{const url='https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&limit=5&q='+encodeURIComponent(q);const r=await fetch(url,{headers:{'Accept-Language':'id'}});if(!r.ok)throw new Error('Pencarian alamat gagal');const items=await r.json();if(!items.length){target.innerHTML='<div class="tiny muted" style="padding:8px">Alamat tidak ditemukan. Coba kata kunci lain.</div>';return}target.innerHTML='<div class="suggestions">'+items.map((x,i)=>`<button class="suggestion" onclick="selectPlace('${kind}',${i})">${esc(x.display_name)}</button>`).join('')+'</div>';window.__placeResults=window.__placeResults||{};window.__placeResults[kind]=items;}catch(e){target.innerHTML='<div class="tiny" style="padding:8px;color:#b33">Tidak dapat mencari alamat. Periksa koneksi.</div>'}}
-  function selectPlace(kind,index){const x=window.__placeResults?.[kind]?.[index];if(!x)return;if(routeLine){routeLine.remove();routeLine=null}const loc={lat:+x.lat,lng:+x.lon,address:x.display_name};riderLoc[kind]=loc;$(kind==='pickup'?'pickupInput':'dropoffInput').value=x.display_name;$(kind==='pickup'?'pickupSuggestions':'dropoffSuggestions').innerHTML='';updateRiderMap();if(riderLoc.pickup&&riderLoc.dropoff){calculateRoute()}else{routeInfo=null;refreshQuote();loadPublicDrivers()}}
+  const PHOTON_API='https://photon.komoot.io';
+  const placeSearchControllers={};
+  let lastKnownSearchPosition=null;
+  let sharedDestinationApplied=false;
+  function locationInputId(kind){return kind==='pickup'?'pickupInput':'dropoffInput'}
+  function locationResultsId(kind){return kind==='pickup'?'pickupSuggestions':'dropoffSuggestions'}
+  function setLocationInputState(kind,expanded){const input=$(locationInputId(kind));if(input)input.setAttribute('aria-expanded',String(!!expanded))}
+  function parseCoordinatesFromText(value){
+    const raw=String(value||'').trim();if(!raw)return null;
+    const patterns=[
+      /geo:\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/i,
+      /@(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/,
+      /!3d(-?\d{1,2}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/i,
+      /(?:[?&](?:q|query|ll|center|destination|daddr)=)(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/i,
+      /^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/
+    ];
+    for(const re of patterns){const m=raw.match(re);if(m){const lat=Number(m[1]),lng=Number(m[2]);if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)return{lat,lng};}}
+    try{const decoded=decodeURIComponent(raw);if(decoded!==raw)return parseCoordinatesFromText(decoded)}catch(_){}
+    return null;
+  }
+  function formatPhotonAddress(p){
+    const values=[p.name,p.housenumber,p.street,p.suburb,p.district,p.city,p.county,p.state,p.postcode,p.country].filter(Boolean);
+    const out=[];const seen=new Set();for(const v of values){const t=String(v).trim();const k=t.toLocaleLowerCase('id');if(t&&!seen.has(k)){out.push(t);seen.add(k)}}
+    return out.join(', ')||'Lokasi tanpa nama';
+  }
+  function normalizePhotonFeature(feature){
+    const coords=feature?.geometry?.coordinates||[];const lng=Number(coords[0]),lat=Number(coords[1]);const p=feature?.properties||{};
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return null;
+    if(p.countrycode&&String(p.countrycode).toLowerCase()!=='id')return null;
+    const address=formatPhotonAddress(p);const category=[p.osm_key,p.osm_value].filter(Boolean).join(' · ');
+    return{lat,lng,address,title:String(p.name||p.street||p.city||p.county||address),category,properties:p};
+  }
+  function locationBiasFor(kind){
+    if(kind==='dropoff'&&riderLoc.pickup)return riderLoc.pickup;
+    return lastKnownSearchPosition||riderLoc.pickup||riderLoc.dropoff||null;
+  }
+  function distanceLabel(origin,loc){if(!origin||!loc)return'';const km=haversine(origin,loc);return km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km'}
+  function renderPlaceResults(kind,items,emptyMessage){
+    const target=$(locationResultsId(kind));if(!target)return;
+    window.__placeResults=window.__placeResults||{};window.__placeResults[kind]=items;
+    if(!items.length){target.innerHTML=`<div class="suggestions"><div class="ma-place-empty">${esc(emptyMessage||'Lokasi tidak ditemukan. Coba nama tempat atau alamat yang lebih spesifik.')}</div></div>`;setLocationInputState(kind,true);return;}
+    const origin=locationBiasFor(kind);
+    target.innerHTML='<div class="suggestions">'+items.map((x,i)=>{
+      const distance=distanceLabel(origin,x);return `<button type="button" class="suggestion" role="option" aria-selected="false" onclick="selectPlace('${kind}',${i})"><span class="ma-place-result"><span class="ma-place-result-main"><span class="ma-place-result-title">${esc(x.title)}</span><span class="ma-place-result-subtitle">${esc(x.address)}</span></span><span class="ma-place-result-meta">${x.category?`<span class="ma-place-category">${esc(x.category.split(' · ').slice(-1)[0])}</span>`:''}${distance?`<span class="ma-place-distance">${esc(distance)}</span>`:''}</span></span></button>`;
+    }).join('')+'</div>';
+    setLocationInputState(kind,true);
+  }
+  async function photonSearch(query,options={}){
+    const params=new URLSearchParams({q:query,limit:String(options.limit||8),lang:'id',countrycode:'ID'});
+    const near=options.near;if(near&&Number.isFinite(Number(near.lat))&&Number.isFinite(Number(near.lng))){params.set('lat',String(near.lat));params.set('lon',String(near.lng));params.set('zoom','14');params.set('location_bias_scale','0.15');}
+    if(options.nearbyMall)params.append('osm_tag','shop:mall');
+    const response=await fetch(`${PHOTON_API}/api/?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'},signal:options.signal});
+    if(!response.ok)throw new Error('Layanan pencarian lokasi sedang tidak tersedia. Coba beberapa saat lagi.');
+    const data=await response.json();const normalized=(data.features||[]).map(normalizePhotonFeature).filter(Boolean);
+    if(near)normalized.sort((a,b)=>haversine(near,a)-haversine(near,b));
+    return normalized;
+  }
+  async function photonReverse(lat,lng){
+    const params=new URLSearchParams({lat:String(lat),lon:String(lng),lang:'id'});
+    const response=await fetch(`${PHOTON_API}/reverse?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'}});
+    if(!response.ok)throw new Error('Alamat koordinat belum dapat dikenali.');
+    const data=await response.json();return normalizePhotonFeature(data.features?.[0]);
+  }
+  async function resolveSharedMapUrl(url){const endpoint='/api/resolve-map-share?url='+encodeURIComponent(url);const response=await fetch(endpoint,{headers:{'Accept':'application/json'}});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.message||'Tautan lokasi tidak dapat dibaca.');return data;}
+  async function photonNearbyPlaces(near){const params=new URLSearchParams({lat:String(near.lat),lon:String(near.lng),limit:'18',lang:'id'});params.append('osm_tag','amenity');params.append('osm_tag','shop');const response=await fetch(`${PHOTON_API}/reverse?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'}});if(!response.ok)throw new Error('Tempat sekitar belum dapat dimuat.');const data=await response.json();return(data.features||[]).map(normalizePhotonFeature).filter(Boolean);}
+  function schedulePlaceSearch(kind){
+    const input=$(locationInputId(kind));if(!input)return;
+    const current=input.value.trim();
+    if(riderLoc[kind]&&current!==String(riderLoc[kind].address||'')){riderLoc[kind]=null;routeInfo=null;if(routeLine){routeLine.remove();routeLine=null}const group=markers.riderMap;if(group&&group[kind]){group[kind].remove();delete group[kind]}refreshQuote();}
+    clearTimeout(searchTimers[kind]);if(placeSearchControllers[kind])placeSearchControllers[kind].abort();
+    const target=$(locationResultsId(kind));if(!current){if(target)target.innerHTML='';setLocationInputState(kind,false);return;}
+    searchTimers[kind]=setTimeout(()=>searchPlaceNow(kind),380);
+  }
+  async function searchPlaceNow(kind){
+    const input=$(locationInputId(kind));const q=input?.value.trim()||'';const target=$(locationResultsId(kind));if(!input||!target)return;
+    if(q.length<2){target.innerHTML='';setLocationInputState(kind,false);return;}
+    const coords=parseCoordinatesFromText(q);
+    if(coords){target.innerHTML='<div class="suggestions"><div class="ma-place-loading"><i class="bx bx-loader-alt"></i> Mengenali koordinat…</div></div>';setLocationInputState(kind,true);try{const resolved=await photonReverse(coords.lat,coords.lng);await applySelectedLocation(kind,{lat:coords.lat,lng:coords.lng,address:resolved?.address||`Koordinat ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`,title:resolved?.title||'Lokasi berdasarkan koordinat'});toast('Koordinat berhasil digunakan.','success');}catch(e){await applySelectedLocation(kind,{...coords,address:`Koordinat ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`,title:'Lokasi berdasarkan koordinat'});toast('Koordinat tersimpan. Nama alamat belum tersedia.','success')}return;}
+    const pastedUrl=(q.match(/https?:\/\/[^\s]+/i)||[])[0];
+    if(pastedUrl){
+      const remainder=q.replace(pastedUrl,'').trim();
+      target.innerHTML='<div class="suggestions"><div class="ma-place-loading"><i class="bx bx-loader-alt"></i> Membaca tautan lokasi…</div></div>';setLocationInputState(kind,true);
+      try{const result=await resolveSharedMapUrl(pastedUrl);let sharedCoords=result.coordinates||parseCoordinatesFromText(result.url||'');let sharedPlace=null;if(sharedCoords){try{sharedPlace=await photonReverse(sharedCoords.lat,sharedCoords.lng)}catch(_){}}else if(result.title){const found=await photonSearch(result.title,{near:locationBiasFor(kind),limit:3});sharedPlace=found[0]||null;}if(sharedCoords){await applySelectedLocation(kind,{lat:sharedCoords.lat,lng:sharedCoords.lng,address:sharedPlace?.address||result.title||`Koordinat ${sharedCoords.lat}, ${sharedCoords.lng}`});toast('Tautan lokasi berhasil digunakan.','success');return;}if(sharedPlace){await applySelectedLocation(kind,sharedPlace);toast('Tempat dari tautan berhasil ditemukan.','success');return;}if(remainder.length>=2){target.innerHTML='';input.value=remainder;return searchPlaceNow(kind);}throw new Error('Tautan tidak berisi koordinat atau nama tempat yang dapat dikenali.');}
+      catch(e){if(remainder.length>=2){input.value=remainder;return searchPlaceNow(kind);}target.innerHTML=`<div class="suggestions"><div class="ma-place-empty">${esc(e.message||'Tautan lokasi tidak dapat dibaca. Coba tautan Google Maps lengkap atau tempel koordinat.')}</div></div>`;return;}
+    }
+    if(placeSearchControllers[kind])placeSearchControllers[kind].abort();const controller=new AbortController();placeSearchControllers[kind]=controller;
+    target.innerHTML='<div class="suggestions"><div class="ma-place-loading"><i class="bx bx-loader-alt"></i> Mencari nama tempat dan alamat…</div></div>';setLocationInputState(kind,true);
+    try{const items=await photonSearch(q,{near:locationBiasFor(kind),limit:9,signal:controller.signal});if(input.value.trim()!==q)return;renderPlaceResults(kind,items,'Belum ada hasil. Coba nama mall, gedung, jalan, nomor alamat, atau nama kawasan.');}
+    catch(e){if(e.name==='AbortError')return;target.innerHTML=`<div class="suggestions"><div class="ma-place-empty">${esc(e.message||'Pencarian gagal. Periksa koneksi internet.')}</div></div>`;setLocationInputState(kind,true);}
+  }
+  function handleLocationInputKeydown(event,kind){if(event.key==='Enter'){event.preventDefault();searchPlaceNow(kind);}else if(event.key==='Escape'){const target=$(locationResultsId(kind));if(target)target.innerHTML='';setLocationInputState(kind,false);}}
+  async function applySelectedLocation(kind,loc){
+    if(!loc||!Number.isFinite(Number(loc.lat))||!Number.isFinite(Number(loc.lng)))throw new Error('Titik lokasi tidak valid.');
+    if(routeLine){routeLine.remove();routeLine=null;}riderLoc[kind]={lat:Number(loc.lat),lng:Number(loc.lng),address:String(loc.address||loc.title||'Lokasi dipilih')};
+    const input=$(locationInputId(kind));if(input)input.value=riderLoc[kind].address;
+    const target=$(locationResultsId(kind));if(target)target.innerHTML='';setLocationInputState(kind,false);
+    updateRiderMap();if(riderLoc.pickup&&riderLoc.dropoff)await calculateRoute();else{routeInfo=null;refreshQuote();loadPublicDrivers();}
+  }
+  async function selectPlace(kind,index){const x=window.__placeResults?.[kind]?.[index];if(!x)return;try{await applySelectedLocation(kind,x);}catch(e){toast(e.message,'error')}}
+  async function findNearbyPlaces(kind,type='mall'){
+    const target=$(locationResultsId(kind));if(!target)return;target.innerHTML='<div class="suggestions"><div class="ma-place-loading"><i class="bx bx-loader-alt"></i> Mencari tempat di sekitar kamu…</div></div>';setLocationInputState(kind,true);
+    try{let near=locationBiasFor(kind);if(!near){near=await getCurrentDevicePosition();lastKnownSearchPosition=near;}
+      let items=type==='mall'?await photonSearch('mall',{near,limit:18,nearbyMall:true}):await photonNearbyPlaces(near);
+      if(type==='mall'&&!items.length)items=await photonSearch('mall',{near,limit:18});
+      items=items.map(x=>({...x,_distance:haversine(near,x)})).filter(x=>x._distance<=35).sort((a,b)=>a._distance-b._distance).slice(0,12);
+      if(!items.length){renderPlaceResults(kind,[],type==='mall'?'Belum ditemukan mall di sekitar titik ini. Coba cari nama mall atau kawasan secara manual.':'Belum ditemukan tempat di sekitar titik ini.');return;}
+      renderPlaceResults(kind,items,type==='mall'?'Mall terdekat belum ditemukan.':'Tempat belum ditemukan.');
+    }catch(e){target.innerHTML=`<div class="suggestions"><div class="ma-place-empty">${esc(e.message||'Lokasi perangkat tidak dapat diakses.')}</div></div>`;setLocationInputState(kind,true);}
+  }
+  function getCurrentDevicePosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(new Error('Browser tidak mendukung GPS.'));return;}navigator.geolocation.getCurrentPosition(pos=>resolve({lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy}),err=>reject(new Error(err.message||'Izin lokasi tidak diberikan.')),{enableHighAccuracy:true,timeout:15000,maximumAge:30000});});}
+  async function useMyLocation(kind){try{toast('Meminta izin lokasi perangkat…');const pos=await getCurrentDevicePosition();lastKnownSearchPosition=pos;let address='Lokasi saya';try{const resolved=await photonReverse(pos.lat,pos.lng);if(resolved?.address)address=resolved.address;}catch(_){}await applySelectedLocation(kind,{lat:pos.lat,lng:pos.lng,address});toast('Lokasi berhasil ditentukan.','success');}catch(e){toast('GPS tidak dapat diakses: '+e.message,'error');}}
+  function applyPendingSharedDestination(){
+    if(sharedDestinationApplied||!$('dropoffInput'))return;let raw='';try{raw=localStorage.getItem('ma2_shared_destination')||'';}catch(_){}if(!raw)return;
+    let shared;try{shared=JSON.parse(raw);}catch(_){try{localStorage.removeItem('ma2_shared_destination')}catch(__){}return;}
+    if(!shared||Date.now()-Number(shared.createdAt||0)>30*60*1000){try{localStorage.removeItem('ma2_shared_destination')}catch(_){}return;}
+    sharedDestinationApplied=true;try{localStorage.removeItem('ma2_shared_destination')}catch(_){}
+    if(Number.isFinite(Number(shared.lat))&&Number.isFinite(Number(shared.lng))){applySelectedLocation('dropoff',{lat:Number(shared.lat),lng:Number(shared.lng),address:shared.address||'Lokasi yang dibagikan'}).then(()=>toast('Lokasi dari aplikasi lain sudah dimasukkan sebagai tujuan.','success')).catch(e=>toast(e.message,'error'));}
+    else if(shared.address){$('dropoffInput').value=String(shared.address).slice(0,240);searchPlaceNow('dropoff');toast('Lokasi yang dibagikan dimasukkan. Pilih titik yang sesuai dari hasil pencarian.','success');}
+  }
   async function calculateRoute(){await drawRiderRoute();await loadPublicDrivers()}
-  function useMyLocation(kind){if(!navigator.geolocation){toast('Browser tidak mendukung GPS.','error');return}toast('Meminta izin lokasi perangkat…');navigator.geolocation.getCurrentPosition(async pos=>{const loc={lat:pos.coords.latitude,lng:pos.coords.longitude,address:'Lokasi saya'};try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${loc.lat}&lon=${loc.lng}`,{headers:{'Accept-Language':'id'}});const j=await r.json();loc.address=j.display_name||'Lokasi saya'}catch(e){}riderLoc[kind]=loc;$(kind==='pickup'?'pickupInput':'dropoffInput').value=loc.address;$(kind==='pickup'?'pickupSuggestions':'dropoffSuggestions').innerHTML='';updateRiderMap();if(riderLoc.pickup&&riderLoc.dropoff){calculateRoute();loadPublicDrivers()}toast('Lokasi berhasil ditentukan.','success')},err=>toast('GPS tidak dapat diakses: '+(err.message||'izin lokasi ditolak'),'error'),{enableHighAccuracy:true,timeout:15000,maximumAge:5000})}
   function fitRiderMap(){if(!maps.riderMap)return;updateRiderMap()}
   function openRiderGoogleMaps(){if(!riderLoc.pickup||!riderLoc.dropoff){toast('Tentukan titik jemput dan tujuan terlebih dahulu.','error');return}const a=`${riderLoc.pickup.lat},${riderLoc.pickup.lng}`,b=`${riderLoc.dropoff.lat},${riderLoc.dropoff.lng}`;window.open(`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a)}&destination=${encodeURIComponent(b)}&travelmode=driving`,'_blank','noopener')}
   function chooseVehicle(v){
@@ -841,6 +974,6 @@ function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.3"></script>
+<script defer src="/myanjem-global.js?v=6.11.4"></script>
 </body>
 </html>

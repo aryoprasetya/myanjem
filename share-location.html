@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e83e8c"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png">
+<title>Menerima lokasi · MyAnjem</title>
+<style>
+:root{font-family:Nunito,Arial,sans-serif;color:#29232b;background:#fffafd}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px}.card{width:min(440px,100%);background:#fff;border:1px solid #f0dce7;border-radius:22px;padding:28px;box-shadow:0 18px 50px #32182b12;text-align:center}.logo{width:74px;height:74px;object-fit:contain}.title{font-size:22px;margin:12px 0 6px}.desc{font-size:14px;color:#766e78;line-height:1.6}.spinner{width:28px;height:28px;border:3px solid #f5dce8;border-top-color:#e83e8c;border-radius:50%;margin:22px auto 8px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.error{color:#a52d48;background:#fff0f2;border-radius:10px;padding:12px;font-size:13px;margin-top:16px}.action{display:inline-block;background:#e83e8c;color:#fff;padding:11px 18px;border-radius:11px;text-decoration:none;font-size:14px;margin-top:16px}
+</style>
+</head>
+<body><main class="card"><img class="logo" src="/logo.png.png" alt="MyAnjem"><h1 class="title">Menerima lokasi untuk tujuan</h1><p class="desc" id="status">MyAnjem sedang membaca lokasi yang kamu bagikan…</p><div class="spinner" id="spinner"></div><div id="error" hidden></div><a class="action" id="manual" href="/order" hidden>Buka pemesanan</a></main>
+<script>
+(function(){
+  'use strict';
+  const params=new URLSearchParams(location.search);
+  const title=params.get('title')||'';
+  const text=params.get('text')||'';
+  const sharedUrl=params.get('url')||'';
+  const raw=[text,title,sharedUrl].filter(Boolean).join('\n');
+  const status=document.getElementById('status'),spinner=document.getElementById('spinner'),error=document.getElementById('error'),manual=document.getElementById('manual');
+  function setError(message){spinner.hidden=true;status.textContent='Lokasi belum dapat dipetakan secara otomatis.';error.hidden=false;error.className='error';error.textContent=message;manual.hidden=false;}
+  function parseCoords(value){
+    const source=String(value||'');
+    const patterns=[/geo:\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/i,/@(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/,/!3d(-?\d{1,2}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/i,/(?:[?&](?:q|query|ll|center|destination|daddr)=)(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/i,/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/];
+    for(const re of patterns){const m=source.match(re);if(m){const lat=Number(m[1]),lng=Number(m[2]);if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)return{lat,lng};}}
+    return null;
+  }
+  function stripSharedUrl(value){return String(value||'').replace(/https?:\/\/\S+/g,' ').replace(/geo:\S+/gi,' ').replace(/\s+/g,' ').trim().slice(0,240);}
+  async function photonReverse(coords){const url=new URL('https://photon.komoot.io/reverse');url.search=new URLSearchParams({lat:String(coords.lat),lon:String(coords.lng),lang:'id'});const r=await fetch(url,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error('reverse geocoding');const j=await r.json();return formatFeature(j.features?.[0]);}
+  async function photonSearch(query){const url=new URL('https://photon.komoot.io/api/');url.search=new URLSearchParams({q:query,limit:'5',lang:'id',countrycode:'ID'});const r=await fetch(url,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error('forward geocoding');const j=await r.json();return formatFeature(j.features?.[0]);}
+  function formatFeature(feature){if(!feature?.geometry?.coordinates)return null;const [lng,lat]=feature.geometry.coordinates.map(Number),p=feature.properties||{};if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;const parts=[p.name,p.housenumber,p.street,p.suburb,p.district,p.city,p.county,p.state,p.postcode,p.country].filter(Boolean);const unique=[...new Map(parts.map(x=>[String(x).toLowerCase(),String(x)])).values()];return{lat,lng,address:unique.join(', ')||'Lokasi yang dibagikan'};}
+  async function resolveShortUrl(value){const endpoint='/api/resolve-map-share?url='+encodeURIComponent(value);const r=await fetch(endpoint,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('short-link');return r.json();}
+  async function run(){
+    if(!raw.trim()){setError('Tidak ada alamat atau tautan lokasi yang diterima. Buka MyAnjem lalu masukkan lokasi tujuan secara manual.');return;}
+    let coords=parseCoords(raw), address=stripSharedUrl(text)||stripSharedUrl(title);
+    const genericTitles=new Set(['google maps','maps','location','lokasi','shared location','bagikan lokasi']);
+    if(genericTitles.has(address.toLowerCase()))address='';
+    if(!address&&sharedUrl){try{const u=new URL(sharedUrl);for(const key of ['q','query','daddr','destination','name']){const val=u.searchParams.get(key);if(val&&!parseCoords(val)){address=val.trim();break;}}}catch(_){}}
+    if(!coords&&sharedUrl){try{const result=await resolveShortUrl(sharedUrl);coords=result.coordinates||parseCoords(result.url||'');if(!address&&result.title&&!genericTitles.has(result.title.toLowerCase()))address=result.title;}catch(_){} }
+    if(!coords){const urlCoords=parseCoords(sharedUrl);if(urlCoords)coords=urlCoords;}
+    let selectedLocation=null;
+    if(coords){selectedLocation={...coords,address:'Lokasi yang dibagikan'};try{const reverse=await photonReverse(coords);if(reverse?.address)selectedLocation={...selectedLocation,address:reverse.address};}catch(_){}}
+    else if(address){try{selectedLocation=await photonSearch(address);}catch(_){}}
+    if(!selectedLocation){setError('Tautan mungkin berupa tautan pendek yang tidak dapat dibaca, atau nama tempat belum ditemukan. Coba bagikan lokasi sebagai tautan Google Maps lengkap atau salin koordinatnya.');return;}
+    try{localStorage.setItem('ma2_shared_destination',JSON.stringify({...selectedLocation,createdAt:Date.now(),source:'share-target'}));}catch(_){setError('Penyimpanan lokasi di perangkat tidak tersedia. Buka pemesanan dan masukkan alamat secara manual.');return;}
+    status.textContent='Lokasi tujuan berhasil diterima. Membuka halaman pemesanan MyAnjem…';
+    setTimeout(()=>{location.href='/order?shared=1';},450);
+  }
+  run().catch(()=>setError('Terjadi kendala saat membaca tautan lokasi. Buka pemesanan dan masukkan alamat secara manual.'));
+})();
+</script></body></html>

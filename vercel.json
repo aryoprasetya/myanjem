@@ -69,6 +69,10 @@
   ],
   "rewrites": [
     {
+      "source": "/share-location",
+      "destination": "/share-location.html"
+    },
+    {
       "source": "/home",
       "destination": "/home.html"
     },

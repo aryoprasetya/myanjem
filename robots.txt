@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /share-location
 
 Sitemap: https://www.myanjem.my.id/sitemap.xml
