@@ -249,7 +249,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.4">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.5">
 
 <style id="myanjem-location-search-v6-11-4">
 .ma-location-field{position:relative;min-width:0}.ma-location-input-row{align-items:stretch}.ma-location-input-row input{min-width:0}.ma-location-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.ma-location-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0d8e4;background:#fff7fb;color:#a52b68;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}.ma-location-chip:hover{background:#ffeaf4;border-color:#eab1cc}.ma-location-hint{font-size:11px;color:#817985;margin-top:7px}.ma-location-hint code{background:#f7f2f6;padding:2px 5px;border-radius:5px;color:#66515e}.ma-share-hint{font-size:11px;color:#887b86;display:inline-flex;align-items:center;gap:4px}.ma-location-results:empty{display:none}.ma-location-results .suggestions{margin-top:7px;max-height:300px}.ma-location-results .suggestion{padding:10px 12px}.ma-place-result{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ma-place-result-main{min-width:0;display:grid;gap:2px}.ma-place-result-title{font-size:13px;font-weight:700;color:#302832;overflow-wrap:anywhere}.ma-place-result-subtitle{font-size:11px;color:#77717b;line-height:1.35;overflow-wrap:anywhere}.ma-place-result-meta{display:flex;align-items:center;gap:6px;flex:none}.ma-place-category{font-size:10px;color:#a52b68;background:#fff0f6;border-radius:99px;padding:3px 6px;white-space:nowrap}.ma-place-distance{font-size:10px;color:#77717b;white-space:nowrap}.ma-place-empty{padding:10px 12px;font-size:12px;color:#77717b}.ma-place-loading{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;color:#77717b}.ma-place-loading i{font-size:16px;color:#e83e8c;animation:ma-place-spin .8s linear infinite}@keyframes ma-place-spin{to{transform:rotate(360deg)}}
@@ -346,7 +346,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class="active"><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
 <div id="modalHost"></div><div aria-live="polite" class="toast-host" id="toastHost"></div>
-<script src="/myanjem-config.js?v=6.11.4"></script><script src="/myanjem-turnstile.js?v=6.11.4"></script>
+<script src="/myanjem-config.js?v=6.11.5"></script><script src="/myanjem-turnstile.js?v=6.11.5"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -579,7 +579,7 @@ function apiPostFrame(action, payload = {}) {
   function updateRiderMap(){if(!riderLoc.pickup&&!riderLoc.dropoff)return;const map=ensureMap('riderMap');if(!map)return;if(riderLoc.pickup)setMarker('riderMap','pickup',riderLoc.pickup,'pickup','Penjemputan');if(riderLoc.dropoff)setMarker('riderMap','dropoff',riderLoc.dropoff,'dropoff','Tujuan');if(riderLoc.pickup&&riderLoc.dropoff){const b=L.latLngBounds([[riderLoc.pickup.lat,riderLoc.pickup.lng],[riderLoc.dropoff.lat,riderLoc.dropoff.lng]]);map.fitBounds(b.pad(.18));}else{const p=riderLoc.pickup||riderLoc.dropoff;map.setView([p.lat,p.lng],15)}}
   async function drawRiderRoute(){if(!riderLoc.pickup||!riderLoc.dropoff||!window.L)return;try{const a=riderLoc.pickup,b=riderLoc.dropoff;const url=`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`;const res=await fetch(url);const j=await res.json();if(j.code==='Ok'&&j.routes?.[0]){const r=j.routes[0];routeInfo={distanceKm:r.distance/1000,durationMin:r.duration/60,geometry:r.geometry.coordinates.map(x=>[x[1],x[0]])};if(routeLine)routeLine.remove();routeLine=L.polyline(routeInfo.geometry,{color:'#e83e8c',weight:5,opacity:.8}).addTo(maps.riderMap);refreshQuote();}else throw new Error('Rute tidak tersedia')}catch(e){const km=haversine(riderLoc.pickup,riderLoc.dropoff)*1.25;routeInfo={distanceKm:km,durationMin:km/25*60,geometry:null};refreshQuote();toast('Jarak memakai estimasi sementara. Rute jalan tidak berhasil dimuat.','error')}}
   function haversine(a,b){const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lng-a.lng)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-  const PHOTON_API='https://photon.komoot.io';
+  const GEOCODE_API='/api/geocode';
   const placeSearchControllers={};
   let lastKnownSearchPosition=null;
   let sharedDestinationApplied=false;
@@ -627,23 +627,24 @@ function apiPostFrame(action, payload = {}) {
     setLocationInputState(kind,true);
   }
   async function photonSearch(query,options={}){
-    const params=new URLSearchParams({q:query,limit:String(options.limit||8),lang:'id',countrycode:'ID'});
-    const near=options.near;if(near&&Number.isFinite(Number(near.lat))&&Number.isFinite(Number(near.lng))){params.set('lat',String(near.lat));params.set('lon',String(near.lng));params.set('zoom','14');params.set('location_bias_scale','0.15');}
-    if(options.nearbyMall)params.append('osm_tag','shop:mall');
-    const response=await fetch(`${PHOTON_API}/api/?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'},signal:options.signal});
-    if(!response.ok)throw new Error('Layanan pencarian lokasi sedang tidak tersedia. Coba beberapa saat lagi.');
-    const data=await response.json();const normalized=(data.features||[]).map(normalizePhotonFeature).filter(Boolean);
+    const proxyParams=new URLSearchParams({mode:'search',q:query,limit:String(options.limit||8)});
+    const near=options.near;if(near&&Number.isFinite(Number(near.lat))&&Number.isFinite(Number(near.lng))){proxyParams.set('lat',String(near.lat));proxyParams.set('lon',String(near.lng));proxyParams.set('zoom','14');proxyParams.set('location_bias_scale','0.15');}
+    if(options.nearbyMall)proxyParams.set('nearbyMall','1');
+    const response=await fetch(`${GEOCODE_API}?${proxyParams.toString()}`,{headers:{'Accept':'application/geo+json, application/json'},signal:options.signal,cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.ok)throw new Error(data.message||`Pencarian lokasi gagal (HTTP ${response.status}).`);
+    const normalized=(data.features||[]).map(normalizePhotonFeature).filter(Boolean);
     if(near)normalized.sort((a,b)=>haversine(near,a)-haversine(near,b));
     return normalized;
   }
   async function photonReverse(lat,lng){
-    const params=new URLSearchParams({lat:String(lat),lon:String(lng),lang:'id'});
-    const response=await fetch(`${PHOTON_API}/reverse?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'}});
-    if(!response.ok)throw new Error('Alamat koordinat belum dapat dikenali.');
-    const data=await response.json();return normalizePhotonFeature(data.features?.[0]);
+    const proxyParams=new URLSearchParams({mode:'reverse',lat:String(lat),lon:String(lng)});
+    const response=await fetch(`${GEOCODE_API}?${proxyParams.toString()}`,{headers:{'Accept':'application/geo+json, application/json'},cache:'no-store'});
+    const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.message||'Alamat koordinat belum dapat dikenali.');
+    return normalizePhotonFeature(data.features?.[0]);
   }
   async function resolveSharedMapUrl(url){const endpoint='/api/resolve-map-share?url='+encodeURIComponent(url);const response=await fetch(endpoint,{headers:{'Accept':'application/json'}});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.message||'Tautan lokasi tidak dapat dibaca.');return data;}
-  async function photonNearbyPlaces(near){const params=new URLSearchParams({lat:String(near.lat),lon:String(near.lng),limit:'18',lang:'id'});params.append('osm_tag','amenity');params.append('osm_tag','shop');const response=await fetch(`${PHOTON_API}/reverse?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'}});if(!response.ok)throw new Error('Tempat sekitar belum dapat dimuat.');const data=await response.json();return(data.features||[]).map(normalizePhotonFeature).filter(Boolean);}
+  async function photonNearbyPlaces(near){const params=new URLSearchParams({mode:'nearby',lat:String(near.lat),lon:String(near.lng)});const response=await fetch(`${GEOCODE_API}?${params.toString()}`,{headers:{'Accept':'application/geo+json, application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.message||'Tempat sekitar belum dapat dimuat.');return(data.features||[]).map(normalizePhotonFeature).filter(Boolean);}
   function schedulePlaceSearch(kind){
     const input=$(locationInputId(kind));if(!input)return;
     const current=input.value.trim();
@@ -974,6 +975,6 @@ function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.4"></script>
+<script defer src="/myanjem-global.js?v=6.11.5"></script>
 </body>
 </html>

@@ -177,11 +177,11 @@
             <a href="https://www.instagram.com/prasetyastudio/" target="_blank" rel="noopener noreferrer">@prasetyastudio</a>
             <a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
-          <button class="ma-install-app" type="button" data-ma-install-app><i class="bx bx-download" aria-hidden="true"></i><span>Install aplikasi MyAnjem</span></button>
+          <button class="ma-install-app" type="button" data-ma-install-app><i class="bx bx-download" aria-hidden="true"></i><span>Cara install MyAnjem</span></button>
         </section>
         <section class="ma-footer-column"><h2>Layanan</h2><a href="/order">Pesan perjalanan</a><a href="/track">Lacak pesanan</a><a href="/invoice">Invoice perjalanan</a><a href="/driver">Portal driver</a></section>
         <section class="ma-footer-column"><h2>Informasi</h2><a href="/about">Tentang MyAnjem</a><a href="/mentalhealth">Sehat Jiwa</a><a href="/account">Akun pengguna</a><a href="/invoice">Invoice</a></section>
-        <section class="ma-footer-column ma-footer-contact"><h2>Hubungi kami</h2><a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">+62 851-4308-0554</a><a href="tel:+6285143080554">Telepon</a><a href="mailto:anjem.my.id@gmail.com">Email MyANJEM</a><a href="mailto:prasetyastudioservicehub@gmail.com">Email Prasetya Studio</a><span>Instagram @myanjem <br>Instagram @prasetyastudio</br></span></section>
+        <section class="ma-footer-column ma-footer-contact"><h2>Hubungi kami</h2><a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp +62 851-4308-0554</a><a href="tel:+6285143080554">Telepon</a><a href="mailto:anjem.my.id@gmail.com">anjem.my.id@gmail.com · Jam Kerja</a><a href="mailto:prasetyastudioservicehub@gmail.com">prasetyastudioservicehub@gmail.com · 24 Jam</a><span>Ikuti Instagram @myanjem dan @prasetyastudio.</span></section>
       </div>
       <div class="ma-footer-bottom"><span>© ${new Date().getFullYear()} MyAnjem. Hak cipta dilindungi.</span><span>Your Ride, Your Way.</span></div>`;
     return footer;
@@ -226,38 +226,25 @@
 
   function syncGlobalAuthUi(){ refreshHeaderAccount(); }
 
-  let deferredInstallPrompt = null;
-
   function setupPwaInstall(){
-    const buttons = () => Array.from(document.querySelectorAll('[data-ma-install-app]'));
-    window.addEventListener('beforeinstallprompt', event => {
-      event.preventDefault();
-      deferredInstallPrompt = event;
-      buttons().forEach(button => { button.disabled = false; button.setAttribute('aria-label', 'Install aplikasi MyAnjem'); });
+    const buttons = Array.from(document.querySelectorAll('[data-ma-install-app]'));
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      buttons.forEach(button => { button.hidden = true; });
+      return;
+    }
+    // Do not intercept beforeinstallprompt: Chrome can show and manage its native
+    // installation UI. This CTA explains the supported browser-menu flow.
+    buttons.forEach(button => {
+      button.setAttribute('aria-label', 'Petunjuk memasang aplikasi MyAnjem');
     });
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      buttons().forEach(button => { button.hidden = true; });
-    });
-    document.addEventListener('click', async event => {
+    document.addEventListener('click', event => {
       const button = event.target.closest('[data-ma-install-app]');
       if (!button) return;
-      if (!deferredInstallPrompt) {
-        window.alert('Untuk memasang MyAnjem melalui Chrome, buka menu ⋮ lalu pilih “Install app” atau “Tambahkan ke layar utama”.');
-        return;
-      }
-      button.disabled = true;
-      try {
-        await deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') button.hidden = true;
-      } catch (error) {
-        console.warn('[MyAnjem PWA] Prompt instalasi gagal:', error);
-        window.alert('Menu instalasi belum dapat dibuka. Gunakan menu Chrome ⋮ lalu pilih “Install app”.');
-      } finally {
-        deferredInstallPrompt = null;
-        button.disabled = false;
-      }
+      window.alert('Untuk memasang MyAnjem, buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”. Jika pilihan belum terlihat, buka MyAnjem melalui Chrome dan pastikan koneksi internet aktif.');
+    });
+    window.addEventListener('appinstalled', () => {
+      buttons.forEach(button => { button.hidden = true; });
     });
   }
 

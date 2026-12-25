@@ -27,8 +27,9 @@
     return null;
   }
   function stripSharedUrl(value){return String(value||'').replace(/https?:\/\/\S+/g,' ').replace(/geo:\S+/gi,' ').replace(/\s+/g,' ').trim().slice(0,240);}
-  async function photonReverse(coords){const url=new URL('https://photon.komoot.io/reverse');url.search=new URLSearchParams({lat:String(coords.lat),lon:String(coords.lng),lang:'id'});const r=await fetch(url,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error('reverse geocoding');const j=await r.json();return formatFeature(j.features?.[0]);}
-  async function photonSearch(query){const url=new URL('https://photon.komoot.io/api/');url.search=new URLSearchParams({q:query,limit:'5',lang:'id',countrycode:'ID'});const r=await fetch(url,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error('forward geocoding');const j=await r.json();return formatFeature(j.features?.[0]);}
+  async function geocodeRequest(params){const r=await fetch('/api/geocode?'+params.toString(),{headers:{Accept:'application/geo+json, application/json'},cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.message||'Pencarian lokasi belum tersedia.');return j;}
+  async function photonReverse(coords){const j=await geocodeRequest(new URLSearchParams({mode:'reverse',lat:String(coords.lat),lon:String(coords.lng)}));return formatFeature(j.features?.[0]);}
+  async function photonSearch(query){const j=await geocodeRequest(new URLSearchParams({mode:'search',q:query,limit:'5'}));return formatFeature(j.features?.[0]);}
   function formatFeature(feature){if(!feature?.geometry?.coordinates)return null;const [lng,lat]=feature.geometry.coordinates.map(Number),p=feature.properties||{};if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;const parts=[p.name,p.housenumber,p.street,p.suburb,p.district,p.city,p.county,p.state,p.postcode,p.country].filter(Boolean);const unique=[...new Map(parts.map(x=>[String(x).toLowerCase(),String(x)])).values()];return{lat,lng,address:unique.join(', ')||'Lokasi yang dibagikan'};}
   async function resolveShortUrl(value){const endpoint='/api/resolve-map-share?url='+encodeURIComponent(value);const r=await fetch(endpoint,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('short-link');return r.json();}
   async function run(){

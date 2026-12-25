@@ -75,7 +75,7 @@ PWA manifest, ikon 192×192/512×512, maskable icon, service worker, halaman off
 
 Setelah domain live dengan HTTPS:
 1. Buka `https://www.myanjem.my.id` menggunakan Chrome Android.
-2. Ketuk tombol **Install aplikasi MyAnjem** di footer bila Chrome sudah menampilkan prompt.
+2. Gunakan menu Chrome (⋮) → **Install app** atau **Tambahkan ke layar utama**. Tombol petunjuk di footer menjelaskan langkah pemasangan.
 3. Bila prompt belum muncul, buka menu Chrome `⋮` → **Install app** atau **Tambahkan ke layar utama**.
 
 Ketersediaan prompt diputuskan browser/perangkat. Tombol footer memberi instruksi fallback jika Chrome belum menyediakan prompt instalasi.
