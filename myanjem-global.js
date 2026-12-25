@@ -181,7 +181,7 @@
         </section>
         <section class="ma-footer-column"><h2>Layanan</h2><a href="/order">Pesan perjalanan</a><a href="/track">Lacak pesanan</a><a href="/invoice">Invoice perjalanan</a><a href="/driver">Portal driver</a></section>
         <section class="ma-footer-column"><h2>Informasi</h2><a href="/about">Tentang MyAnjem</a><a href="/mentalhealth">Sehat Jiwa</a><a href="/account">Akun pengguna</a><a href="/invoice">Invoice</a></section>
-        <section class="ma-footer-column ma-footer-contact"><h2>Hubungi kami</h2><a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp +62 851-4308-0554</a><a href="tel:+6285143080554">Telepon</a><a href="mailto:anjem.my.id@gmail.com">anjem.my.id@gmail.com · Jam Kerja</a><a href="mailto:prasetyastudioservicehub@gmail.com">prasetyastudioservicehub@gmail.com · 24 Jam</a><span>Ikuti Instagram @myanjem dan @prasetyastudio.</span></section>
+        <section class="ma-footer-column ma-footer-contact"><h2>Hubungi kami</h2><a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+6285143080554">Telepon</a><a href="mailto:anjem.my.id@gmail.com">Email MyANJEM</a><a href="mailto:prasetyastudioservicehub@gmail.com">Email Prasetya Studio</a><span>Instagram @myanjem <br>Instagram @prasetyastudio</br></span></section>
       </div>
       <div class="ma-footer-bottom"><span>© ${new Date().getFullYear()} MyAnjem. Hak cipta dilindungi.</span><span>Your Ride, Your Way.</span></div>`;
     return footer;
