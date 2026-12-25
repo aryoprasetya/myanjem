@@ -193,7 +193,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.2">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.3">
 </head>
 <body data-page="driver">
   <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -235,7 +235,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   <!--<nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/order#track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>-->
   <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
   <div id="modalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
-  <script src="/myanjem-config.js?v=6.11.2"></script><script src="/myanjem-turnstile.js?v=6.11.2"></script>
+  <script src="/myanjem-config.js?v=6.11.3"></script><script src="/myanjem-turnstile.js?v=6.11.3"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
@@ -264,7 +264,7 @@ let driverDashboardRevision = 0;
   const PAGE_FILES={home:'/home',passenger:'/order',driver:'/driver',admin:'/mimin',account:'/account'};
   function routeTo(page,hash=''){location.href=(PAGE_FILES[page]||PAGE_FILES.home)+hash;}
 
-  /* ---------------------- API JSONP / LOCAL PREVIEW ---------------------- */
+  /* ---------------------- API POST BRIDGE / LOCAL PREVIEW ---------------------- */
   function apiJsonp(action,payload={}){
     return new Promise((resolve,reject)=>{
       const callback='__ma2_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -417,7 +417,7 @@ function apiPostFrame(action, payload = {}) {
       return no('Aksi demo tidak dikenali.');
     }catch(e){return no(e.message||'Kesalahan demo.');}
   }
-  async function apiCall(action,payload={}){const usePost=BACKEND_MODE&&['sendEmailOtp','registerDriver','driverLogin','driverDashboard','driverUpdate','driverLocation','driverAction','getOrder','cancelCustomerOrder','submitPaymentReference','requestWithdrawal','logout','forgotPassword'].includes(action);const r=usePost?await apiPostFrame(action,payload):await rpc(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
+  async function apiCall(action,payload={}){const r=BACKEND_MODE?await apiPostFrame(action,payload):await demoApi(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
 
   /* ---------------------- NAVIGATION / GLOBAL UI ---------------------- */
   function hideViews(){['homeView','riderView','trackView','driverView','adminView'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});}
@@ -855,6 +855,6 @@ async function toggleDriverOnline() {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.2"></script>
+<script defer src="/myanjem-global.js?v=6.11.3"></script>
 </body>
 </html>

@@ -193,7 +193,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.2">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.3">
 </head>
 <body data-page="admin">
   <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -240,7 +240,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   const PAGE_FILES={home:'/home',passenger:'/order',driver:'/driver',admin:'/mimin',account:'/account'};
   function routeTo(page,hash=''){location.href=(PAGE_FILES[page]||PAGE_FILES.home)+hash;}
 
-  /* ---------------------- API JSONP / LOCAL PREVIEW ---------------------- */
+  /* ---------------------- API POST BRIDGE / LOCAL PREVIEW ---------------------- */
   function apiJsonp(action,payload={}){
     return new Promise((resolve,reject)=>{
       const callback='__ma2_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -303,7 +303,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
       return no('Aksi demo tidak dikenali.');
     }catch(e){return no(e.message||'Kesalahan demo.');}
   }
-  async function apiCall(action,payload={}){const usePost=BACKEND_MODE&&['adminLogin','adminDashboard','adminAction','adminDriverDocument','logout'].includes(action);const r=usePost?await apiPostFrame(action,payload):await rpc(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
+  async function apiCall(action,payload={}){const r=BACKEND_MODE?await apiPostFrame(action,payload):await demoApi(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
   function isTrustedMyAnjemPostOrigin(origin) {
   return origin === 'https://script.google.com' ||
     origin === 'https://script.googleusercontent.com' ||
@@ -548,6 +548,6 @@ function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.2"></script>
+<script defer src="/myanjem-global.js?v=6.11.3"></script>
 </body>
 </html>

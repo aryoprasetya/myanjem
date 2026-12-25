@@ -337,7 +337,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(max-width:640px){.holiday-ticker{width:calc(100% - 24px);margin:13px auto 15px;min-height:40px}.holiday-ticker-track{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.holiday-ticker-marquee{animation:none;transform:none}.holiday-ticker-marquee span[aria-hidden="true"]{display:none}.holiday-ticker-track{white-space:normal}}
 </style>
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.2">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.3">
 <script type="application/ld+json">{
  "@context":"https://schema.org",
  "@type":"Organization",
@@ -418,7 +418,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   const PAGE_FILES={home:'/home',passenger:'/order',driver:'/driver',admin:'/mimin',account:'/account'};
   function routeTo(page,hash=''){location.href=(PAGE_FILES[page]||PAGE_FILES.home)+hash;}
 
-  /* ---------------------- API JSONP / LOCAL PREVIEW ---------------------- */
+  /* ---------------------- API POST BRIDGE / LOCAL PREVIEW ---------------------- */
   function apiJsonp(action,payload={}){
     return new Promise((resolve,reject)=>{
       const callback='__ma2_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -441,6 +441,71 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
       }catch(error){cleanup();reject(error);}
     });
   }
+  function isTrustedMyAnjemPostOrigin(origin) {
+    return origin === 'https://script.google.com' ||
+      origin === 'https://script.googleusercontent.com' ||
+      /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(origin);
+  }
+
+  function apiPostFrame(action, payload = {}) {
+    return new Promise((resolve, reject) => {
+      const nonce = 'ma4_' + Date.now() + '_' + Math.random().toString(36).slice(2, 14);
+      const frame = document.createElement('iframe');
+      frame.name = 'ma4_post_' + nonce;
+      frame.hidden = true;
+      frame.setAttribute('aria-hidden', 'true');
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = API_URL;
+      form.target = frame.name;
+      form.enctype = 'application/x-www-form-urlencoded';
+      form.hidden = true;
+
+      Object.entries({ ma2: '1', action, nonce, payload: JSON.stringify(payload) }).forEach(([key, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = String(value);
+        form.appendChild(input);
+      });
+
+      let finished = false;
+      let timer;
+      const cleanup = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        form.remove();
+        frame.remove();
+      };
+
+      const onMessage = (event) => {
+        const data = event.data;
+        const fromExpectedFrame = event.source === frame.contentWindow;
+        const fromAppsScriptSandbox = isTrustedMyAnjemPostOrigin(event.origin);
+        if ((!fromExpectedFrame && !fromAppsScriptSandbox) ||
+            !data || data.__myanjem !== true || data.nonce !== nonce) return;
+        cleanup();
+        const result = data.result || {};
+        if (result.ok === true) resolve(result);
+        else reject(new Error(result.message || 'Permintaan gagal diproses server.'));
+      };
+
+      window.addEventListener('message', onMessage);
+      timer = setTimeout(() => {
+        cleanup();
+        reject(new Error('Respons API MyAnjem tidak diterima. Periksa deployment Apps Script dan koneksi internet.'));
+      }, 45000);
+
+      document.body.appendChild(frame);
+      document.body.appendChild(form);
+      try { form.submit(); }
+      catch (error) { cleanup(); reject(error); }
+    });
+  }
+
   function rpc(action,payload={}){
     if(BACKEND_MODE)return apiJsonp(action,payload);
     return demoApi(action,payload);
@@ -481,7 +546,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
       return no('Aksi demo tidak dikenali.');
     }catch(e){return no(e.message||'Kesalahan demo.');}
   }
-  async function apiCall(action,payload={}){const r=await rpc(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
+  async function apiCall(action,payload={}){const r=BACKEND_MODE?await apiPostFrame(action,payload):await demoApi(action,payload);if(!r||!r.ok)throw new Error(r?.message||'Permintaan gagal.');return r}
 
   /* ---------------------- NAVIGATION / GLOBAL UI ---------------------- */
   function hideViews(){['homeView','riderView','trackView','driverView','adminView'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});}
@@ -624,6 +689,6 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.2"></script>
+<script defer src="/myanjem-global.js?v=6.11.3"></script>
 </body>
 </html>
