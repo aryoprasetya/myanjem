@@ -249,7 +249,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.7">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.10">
 
 <style id="myanjem-location-search-v6-11-4">
 .ma-location-field{position:relative;min-width:0}.ma-location-input-row{align-items:stretch}.ma-location-input-row input{min-width:0}.ma-location-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.ma-location-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0d8e4;background:#fff7fb;color:#a52b68;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}.ma-location-chip:hover{background:#ffeaf4;border-color:#eab1cc}.ma-location-hint{font-size:11px;color:#817985;margin-top:7px}.ma-location-hint code{background:#f7f2f6;padding:2px 5px;border-radius:5px;color:#66515e}.ma-share-hint{font-size:11px;color:#887b86;display:inline-flex;align-items:center;gap:4px}.ma-location-results:empty{display:none}.ma-location-results .suggestions{margin-top:7px;max-height:300px}.ma-location-results .suggestion{padding:10px 12px}.ma-place-result{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ma-place-result-main{min-width:0;display:grid;gap:2px}.ma-place-result-title{font-size:13px;font-weight:700;color:#302832;overflow-wrap:anywhere}.ma-place-result-subtitle{font-size:11px;color:#77717b;line-height:1.35;overflow-wrap:anywhere}.ma-place-result-meta{display:flex;align-items:center;gap:6px;flex:none}.ma-place-category{font-size:10px;color:#a52b68;background:#fff0f6;border-radius:99px;padding:3px 6px;white-space:nowrap}.ma-place-distance{font-size:10px;color:#77717b;white-space:nowrap}.ma-place-empty{padding:10px 12px;font-size:12px;color:#77717b}.ma-place-loading{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;color:#77717b}.ma-place-loading i{font-size:16px;color:#e83e8c;animation:ma-place-spin .8s linear infinite}@keyframes ma-place-spin{to{transform:rotate(360deg)}}
@@ -346,13 +346,13 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class="active"><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
 <div id="modalHost"></div><div aria-live="polite" class="toast-host" id="toastHost"></div>
-<script src="/myanjem-config.js?v=6.11.7"></script><script src="/myanjem-turnstile.js?v=6.11.7"></script>
+<script src="/myanjem-config.js?v=6.11.10"></script><script src="/myanjem-turnstile.js?v=6.11.10"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 'use strict';
   // Backend Google Database hanya sebagai API; website tetap di hosting statis.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
+  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
   const BACKEND_MODE = /^https:\/\//i.test(API_URL) && !API_URL.includes('TEMPEL_URL');
   const $ = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -988,6 +988,6 @@ function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.7"></script>
+<script defer src="/myanjem-global.js?v=6.11.10"></script>
 </body>
 </html>

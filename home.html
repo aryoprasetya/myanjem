@@ -337,7 +337,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(max-width:640px){.holiday-ticker{width:calc(100% - 24px);margin:13px auto 15px;min-height:40px}.holiday-ticker-track{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.holiday-ticker-marquee{animation:none;transform:none}.holiday-ticker-marquee span[aria-hidden="true"]{display:none}.holiday-ticker-track{white-space:normal}}
 </style>
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.8">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.10">
 <script type="application/ld+json">{
  "@context":"https://schema.org",
  "@type":"Organization",
@@ -486,10 +486,11 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   <div id="modalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
   <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/myanjem-config.js?v=6.11.10"></script>
   <script>
 'use strict';
   // Backend Google Database hanya sebagai API; website tetap di hosting statis.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
+  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
   const BACKEND_MODE = /^https:\/\//i.test(API_URL) && !API_URL.includes('TEMPEL_URL');
   const $ = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -920,6 +921,6 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.8"></script>
+<script defer src="/myanjem-global.js?v=6.11.10"></script>
 </body>
 </html>

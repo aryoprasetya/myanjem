@@ -330,7 +330,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.7">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.10">
 </head>
 <body>
 <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -356,9 +356,10 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <p class="footnote" style="text-align:center">© <span id="year"></span> MyAnjem · Your Ride, Your Way.</p></main>
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class="active"><i class="bx bx-user-circle"></i>Akun</a></nav>
 <div id="accountModalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
-<script>
+<script src="/myanjem-config.js?v=6.11.10"></script>
+  <script>
 'use strict';
-const API_URL='https://script.google.com/macros/s/AKfycbwt335iYhISEc2K3MadptgWrt23DJr72nyG_Bq5t2ItD6H4nV7LnVubpY_3LIMPHono/exec';
+const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0),date=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})};
 const tokenKey='ma2_rider_token';let riderToken=localStorage.getItem(tokenKey)||sessionStorage.getItem(tokenKey)||'',rider=null,orders=[],totalSpent=0,resetDialogTrigger=null;
 
@@ -728,5 +729,5 @@ $('year').textContent=new Date().getFullYear();loadAccount();const authMode=new 
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.7"></script>
+<script defer src="/myanjem-global.js?v=6.11.10"></script>
 </body></html>

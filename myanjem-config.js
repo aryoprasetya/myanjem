@@ -1,5 +1,6 @@
-/* Public configuration only. Never place the Turnstile secret in this file. */
+/* Public configuration only. Never place the Apps Script URL or Turnstile secret here. */
 window.MYANJEM_CONFIG = Object.freeze({
-  turnstileSiteKey: 'PASTE_CLOUDFLARE_TURNSTILE_SITE_KEY',
+  apiBaseUrl: 'https://myanjem-api.prasetyastudioservicehub.workers.dev/',
+  turnstileSiteKey: '0x4AAAAAAHA4QHhkYhtUiH5a',
   canonicalOrigin: 'https://www.myanjem.my.id'
 });
