@@ -172,16 +172,33 @@
         <section class="ma-footer-about">
           <a class="ma-footer-brand" href="/home" aria-label="MyAnjem beranda"><img src="${escapeAttribute(footerLogo)}" alt="Logo MyAnjem"></a>
           <p>MyAnjem menghubungkan penumpang dengan mitra pengemudi untuk perjalanan yang lebih mudah, tertata, dan nyaman.</p>
-          <div class="ma-footer-social" aria-label="Kanal resmi MyAnjem">
-            <a href="https://www.instagram.com/myanjem/" target="_blank" rel="noopener noreferrer">Instagram @myanjem</a>
-            <a href="https://www.instagram.com/prasetyastudio/" target="_blank" rel="noopener noreferrer">@prasetyastudio</a>
-            <a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
           <button class="ma-install-app" type="button" data-ma-install-app><i class="bx bx-download" aria-hidden="true"></i><span>Cara install MyAnjem</span></button>
         </section>
         <section class="ma-footer-column"><h2>Layanan</h2><a href="/order">Pesan perjalanan</a><a href="/track">Lacak pesanan</a><a href="/invoice">Invoice perjalanan</a><a href="/driver">Portal driver</a></section>
         <section class="ma-footer-column"><h2>Informasi</h2><a href="/about">Tentang MyAnjem</a><a href="/mentalhealth">Sehat Jiwa</a><a href="/account">Akun pengguna</a><a href="/invoice">Invoice</a><a href="/privacy">Kebijakan Privasi</a><a href="/terms">Syarat & Ketentuan</a></section>
-        <section class="ma-footer-column ma-footer-contact"><h2>Hubungi kami</h2><a href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer">WhatsApp +62 851-4308-0554</a><a href="tel:+6285143080554">Telepon</a><a href="mailto:anjem.my.id@gmail.com">anjem.my.id@gmail.com · Jam Kerja</a><a href="mailto:prasetyastudioservicehub@gmail.com">prasetyastudioservicehub@gmail.com · 24 Jam</a><span>Ikuti Instagram @myanjem dan @prasetyastudio.</span></section>
+        <section class="ma-footer-column ma-footer-contact">
+          <h2>Hubungi kami</h2>
+          <div class="ma-footer-contact-links" aria-label="Kontak dan media sosial MyAnjem">
+            <a class="ma-footer-contact-link" href="https://wa.me/6285143080554" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp MyAnjem +62 851-4308-0554" title="WhatsApp MyAnjem">
+              <i class="bx bxl-whatsapp" aria-hidden="true"></i><span class="ma-footer-contact-label">WhatsApp +62 851-4308-0554</span>
+            </a>
+            <a class="ma-footer-contact-link" href="tel:+6285143080554" aria-label="Telepon MyAnjem +62 851-4308-0554" title="Telepon MyAnjem">
+              <i class="bx bx-phone" aria-hidden="true"></i><span class="ma-footer-contact-label">Telepon +62 851-4308-0554</span>
+            </a>
+            <a class="ma-footer-contact-link" href="mailto:anjem.my.id@gmail.com" aria-label="Email anjem.my.id@gmail.com" title="Email MyAnjem">
+              <i class="bx bx-envelope" aria-hidden="true"></i><span class="ma-footer-contact-label">anjem.my.id@gmail.com</span>
+            </a>
+            <a class="ma-footer-contact-link" href="mailto:prasetyastudioservicehub@gmail.com" aria-label="Email prasetyastudioservicehub@gmail.com" title="Email Prasetya Studio Service Hub">
+              <i class="bx bx-mail-send" aria-hidden="true"></i><span class="ma-footer-contact-label">prasetyastudioservicehub@gmail.com</span>
+            </a>
+            <a class="ma-footer-contact-link" href="https://www.instagram.com/myanjem/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @myanjem" title="Instagram @myanjem">
+              <i class="bx bxl-instagram" aria-hidden="true"></i><span class="ma-footer-contact-label">Instagram @myanjem</span>
+            </a>
+            <a class="ma-footer-contact-link" href="https://www.instagram.com/prasetyastudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @prasetyastudio" title="Instagram @prasetyastudio">
+              <i class="bx bxl-instagram" aria-hidden="true"></i><span class="ma-footer-contact-label">Instagram @prasetyastudio</span>
+            </a>
+          </div>
+        </section>
       </div>
       <div class="ma-footer-bottom"><span>© ${new Date().getFullYear()} MyAnjem. Hak cipta dilindungi.</span><span>Your Ride, Your Way.</span></div>`;
     return footer;

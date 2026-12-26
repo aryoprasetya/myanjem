@@ -196,3 +196,23 @@ dialog.ma-reset-dialog::backdrop{background:rgba(25,17,25,.58);backdrop-filter:b
 .ma-install-app:disabled{opacity:.6;cursor:wait}
 .ma-install-app i{font-size:17px}
 @media(prefers-reduced-motion:reduce){.ma-install-app{transition:none!important}}
+
+
+/* MyAnjem v6.11.13 — compact, non-clipping footer contact icons on mobile. */
+.ma-footer-contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.ma-footer-contact-link{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--ma-muted,#817984)!important;text-decoration:none!important;overflow-wrap:anywhere}
+.ma-footer-contact-link i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;font-size:18px;line-height:1;color:var(--ma-accent-dark,#c92d75)}
+.ma-footer-contact-label{min-width:0;overflow-wrap:anywhere}
+.ma-footer-contact-link:hover{color:var(--ma-accent-dark,#c92d75)!important}
+@media(max-width:760px){
+  .ma-footer-contact-links{display:grid;grid-template-columns:repeat(3,40px);gap:8px;width:max-content;max-width:100%;}
+  .ma-footer-contact-link{width:40px;height:40px;min-width:40px;max-width:40px;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;border:1px solid var(--ma-border,#eee8ed)!important;border-radius:11px!important;background:var(--ma-surface,#fff)!important;color:var(--ma-accent-dark,#c92d75)!important;box-sizing:border-box;overflow:hidden;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+  .ma-footer-contact-link i{width:22px;height:22px;flex:0 0 22px;font-size:23px;}
+  .ma-footer-contact-label{display:none!important}
+  .ma-footer-contact-link:active{transform:scale(.96)}
+  .ma-footer-contact-link:focus-visible{outline:3px solid var(--ma-accent,#e83e8c);outline-offset:2px}
+}
+@media(max-width:380px){
+  .ma-footer-contact-links{grid-template-columns:repeat(3,38px);gap:7px}
+  .ma-footer-contact-link{width:38px;height:38px;min-width:38px;max-width:38px}
+}

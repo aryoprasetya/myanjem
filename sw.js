@@ -1,15 +1,15 @@
-/* MyAnjem Service Worker v6.11.10
+/* MyAnjem Service Worker v6.11.13
  * Cache strategy: network-first for navigations, stale-while-revalidate for same-origin assets.
  * Never caches API responses, POST requests, or cross-origin requests.
  */
-const CACHE_NAME = 'myanjem-shell-v6.11.10';
+const CACHE_NAME = 'myanjem-shell-v6.11.13';
 const SHELL = [
   '/offline.html',
   '/manifest.webmanifest',
-  '/myanjem-consistency.css?v=6.11.10',
-  '/myanjem-global.js?v=6.11.10',
-  '/myanjem-config.js?v=6.11.10',
-  '/myanjem-turnstile.js?v=6.11.10',
+  '/myanjem-consistency.css?v=6.11.13',
+  '/myanjem-global.js?v=6.11.13',
+  '/myanjem-config.js?v=6.11.13',
+  '/myanjem-turnstile.js?v=6.11.13',
   '/home.html',
   '/share-location.html',
   '/logo.png.png',
