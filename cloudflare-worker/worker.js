@@ -1,6 +1,6 @@
 /**
  * MyAnjem API Gateway — Cloudflare Worker
- * Browser-facing API: https://myanjem-api.myanjem.workers.dev
+ * Browser-facing API: https://myanjem-api.prasetyastudioservicehub.workers.dev
  * Upstream Apps Script URL is stored as the secret MYANJEM_GAS_URL.
  * The Apps Script URL is never shipped to frontend files.
  */
@@ -49,35 +49,51 @@ function validGasUrl(raw) {
   }
 }
 
-function parseNonce(bodyText) {
-  try {
-    return String(new URLSearchParams(bodyText).get('nonce') || '')
-      .replace(/[^A-Za-z0-9_-]/g, '')
-      .slice(0, 80);
-  } catch (_) {
-    return '';
-  }
+/**
+ * Apps Script HtmlService injects root-relative CSS/JS URLs into the HTML
+ * wrapper returned by POST. Because the wrapper is served through this
+ * Worker, the browser requests /static/... from the Worker origin. Proxy only
+ * the known Google Apps Script client assets to Google's fixed host instead
+ * of treating those requests as normal MyAnjem API calls.
+ */
+function isGoogleAppsScriptStaticAsset(pathname) {
+  return /^\/static\/macros\/client\/(?:css|js)\/[A-Za-z0-9_.-]+\.(?:css|js)$/.test(pathname);
 }
 
-function postBridgeError(nonce, message, origin, allowList, status = 502) {
-  const safeMessage = String(message || 'Layanan API sedang bermasalah.').slice(0, 240);
-  const result = {
-    __myanjem: true,
-    nonce,
-    result: { ok: false, message: safeMessage }
-  };
-  const serialized = JSON.stringify(result).replace(/</g, '\\u003c');
+async function proxyGoogleAppsScriptStaticAsset(request, requestUrl, origin, allowList) {
+  const assetUrl = new URL(requestUrl.pathname + requestUrl.search, 'https://script.google.com');
+  const upstream = await fetch(assetUrl.toString(), {
+    method: 'GET',
+    headers: {
+      'Accept': request.headers.get('Accept') || '*/*',
+      'User-Agent': 'MyAnjem-Cloudflare-API-Gateway/1.0'
+    },
+    redirect: 'follow'
+  });
+
   const headers = corsHeaders(origin, allowList);
-  headers.set('Content-Type', 'text/html; charset=utf-8');
-  headers.set('Cache-Control', 'no-store, max-age=0');
+  const pathname = requestUrl.pathname;
+  const fallbackType = pathname.endsWith('.css')
+    ? 'text/css; charset=utf-8'
+    : 'application/javascript; charset=utf-8';
+
+  headers.set('Content-Type', upstream.headers.get('Content-Type') || fallbackType);
+  headers.set('Cache-Control', upstream.headers.get('Cache-Control') || 'public, max-age=3600');
   headers.set('X-Content-Type-Options', 'nosniff');
-  // This HTML is loaded in the hidden form iframe. The parent validates
-  // both event.source and the request nonce before accepting the message.
-  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' +
-    '<script>(function(){var m=' + serialized + ';' +
-    'try{window.parent.postMessage(m,"*");}catch(e){}' +
-    '})();<\\/script></body></html>';
-  return new Response(html, { status, headers });
+  headers.set('Referrer-Policy', 'no-referrer');
+
+  if (!upstream.ok) {
+    headers.set('Cache-Control', 'no-store');
+    return new Response('Google Apps Script static asset unavailable.', {
+      status: upstream.status,
+      headers
+    });
+  }
+
+  return new Response(upstream.body, {
+    status: 200,
+    headers
+  });
 }
 
 function jsonpError(requestUrl, message, origin, allowList, status = 200) {
@@ -104,6 +120,22 @@ export default {
       return jsonResponse({ ok: false, message: 'Origin tidak diizinkan.' }, 403, '', allowList);
     }
 
+    // Google Apps Script HtmlService wrapper assets injected into POST responses.
+    if (request.method === 'GET' && isGoogleAppsScriptStaticAsset(requestUrl.pathname)) {
+      try {
+        return await proxyGoogleAppsScriptStaticAsset(request, requestUrl, origin, allowList);
+      } catch (_) {
+        const headers = corsHeaders(origin, allowList);
+        headers.set('Content-Type', 'text/plain; charset=utf-8');
+        headers.set('Cache-Control', 'no-store');
+        headers.set('X-Content-Type-Options', 'nosniff');
+        return new Response('Tidak dapat memuat aset bawaan Google Apps Script.', {
+          status: 502,
+          headers
+        });
+      }
+    }
+
     if (request.method === 'OPTIONS') {
       const headers = corsHeaders(origin, allowList);
       headers.set('Cache-Control', 'no-store');
@@ -121,7 +153,7 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'MyAnjem API Gateway',
-        version: '1.0.0',
+        version: '1.0.2',
         upstreamConfigured: Boolean(env.MYANJEM_GAS_URL)
       }, 200, origin, allowList);
     }
@@ -130,8 +162,7 @@ export default {
     if (!validGasUrl(gasUrl)) {
       const message = 'Konfigurasi upstream Apps Script belum benar di Cloudflare Worker.';
       if (request.method === 'POST') {
-        const body = await request.text();
-        return postBridgeError(parseNonce(body), message, origin, allowList, 503);
+        return jsonResponse({ ok: false, message }, 503, origin, allowList);
       }
       return jsonpError(requestUrl, message, origin, allowList, 503);
     }
@@ -145,20 +176,15 @@ export default {
     }
 
     let bodyBuffer;
-    let nonce = '';
     if (request.method === 'POST') {
       const declaredLength = Number(request.headers.get('Content-Length') || 0);
       if (declaredLength > MAX_POST_BYTES) {
-        const body = await request.text();
-        return postBridgeError(parseNonce(body), 'Ukuran data melebihi batas gateway.', origin, allowList, 413);
+        return jsonResponse({ ok: false, message: 'Ukuran data melebihi batas gateway.' }, 413, origin, allowList);
       }
       bodyBuffer = await request.arrayBuffer();
       if (bodyBuffer.byteLength > MAX_POST_BYTES) {
-        const text = new TextDecoder().decode(bodyBuffer.slice(0, Math.min(bodyBuffer.byteLength, 65536)));
-        return postBridgeError(parseNonce(text), 'Ukuran data melebihi batas gateway.', origin, allowList, 413);
+        return jsonResponse({ ok: false, message: 'Ukuran data melebihi batas gateway.' }, 413, origin, allowList);
       }
-      const text = new TextDecoder().decode(bodyBuffer);
-      nonce = parseNonce(text);
     }
 
     const upstreamHeaders = new Headers();
@@ -184,12 +210,12 @@ export default {
       responseHeaders.set('X-Content-Type-Options', 'nosniff');
       responseHeaders.set('Referrer-Policy', 'no-referrer');
 
-      // Do not forward upstream frame/security headers that can refer to Google's
-      // hostname. The iframe response is intentionally served from this Worker.
+      // Return upstream body through the Worker origin; POST responses are JSON
+      // and no longer depend on Google's HtmlService iframe wrapper.
       if (!upstreamResponse.ok) {
         const message = 'Server database merespons HTTP ' + upstreamResponse.status + '.';
         if (request.method === 'POST') {
-          return postBridgeError(nonce, message, origin, allowList, 502);
+          return jsonResponse({ ok: false, message }, 502, origin, allowList);
         }
         return jsonpError(requestUrl, message, origin, allowList, 200);
       }
@@ -201,7 +227,7 @@ export default {
     } catch (error) {
       const message = 'Gateway tidak dapat menghubungi server database. Periksa deployment Apps Script.';
       if (request.method === 'POST') {
-        return postBridgeError(nonce, message, origin, allowList, 502);
+        return jsonResponse({ ok: false, message }, 502, origin, allowList);
       }
       return jsonpError(requestUrl, message, origin, allowList, 200);
     }

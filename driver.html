@@ -193,7 +193,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.10">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.12">
 </head>
 <body data-page="driver">
   <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -235,13 +235,13 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   <!--<nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/order#track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>-->
   <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
   <div id="modalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
-  <script src="/myanjem-config.js?v=6.11.10"></script><script src="/myanjem-turnstile.js?v=6.11.10"></script>
+  <script src="/myanjem-config.js?v=6.11.12"></script><script src="/myanjem-turnstile.js?v=6.11.12"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
 'use strict';
   // Backend Google Database hanya sebagai API; website tetap di hosting statis.
-  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
+  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.prasetyastudioservicehub.workers.dev';
   const BACKEND_MODE = /^https:\/\//i.test(API_URL) && !API_URL.includes('TEMPEL_URL');
   const $ = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -298,85 +298,57 @@ let driverDashboardRevision = 0;
     /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(origin);
 }
 
-function apiPostFrame(action, payload = {}) {
-  return new Promise((resolve, reject) => {
-    const nonce = 'ma4_' + Date.now() + '_' + Math.random().toString(36).slice(2, 14);
-    const frame = document.createElement('iframe');
-    frame.name = 'ma4_post_' + nonce;
-    frame.hidden = true;
-    frame.setAttribute('aria-hidden', 'true');
+async function apiPostFrame(action, payload = {}) {
+  const body = new URLSearchParams();
+  body.set('ma2', '1');
+  body.set('action', String(action || ''));
+  body.set('payload', JSON.stringify(payload || {}));
 
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = API_URL;
-    form.target = frame.name;
-    form.enctype = 'application/x-www-form-urlencoded';
-    form.hidden = true;
-
-    const params = {
-      ma2: '1',
-      action: action,
-      nonce: nonce,
-      payload: JSON.stringify(payload)
-    };
-    Object.entries(params).forEach(([key, value]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = key;
-      input.value = String(value);
-      form.appendChild(input);
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'follow',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'Accept': 'application/json'
+      },
+      body: body.toString(),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined
     });
+  } catch (error) {
+    const message = error && error.name === 'TimeoutError'
+      ? 'Server terlalu lama merespons. Periksa status pesanan sebelum mengirim ulang.'
+      : 'Tidak dapat menghubungi API MyAnjem melalui Cloudflare Worker. Periksa URL Worker dan izin Origin.';
+    throw new Error(message);
+  }
 
-    let finished = false;
-    let timer;
-    const cleanup = () => {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      window.removeEventListener('message', onMessage);
-      form.remove();
-      frame.remove();
-    };
+  const raw = await response.text();
+  let result;
+  try {
+    result = JSON.parse(raw);
+  } catch (_) {
+    throw new Error(
+      'API mengembalikan respons bukan JSON (HTTP ' + response.status + '). ' +
+      'Pastikan Code.gs MyAnjem sudah diperbarui dan Apps Script telah di-deploy dengan New version.'
+    );
+  }
 
-    const onMessage = (event) => {
-      const data = event.data;
-      const fromExpectedFrame = event.source === frame.contentWindow;
-      const fromAppsScriptSandbox = isTrustedMyAnjemPostOrigin(event.origin);
-
-      // HtmlService may post from a nested sandbox frame, so its source may
-      // not equal frame.contentWindow. Require a trusted Google origin AND
-      // the per-request nonce in that case.
-      if ((!fromExpectedFrame && !fromAppsScriptSandbox) ||
-          !data || data.__myanjem !== true || data.nonce !== nonce) {
-        return;
-      }
-
-      cleanup();
-      const result = data.result || {};
-      if (result.ok === true) {
-        resolve(result);
-      } else {
-        reject(new Error(result.message || 'Permintaan gagal diproses server.'));
-      }
-    };
-
-    window.addEventListener('message', onMessage);
-    timer = setTimeout(() => {
-      cleanup();
-      reject(new Error(
-        'Respons server tidak diterima. Permintaan mungkin sudah diproses; periksa data sebelum mencoba kembali.'
-      ));
-    }, 90000);
-
-    document.body.appendChild(frame);
-    document.body.appendChild(form);
-    try {
-      form.submit();
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
-  });
+  if (!response.ok) {
+    throw new Error(result && result.message
+      ? result.message
+      : 'Server MyAnjem merespons HTTP ' + response.status + '.');
+  }
+  if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
+    throw new Error('Format respons API MyAnjem tidak valid.');
+  }
+  if (result.ok !== true) {
+    throw new Error(result.message || 'Permintaan gagal diproses server.');
+  }
+  return result;
 }
   function demoDb(){
     try{return JSON.parse(localStorage.getItem('ma2_demo_db')||'{}')}catch(e){return {}}
@@ -857,6 +829,6 @@ async function toggleDriverOnline() {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.10"></script>
+<script defer src="/myanjem-global.js?v=6.11.12"></script>
 </body>
 </html>

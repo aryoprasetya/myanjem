@@ -129,7 +129,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.10">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.12">
 </head>
 <body>
 <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/home" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -149,13 +149,45 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 </main>
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home"><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order"><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track"><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about"><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account"><i class="bx bx-user-circle"></i>Akun</a></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="/myanjem-config.js?v=6.11.10"></script>
+<script src="/myanjem-config.js?v=6.11.12"></script>
   <script>
 'use strict';
-const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
+const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.prasetyastudioservicehub.workers.dev';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 function trustedOrigin(origin){return origin==='https://script.google.com'||origin==='https://script.googleusercontent.com'||/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(origin)}
-function api(action,payload={}){return new Promise((resolve,reject)=>{const nonce='ma5_invoice_'+Date.now()+'_'+Math.random().toString(36).slice(2,14),frame=document.createElement('iframe'),form=document.createElement('form');frame.name='invoice_'+nonce;frame.hidden=true;form.method='POST';form.action=API_URL;form.target=frame.name;form.hidden=true;form.enctype='application/x-www-form-urlencoded';Object.entries({ma2:'1',action,nonce,payload:JSON.stringify(payload)}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=String(v);form.appendChild(i)});let ended=false,timer;const clean=()=>{if(ended)return;ended=true;clearTimeout(timer);removeEventListener('message',onMessage);frame.remove();form.remove()};const onMessage=e=>{const x=e.data;if((e.source!==frame.contentWindow&&!trustedOrigin(e.origin))||!x||x.__myanjem!==true||x.nonce!==nonce)return;clean();if(x.result?.ok)resolve(x.result);else reject(new Error(x.result?.message||'Invoice tidak dapat dimuat.'))};addEventListener('message',onMessage);timer=setTimeout(()=>{clean();reject(new Error('Server belum mengirim respons.'))},60000);document.body.append(frame,form);try{form.submit()}catch(e){clean();reject(e)}})}
+async function api(action, payload = {}) {
+  const body = new URLSearchParams();
+  body.set('ma2', '1');
+  body.set('action', String(action || ''));
+  body.set('payload', JSON.stringify(payload || {}));
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store',
+      redirect: 'follow',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'Accept': 'application/json'
+      },
+      body: body.toString(),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined
+    });
+  } catch (error) {
+    throw new Error(error && error.name === 'TimeoutError'
+      ? 'Server terlalu lama merespons. Periksa kembali data sebelum mencoba ulang.'
+      : 'Tidak dapat menghubungi API MyAnjem melalui Cloudflare Worker.');
+  }
+  const raw = await response.text();
+  let result;
+  try { result = JSON.parse(raw); }
+  catch (_) {
+    throw new Error('Respons API bukan JSON (HTTP ' + response.status + '). Pastikan Code.gs sudah diperbarui dan di-deploy dengan New version.');
+  }
+  if (!response.ok) throw new Error(result.message || 'Server MyAnjem merespons HTTP ' + response.status + '.');
+  if (!result || typeof result.ok !== 'boolean') throw new Error('Format respons API MyAnjem tidak valid.');
+  if (!result.ok) throw new Error(result.message || 'Permintaan gagal.');
+  return result;
+}
 function date(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})}
 function statusLabel(s){return ({REQUESTED:'Menunggu driver',ACCEPTED:'Driver menerima',ARRIVED:'Driver tiba di jemput',ON_TRIP:'Dalam perjalanan',COMPLETED:'Perjalanan selesai',CANCELLED:'Dibatalkan',PAID:'Lunas',PAID_CASH:'Dibayar tunai',PAY_ON_COMPLETION:'Bayar setelah perjalanan',UNPAID:'Belum dibayar',WAITING_CONFIRMATION:'Menunggu verifikasi'})[s]||s||'—'}
 function renderInvoice(r){const o=r.order||{},rider=r.rider||{},driver=r.driver||null;const done=o.orderStatus==='COMPLETED';$('invoiceHost').className='invoice';$('invoiceHost').innerHTML=`<div class="invoice-head"><div class="company"><img src="logo.png.png" alt="Logo MyAnjem"><div><h1>MyAnjem</h1><p>YOUR RIDE, YOUR WAY</p><p>Invoice perjalanan elektronik</p></div></div><div class="doc-tag"><strong>INVOICE PERJALANAN</strong><small>No. ${esc(o.orderId)}</small><div style="margin-top:9px"><span class="status ${done?'done':''}">${esc(statusLabel(o.orderStatus))}</span></div></div></div><div class="invoice-body"><div class="row-two"><div><span class="label">Ditagihkan kepada</span><div class="value">${esc(rider.name||o.riderName||'Penumpang')}</div><div class="subvalue">ID pelanggan: ${esc(rider.riderId||'GUEST')}</div><div class="subvalue">Telepon: ${esc(rider.phone||'—')}</div></div><div><span class="label">Informasi invoice</span><div class="value">${esc(o.orderId)}</div><div class="subvalue">Dibuat: ${date(o.createdAt)}</div><div class="subvalue">Invoice terverifikasi oleh sistem MyAnjem</div></div></div><div class="meta-grid"><div><span class="label">Jarak perjalanan</span><div class="value">${Number(o.distanceKm||0).toFixed(1)} km</div></div><div><span class="label">Estimasi waktu</span><div class="value">${Math.round(Number(o.durationMin||0))} menit</div></div><div><span class="label">Pembayaran</span><div class="value">${o.paymentMethod==='CASH'?'Tunai':o.paymentMethod==='QRIS'?'QRIS':'Transfer'}</div></div><div><span class="label">Kendaraan</span><div class="value">${esc(o.vehicleType||'Motor')}</div></div><div><span class="label">Penumpang</span><div class="value">${o.vehicleType==='Mobil'?(Number(o.passengerCount)>=5?'5+':Number(o.passengerCount||1)):'1'} orang</div></div><div><span class="label">Waktu penjemputan</span><div class="value">${o.bookingMode==='SCHEDULED'&&o.scheduleAt?new Date(o.scheduleAt).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB':'Segera'}</div></div></div><span class="label">Rincian perjalanan</span><div class="route"><div class="route-point"><span class="label">Titik penjemputan</span><div class="value">${esc(o.pickupAddress)}</div><div class="subvalue">${Number(o.pickupLat||0).toFixed(5)}, ${Number(o.pickupLng||0).toFixed(5)}</div></div><div class="route-point destination"><span class="label">Titik tujuan</span><div class="value">${esc(o.dropoffAddress)}</div><div class="subvalue">${Number(o.dropoffLat||0).toFixed(5)}, ${Number(o.dropoffLng||0).toFixed(5)}</div></div></div><span class="label">Rincian biaya</span><table class="amount-table"><thead><tr><th>Deskripsi</th><th>Jumlah</th></tr></thead><tbody><tr><td>Jasa perjalanan ${esc(o.orderId)}</td><td>${money(o.originalFare||o.fare)}</td></tr>${o.voucherCode?`<tr><td>Voucher ${esc(o.voucherCode)}</td><td>-${money(o.discountAmount||0)}</td></tr>`:''}<tr><td><b>Total setelah diskon</b></td><td><b>${money(o.fare)}</b></td></tr><tr><td>Metode pembayaran</td><td>${o.paymentMethod==='CASH'?'Tunai':o.paymentMethod==='QRIS'?'QRIS':'Transfer'}</td></tr><tr><td>Status pembayaran</td><td>${esc(statusLabel(o.paymentStatus))}</td></tr></tbody></table><div class="grand-total"><span>Total tagihan</span><strong>${money(o.fare)}</strong></div><div class="row-two" style="margin-top:18px"><div><span class="label">Mitra pengemudi</span><div class="value">${esc(driver?.name||o.driverName||'Belum ditugaskan')}</div><div class="subvalue">${esc(driver?.vehicle||'')} ${driver?.plate?'· '+esc(driver.plate):''}</div></div><div><span class="label">Identitas penumpang</span><div class="value">${esc(rider.name||o.riderName||'Penumpang')}</div><div class="subvalue">Nomor telepon disamarkan.</div></div></div><div class="bottom-grid"><div><span class="label">Jejak perjalanan</span><div class="timeline">${(r.events||[]).map(e=>`<div class="timeline-item"><i class="bx bx-check-circle"></i><div><b>${esc(e.message||e.eventType)}</b><div class="subvalue">${date(e.createdAt)}</div></div></div>`).join('')||'<div class="subvalue">Belum ada riwayat status.</div>'}</div></div><div class="qr-panel"><b>Verifikasi invoice</b><div class="qr-box" id="invoiceQr"></div><small>Pindai untuk membuka ringkasan perjalanan.</small></div></div><p class="legal">Invoice ini diterbitkan secara elektronik oleh MyAnjem sebagai bukti rincian pemesanan perjalanan. Nominal merupakan tarif yang tercatat pada sistem. Status pembayaran dapat berubah setelah verifikasi. Data publik dibatasi untuk melindungi privasi pengguna. Simpan dokumen ini untuk referensi bantuan pelanggan.</p></div>`;const qrHost=$('invoiceQr');if(window.QRCode){new QRCode(qrHost,{text:location.href,width:128,height:128,colorDark:'#28232a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}else qrHost.textContent='QR Code tidak dapat dimuat. Tautan invoice tetap dapat dibuka melalui URL.'}
@@ -208,6 +240,6 @@ boot();
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.10"></script>
+<script defer src="/myanjem-global.js?v=6.11.12"></script>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer><script>document.getElementById("footerYear").textContent=new Date().getFullYear();</script>
 </body></html>

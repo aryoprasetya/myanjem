@@ -1,7 +1,7 @@
 (function(){
   'use strict';
 
-  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.myanjem.workers.dev';
+  const API_URL = (window.MYANJEM_CONFIG && window.MYANJEM_CONFIG.apiBaseUrl) || 'https://myanjem-api.prasetyastudioservicehub.workers.dev';
 
   // Header global hanya merepresentasikan akun RIDER/penumpang.
   // Sesi driver dan admin sepenuhnya terpisah dan tidak boleh mengambil alih
