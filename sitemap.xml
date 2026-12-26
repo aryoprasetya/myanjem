@@ -4,4 +4,6 @@
   <url><loc>https://www.myanjem.my.id/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.myanjem.my.id/mentalhealth</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.myanjem.my.id/order</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.myanjem.my.id/privacy</loc></url>
+  <url><loc>https://www.myanjem.my.id/terms</loc></url>
 </urlset>

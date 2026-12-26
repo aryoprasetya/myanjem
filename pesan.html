@@ -249,7 +249,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.6">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=6.11.7">
 
 <style id="myanjem-location-search-v6-11-4">
 .ma-location-field{position:relative;min-width:0}.ma-location-input-row{align-items:stretch}.ma-location-input-row input{min-width:0}.ma-location-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.ma-location-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0d8e4;background:#fff7fb;color:#a52b68;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}.ma-location-chip:hover{background:#ffeaf4;border-color:#eab1cc}.ma-location-hint{font-size:11px;color:#817985;margin-top:7px}.ma-location-hint code{background:#f7f2f6;padding:2px 5px;border-radius:5px;color:#66515e}.ma-share-hint{font-size:11px;color:#887b86;display:inline-flex;align-items:center;gap:4px}.ma-location-results:empty{display:none}.ma-location-results .suggestions{margin-top:7px;max-height:300px}.ma-location-results .suggestion{padding:10px 12px}.ma-place-result{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ma-place-result-main{min-width:0;display:grid;gap:2px}.ma-place-result-title{font-size:13px;font-weight:700;color:#302832;overflow-wrap:anywhere}.ma-place-result-subtitle{font-size:11px;color:#77717b;line-height:1.35;overflow-wrap:anywhere}.ma-place-result-meta{display:flex;align-items:center;gap:6px;flex:none}.ma-place-category{font-size:10px;color:#a52b68;background:#fff0f6;border-radius:99px;padding:3px 6px;white-space:nowrap}.ma-place-distance{font-size:10px;color:#77717b;white-space:nowrap}.ma-place-empty{padding:10px 12px;font-size:12px;color:#77717b}.ma-place-loading{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;color:#77717b}.ma-place-loading i{font-size:16px;color:#e83e8c;animation:ma-place-spin .8s linear infinite}@keyframes ma-place-spin{to{transform:rotate(360deg)}}
@@ -320,7 +320,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 </div>
 <div class="notice" id="driverAvailabilityNotice" style="margin-top:17px">Pesananmu akan ditawarkan ke semua driver motor yang sedang online. Driver pertama yang menerima akan mendapatkan pesanan.</div>
 <div class="notice warn hidden" id="driverBusyNotice" style="margin-top:9px">Beberapa driver sedang mengantar penumpang. Waktu penjemputan mungkin sedikit lebih lama.</div>
-<div class="quote-card"><div class="quote-row"><span>Estimasi jarak</span><b id="quoteDistance">—</b></div><div class="quote-row"><span>Estimasi waktu</span><b id="quoteDuration">—</b></div><div class="quote-row"><span>Tarif layanan per km</span><b id="quotePerKm">—</b></div><div class="quote-total"><span><b>Estimasi tarif</b><small class="muted" style="display:block">Tarif dihitung dari jarak dan tarif layanan MyAnjem</small></span><strong id="quoteFare">—</strong></div></div>
+<div class="quote-card"><div class="quote-row"><span>Estimasi jarak</span><b id="quoteDistance">—</b></div><div class="quote-row"><span>Estimasi waktu</span><b id="quoteDuration">—</b></div><div class="quote-row"><span>Tarif layanan per km</span><b id="quotePerKm">—</b></div><div class="quote-row"><span>Subtotal</span><b id="quoteSubtotal">—</b></div><div class="quote-row hidden" id="quoteTaxRow"><span id="quoteTaxLabel">Pajak layanan</span><b id="quoteTaxAmount">—</b></div><div class="quote-row hidden" id="quoteVoucherRow"><span>Potongan voucher</span><b id="quoteVoucherAmount">—</b></div><div class="quote-total"><span><b>Estimasi tarif</b><small class="muted" style="display:block">Tarif dihitung dari jarak dan tarif layanan MyAnjem</small></span><strong id="quoteFare">—</strong></div></div>
 <div class="voucher-box"><div class="voucher-title"><span><i class="bx bx-purchase-tag-alt"></i> Punya voucher?</span><small>Masukkan kode promo untuk mendapatkan potongan.</small></div><div class="voucher-entry"><input id="voucherInput" type="text" maxlength="24" autocomplete="off" placeholder="CONTOH: HEMAT10" aria-label="Kode voucher"><button class="btn btn-light btn-sm" id="applyVoucherBtn" type="button" onclick="applyOrderVoucher()">Pakai</button><button class="btn btn-light btn-sm hidden" id="removeVoucherBtn" type="button" onclick="removeOrderVoucher()">Hapus</button></div><div id="voucherMessage" class="voucher-message" aria-live="polite">Voucher akan diperiksa sebelum pesanan dikirim.</div><div class="quote-row voucher-discount-row hidden" id="voucherDiscountRow"><span>Potongan voucher</span><b id="voucherDiscountAmount">—</b></div></div>
 <div style="margin-top:16px"><div class="panel-title" style="margin-bottom:8px">Metode pembayaran</div><div class="choice-row"><div class="choice active" data-pay="CASH" onclick="choosePayment('CASH')"><b><i class="bx bx-money"></i> Tunai</b><small>Bayar kepada driver</small></div><div class="choice disabled-choice" aria-disabled="true"><b><i class="bx bx-transfer"></i> Transfer</b><small>Coming soon · belum tersedia</small></div><div class="choice hidden" id="payQrisChoice" data-pay="QRIS" onclick="choosePayment('QRIS')"><b><i class="bx bx-qr"></i> QRIS</b><small>Scan dan konfirmasi manual</small></div></div><p class="tiny muted" id="qrisAvailabilityNote" style="margin:8px 0 0">Untuk QRIS & transfer konfirmasi langsung ke driver ya!</p></div>
 <div class="turnstile-wrap" style="margin-top:16px"><div id="orderTurnstile" class="turnstile-slot" aria-label="Verifikasi keamanan pesanan"></div></div><small class="tiny muted">Verifikasi pesanan dilindungi Cloudflare Turnstile.</small>
@@ -346,7 +346,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 <nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/home" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/order" class="active"><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
 <div id="modalHost"></div><div aria-live="polite" class="toast-host" id="toastHost"></div>
-<script src="/myanjem-config.js?v=6.11.6"></script><script src="/myanjem-turnstile.js?v=6.11.6"></script>
+<script src="/myanjem-config.js?v=6.11.7"></script><script src="/myanjem-turnstile.js?v=6.11.7"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -762,7 +762,20 @@ function apiPostFrame(action, payload = {}) {
   }
   function calculateDefaultFare(km){return calculateVehicleFare(km,selectedVehicle,carPassengerCount)}
   function currentVoucherDiscount(amount){if(!appliedVoucher)return 0;const v=appliedVoucher;let discount=String(v.discountType||'').toUpperCase()==='PERCENT'?Math.floor(amount*Number(v.discountValue||0)/100):Math.floor(Number(v.discountValue||0));if(Number(v.maximumDiscount)>0)discount=Math.min(discount,Number(v.maximumDiscount));return Math.max(0,Math.min(amount,discount));}
-  function refreshQuote(){const km=routeInfo?.distanceKm||0,min=routeInfo?.durationMin||0,isCar=selectedVehicle==='Mobil';const per=isCar?Number(settings.defaultCarFarePerKm||1500):Number(settings.defaultFarePerKm||1500);const included=isCar?Number(settings.carFareIncludedKm??3):Number(settings.fareIncludedKm??3);const original=km?calculateDefaultFare(km):0;const discount=km?currentVoucherDiscount(original):0;const finalFare=Math.max(0,original-discount);$('quoteDistance').textContent=km?km.toFixed(1)+' km':'—';$('quoteDuration').textContent=min?Math.round(min)+' menit':'—';$('quotePerKm').textContent='+'+money(per)+'/km setelah '+included+' km';$('quoteFare').textContent=km?money(finalFare):'—';const row=$('voucherDiscountRow');if(row){row.classList.toggle('hidden',!discount);$('voucherDiscountAmount').textContent=discount?'-'+money(discount):'—';}const note=document.querySelector('#quoteFare')?.parentElement?.querySelector('small');if(note)note.textContent=isCar?`Mobil · ${carPassengerCount==='5'?'5+':carPassengerCount} penumpang · estimasi awal; tarif final mengikuti tarif driver yang menerima`:'Motor · tarif dasar 1–3 km';}
+  function refreshQuote(){
+    const km=routeInfo?.distanceKm||0,min=routeInfo?.durationMin||0,isCar=selectedVehicle==='Mobil';
+    const per=isCar?Number(settings.defaultCarFarePerKm||1500):Number(settings.defaultFarePerKm||1500);
+    const included=isCar?Number(settings.carFareIncludedKm??3):Number(settings.fareIncludedKm??3);
+    const original=km?calculateDefaultFare(km):0,discount=km?currentVoucherDiscount(original):0;
+    const subtotal=Math.max(0,original-discount),taxEnabled=!!settings.taxEnabled;
+    const tax=km&&taxEnabled?Math.round(subtotal*Math.max(0,Math.min(100,Number(settings.taxRatePercent)||0))/100):0;
+    const total=subtotal+tax;
+    $('quoteDistance').textContent=km?km.toFixed(1)+' km':'—';$('quoteDuration').textContent=min?Math.round(min)+' menit':'—';
+    $('quotePerKm').textContent='+'+money(per)+'/km setelah '+included+' km';$('quoteSubtotal').textContent=km?money(subtotal):'—';$('quoteFare').textContent=km?money(total):'—';
+    const taxRow=$('quoteTaxRow');if(taxRow){taxRow.classList.toggle('hidden',!km||!taxEnabled);$('quoteTaxLabel').textContent=(settings.taxLabel||'Pajak layanan')+' ('+(Number(settings.taxRatePercent)||0)+'%)';$('quoteTaxAmount').textContent=money(tax)}
+    const voucherRow=$('quoteVoucherRow');if(voucherRow){voucherRow.classList.toggle('hidden',!km||!discount);$('quoteVoucherAmount').textContent=discount?'-'+money(discount):'—'}
+    const note=document.querySelector('#quoteFare')?.parentElement?.querySelector('small');if(note)note.textContent=isCar?`Mobil · ${carPassengerCount==='5'?'5+':carPassengerCount} penumpang · estimasi awal; pajak dan voucher sudah diperhitungkan`:'Motor · estimasi tarif termasuk pajak jika pajak aktif';
+  }
   async function refreshOrderTurnstile(){
     orderTurnstileToken='';
     try {
@@ -975,6 +988,6 @@ function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=6.11.6"></script>
+<script defer src="/myanjem-global.js?v=6.11.7"></script>
 </body>
 </html>
