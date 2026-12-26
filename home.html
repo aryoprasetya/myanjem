@@ -356,8 +356,281 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 }</script>
 
 <style id="ma-home-info-banner-style">
-.home-info-stack{display:grid;gap:12px;margin:14px auto 8px;max-width:900px}.home-info-banner{position:relative;display:block;width:min(100%,540px);margin:0 auto;overflow:hidden;border:1px solid #eee5eb;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(30,20,30,.07);aspect-ratio:4/5}.home-info-banner>a,.home-info-banner>div{display:block;width:100%;height:100%}.home-info-banner img{display:block;width:100%;height:100%;object-fit:cover}.home-info-banner.is-link{cursor:pointer}.home-info-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(25,20,25,.72);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #0003}.home-info-close:hover{background:#1f1720}.home-info-banner:focus-visible,.home-info-close:focus-visible{outline:3px solid #e83e8c;outline-offset:3px}
-@media(max-width:640px){.home-info-stack{width:calc(100% - 24px);margin:12px auto}.home-info-banner{width:min(100%,460px);border-radius:13px}}
+
+/* =========================================
+   MYANJEM — FLOATING INFORMATION POPUP
+   Image ratio: 4:5 (1080 x 1350)
+========================================= */
+
+#homeBannerHost {
+    display: none !important;
+
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 20px !important;
+
+    box-sizing: border-box !important;
+
+    z-index: 10050 !important;
+
+    background: rgba(20, 15, 20, .78);
+
+    align-items: center !important;
+    justify-items: center !important;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Saat popup aktif */
+#homeBannerHost.is-open {
+    display: grid !important;
+}
+
+/* Kotak banner */
+.home-info-dialog {
+    position: relative;
+
+    width: min(
+        460px,
+        calc(82vh * .8),
+        calc(100vw - 32px)
+    );
+
+    aspect-ratio: 4 / 5;
+
+    max-height: 82vh;
+
+    margin: auto;
+
+    background: #fff;
+
+    border-radius: 17px;
+    overflow: hidden;
+
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .38);
+
+    animation: homeInfoPopupIn .28s ease-out both;
+}
+
+/* Area gambar */
+.home-info-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.home-info-link,
+.home-info-static {
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+.home-info-media img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #fff;
+}
+
+/* Jika banner memiliki tautan */
+.home-info-link {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.home-info-link:focus-visible {
+    outline: 3px solid #e83e8c;
+    outline-offset: -4px;
+}
+
+/* Tombol silang */
+.home-info-close {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+
+    z-index: 10;
+
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(25, 20, 25, .78);
+    color: #fff;
+
+    font-family: Arial, sans-serif !important;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
+
+    transition: background .2s, transform .2s;
+}
+
+.home-info-close:hover {
+    background: #c92d75;
+    transform: rotate(90deg);
+}
+
+/* Tombol navigasi jika admin memiliki beberapa banner */
+.home-info-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 8;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+
+    background: rgba(25, 20, 25, .68);
+    color: #fff;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition: background .2s, transform .2s;
+}
+
+.home-info-nav i {
+    font-size: 27px;
+}
+
+.home-info-nav:hover {
+    background: #c92d75;
+}
+
+.home-info-prev {
+    left: 10px;
+}
+
+.home-info-next {
+    right: 10px;
+}
+
+/* Indikator urutan banner */
+.home-info-counter {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+
+    z-index: 8;
+
+    transform: translateX(-50%);
+
+    padding: 5px 11px;
+
+    border-radius: 30px;
+
+    background: rgba(25, 20, 25, .72);
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Animasi popup */
+@keyframes homeInfoPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Ukuran layar kecil */
+@media (max-width: 640px) {
+    #homeBannerHost {
+        padding: 14px !important;
+    }
+
+    .home-info-dialog {
+        width: min(
+            460px,
+            calc(82vh * .8),
+            calc(100vw - 28px)
+        );
+
+        border-radius: 14px;
+    }
+
+    .home-info-close {
+        top: 9px;
+        right: 9px;
+
+        width: 36px;
+        height: 36px;
+
+        font-size: 26px;
+    }
+
+    .home-info-nav {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* Dynamic viewport untuk browser mobile */
+@supports (height: 100dvh) {
+    #homeBannerHost {
+        height: 100dvh !important;
+    }
+
+    .home-info-dialog {
+        width: min(
+            460px,
+            calc(82dvh * .8),
+            calc(100vw - 32px)
+        );
+
+        max-height: 82dvh;
+    }
+}
+
+/* Hormati preferensi pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+    .home-info-dialog {
+        animation: none !important;
+    }
+}
+
 </style>
 
 </head>
@@ -652,14 +925,344 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   /* ---------------------- SMALL UTILITIES ---------------------- */
   function formatDate(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
   async function loadHolidayTicker(){const node=document.getElementById('holidayTickerText'),clone=document.getElementById('holidayTickerTextClone');if(!node)return;let message='Selamat Datang di Website MyAnjem — Semoga perjalanan dan aktivitasmu hari ini berjalan lancar!';try{const result=await apiCall('todayHoliday');if(result.holiday?.title)message='Selamat Datang di Website MyAnjem — Selamat memperingati '+result.holiday.title+'!';}catch(e){message='Selamat Datang di Website MyAnjem — Your Ride, Your Way.';}node.textContent=message;if(clone)clone.textContent=message;}
-  async function loadHomeInfoBanners(){
-    const host=$('homeBannerHost');if(!host||PAGE!=='home')return;
-    try{const result=await apiCall('publicBanners');const banners=Array.isArray(result.banners)?result.banners:[];
-      const visible=banners.filter(b=>{try{return sessionStorage.getItem('ma_banner_dismissed_'+b.bannerId)!=='1'}catch(_){return true}});
-      host.innerHTML=visible.length?'<div class="home-info-stack">'+visible.map(b=>{const href=String(b.targetUrl||'').trim();const safeHref=/^https:\/\//i.test(href)||(/^\/(?!\/)/.test(href));const tag=safeHref&&href?'a':'div';const attrs=tag==='a'?` href="${esc(href)}"${/^https:\/\//i.test(href)?' target="_blank" rel="noopener noreferrer"':''}`:'';return `<article class="home-info-banner ${tag==='a'?'is-link':''}" data-banner-card="${esc(b.bannerId)}"><${tag}${attrs}><img src="${esc(b.imageUrl)}" alt="${esc(b.altText||b.title||'Informasi MyAnjem')}" loading="lazy" decoding="async"></${tag}><button class="home-info-close" type="button" data-banner-close="${esc(b.bannerId)}" aria-label="Tutup informasi">×</button></article>`}).join('')+'</div>':'';
-      host.querySelectorAll('[data-banner-close]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.bannerClose;try{sessionStorage.setItem('ma_banner_dismissed_'+id,'1')}catch(_){}button.closest('[data-banner-card]')?.remove();if(!host.querySelector('[data-banner-card]'))host.innerHTML=''}));
-    }catch(error){console.warn('[MyAnjem] Banner informasi tidak dapat dimuat:',error)}
-  }
+/* =========================================
+   MYANJEM — FLOATING BANNER SYSTEM
+========================================= */
+
+let homeInfoBanners = [];
+let homeInfoBannerIndex = 0;
+let homeInfoPreviousOverflow = '';
+
+/* Tutup popup */
+function closeHomeInfoBanners() {
+    const host = $('homeBannerHost');
+
+    if (!host) return;
+
+    /*
+     * Banner yang sudah ditampilkan dianggap
+     * sudah dilihat selama sesi browser ini.
+     */
+    try {
+        homeInfoBanners.forEach((banner) => {
+            sessionStorage.setItem(
+                'ma_banner_dismissed_' + String(banner.bannerId),
+                '1'
+            );
+        });
+    } catch (_) {}
+
+    host.classList.remove('is-open');
+    host.innerHTML = '';
+
+    document.body.style.overflow =
+        homeInfoPreviousOverflow;
+
+    homeInfoPreviousOverflow = '';
+}
+
+/* Render satu banner */
+function renderHomeInfoBanner() {
+    const host = $('homeBannerHost');
+
+    const banner =
+        homeInfoBanners[homeInfoBannerIndex];
+
+    if (!host || !banner) return;
+
+    const href = String(
+        banner.targetUrl || ''
+    ).trim();
+
+    /*
+     * Hanya izinkan HTTPS atau path internal.
+     * URL javascript: dan protocol-relative ditolak.
+     */
+    const isExternal = /^https:\/\//i.test(href);
+    const isInternal = /^\/(?!\/)/.test(href);
+
+    const safeHref =
+        isExternal || isInternal ? href : '';
+
+    /*
+     * Jika admin memasukkan tautan,
+     * gambar menjadi clickable.
+     *
+     * Jika tidak ada tautan,
+     * gambar hanya ditampilkan.
+     */
+    const imageMarkup = safeHref
+        ? `
+            <a
+                class="home-info-link"
+                href="${esc(safeHref)}"
+                ${isExternal
+                    ? 'target="_blank" rel="noopener noreferrer"'
+                    : ''
+                }
+            >
+                <img
+                    src="${esc(banner.imageUrl)}"
+                    alt="${esc(
+                        banner.altText ||
+                        banner.title ||
+                        'Informasi MyAnjem'
+                    )}"
+                    decoding="async"
+                    fetchpriority="high"
+                >
+            </a>
+        `
+        : `
+            <div class="home-info-static">
+                <img
+                    src="${esc(banner.imageUrl)}"
+                    alt="${esc(
+                        banner.altText ||
+                        banner.title ||
+                        'Informasi MyAnjem'
+                    )}"
+                    decoding="async"
+                    fetchpriority="high"
+                >
+            </div>
+        `;
+
+    const hasMultiple =
+        homeInfoBanners.length > 1;
+
+    host.innerHTML = `
+        <section
+            class="home-info-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="${esc(
+                banner.title || 'Informasi MyAnjem'
+            )}"
+        >
+
+            <div class="home-info-media">
+                ${imageMarkup}
+            </div>
+
+            <button
+                class="home-info-close"
+                type="button"
+                data-banner-close
+                aria-label="Tutup informasi"
+            >
+                &times;
+            </button>
+
+            ${
+                hasMultiple
+                    ? `
+                        <button
+                            class="home-info-nav home-info-prev"
+                            type="button"
+                            data-banner-prev
+                            aria-label="Informasi sebelumnya"
+                        >
+                            <i class="bx bx-chevron-left"></i>
+                        </button>
+
+                        <button
+                            class="home-info-nav home-info-next"
+                            type="button"
+                            data-banner-next
+                            aria-label="Informasi berikutnya"
+                        >
+                            <i class="bx bx-chevron-right"></i>
+                        </button>
+
+                        <span class="home-info-counter">
+                            ${homeInfoBannerIndex + 1}
+                            /
+                            ${homeInfoBanners.length}
+                        </span>
+                    `
+                    : ''
+            }
+
+        </section>
+    `;
+
+    host.classList.add('is-open');
+
+    /* Tombol tutup */
+    host.querySelector(
+        '[data-banner-close]'
+    )?.addEventListener(
+        'click',
+        closeHomeInfoBanners
+    );
+
+    /* Banner sebelumnya */
+    host.querySelector(
+        '[data-banner-prev]'
+    )?.addEventListener('click', () => {
+
+        homeInfoBannerIndex =
+            (
+                homeInfoBannerIndex -
+                1 +
+                homeInfoBanners.length
+            ) % homeInfoBanners.length;
+
+        renderHomeInfoBanner();
+    });
+
+    /* Banner berikutnya */
+    host.querySelector(
+        '[data-banner-next]'
+    )?.addEventListener('click', () => {
+
+        homeInfoBannerIndex =
+            (
+                homeInfoBannerIndex +
+                1
+            ) % homeInfoBanners.length;
+
+        renderHomeInfoBanner();
+    });
+
+    /* Klik area gelap menutup popup */
+    host.onclick = (event) => {
+        if (event.target === host) {
+            closeHomeInfoBanners();
+        }
+    };
+
+    /* Fokus ke tombol silang */
+    host.querySelector(
+        '[data-banner-close]'
+    )?.focus({
+        preventScroll: true
+    });
+}
+
+/* Ambil banner dari backend */
+async function loadHomeInfoBanners() {
+    const host = $('homeBannerHost');
+
+    if (!host || PAGE !== 'home') return;
+
+    try {
+        const result = await apiCall('publicBanners');
+
+        const banners = Array.isArray(result?.banners)
+            ? result.banners
+            : [];
+
+        /*
+         * Jangan tampilkan banner yang sudah
+         * ditutup selama sesi browser ini.
+         */
+        homeInfoBanners = banners.filter((banner) => {
+
+            try {
+                return sessionStorage.getItem(
+                    'ma_banner_dismissed_' +
+                    String(banner.bannerId)
+                ) !== '1';
+
+            } catch (_) {
+                return true;
+            }
+
+        });
+
+        if (!homeInfoBanners.length) return;
+
+        homeInfoBannerIndex = 0;
+
+        /*
+         * Tampilkan popup setelah halaman
+         * selesai mulai dimuat.
+         */
+        window.setTimeout(() => {
+
+            if (
+                !document.body.contains(host) ||
+                host.classList.contains('is-open')
+            ) {
+                return;
+            }
+
+            homeInfoPreviousOverflow =
+                document.body.style.overflow || '';
+
+            document.body.style.overflow = 'hidden';
+
+            renderHomeInfoBanner();
+
+        }, 350);
+
+        /*
+         * Dukungan keyboard:
+         * Escape = tutup popup.
+         * Tab = fokus tetap berada di popup.
+         */
+        if (!window.__maHomeBannerEscapeBound) {
+
+            document.addEventListener(
+                'keydown',
+                (event) => {
+
+                    if (!host.classList.contains('is-open')) {
+                        return;
+                    }
+
+                    if (event.key === 'Escape') {
+                        closeHomeInfoBanners();
+                        return;
+                    }
+
+                    if (event.key === 'Tab') {
+
+                        const focusable = Array.from(
+                            host.querySelectorAll(
+                                'button:not([disabled]), a[href]'
+                            )
+                        );
+
+                        if (!focusable.length) return;
+
+                        const first = focusable[0];
+                        const last = focusable[
+                            focusable.length - 1
+                        ];
+
+                        if (
+                            event.shiftKey &&
+                            document.activeElement === first
+                        ) {
+                            event.preventDefault();
+                            last.focus();
+
+                        } else if (
+                            !event.shiftKey &&
+                            document.activeElement === last
+                        ) {
+                            event.preventDefault();
+                            first.focus();
+                        }
+                    }
+                }
+            );
+
+            window.__maHomeBannerEscapeBound = true;
+        }
+
+    } catch (error) {
+
+        console.warn(
+            '[MyAnjem] Banner informasi tidak dapat dimuat:',
+            error
+        );
+
+    }
+}
   async function boot(){updateLogo();loadHolidayTicker();try{const r=await apiCall('bootstrap');settings={...settings,...r.settings};}catch(e){toast('Pengaturan belum termuat: '+e.message,'error')}loadHomeInfoBanners();try{const raw=sessionStorage.getItem('ma2_last_order');if(raw)currentOrder=JSON.parse(raw)}catch(e){}if(PAGE==='home'){goHome()}else if(PAGE==='passenger'){if(location.hash==='#track')openTrack();else enterRole('rider')}else if(PAGE==='driver'){enterRole('driver');}else if(PAGE==='admin'){enterRole('admin')}if(!BACKEND_MODE){const n=document.querySelector('#adminAuth .notice');if(n)n.textContent='Mode demo lokal aktif. Atur API_URL pada file HTML untuk menghubungkan database MyAnjem.';setTimeout(()=>toast('Mode demo lokal aktif. Data hanya tersimpan di browser ini.','error'),900)}}
   window.addEventListener('beforeunload',()=>{stopDriverGps();stopTrackingPoll()});
   boot();
