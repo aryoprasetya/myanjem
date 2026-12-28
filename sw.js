@@ -1,14 +1,15 @@
-/* MyAnjem Apps Service Worker v7.0.12 — apps.myanjem.my.id */
-const CACHE_NAME='myanjem-apps-v7.0.12';
+/* MyAnjem Apps Service Worker v7.0.14 — apps.myanjem.my.id */
+const CACHE_NAME='myanjem-apps-v7.0.14';
 const SHELL=[
   '/offline.html',
   '/apps/manifest.webmanifest',
-  '/apps/apps.css?v=7.0.12',
-  '/apps/myanjem-apps-api.js?v=7.0.12',
-  '/myanjem-consistency.css?v=7.0.12',
-  '/myanjem-global.js?v=7.0.12',
-  '/myanjem-config.js?v=7.0.12',
-  '/myanjem-turnstile.js?v=7.0.12',
+  '/apps/apps.css?v=7.0.14',
+  '/apps/form-controls.css?v=7.0.14',
+  '/apps/myanjem-apps-api.js?v=7.0.14',
+  '/myanjem-consistency.css?v=7.0.14',
+  '/myanjem-global.js?v=7.0.14',
+  '/myanjem-config.js?v=7.0.14',
+  '/myanjem-turnstile.js?v=7.0.14',
   '/',
   '/myride',
   '/mycar',

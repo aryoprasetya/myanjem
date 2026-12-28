@@ -103,13 +103,18 @@
       : `<a class="ma-mobile-header-account ma-login-link" data-ma-mobile-account-link href="${escapeAttribute(appHref('/'))}">Buka Web App</a>`;
 
     if (inAppShell) {
+      const shellSession = readAppsShellSession();
+      const shellPhoto = safeProfilePhoto(shellSession.profile);
+      const shellAccountContent = shellSession.token
+        ? (shellPhoto ? `<img src="${escapeAttribute(shellPhoto)}" alt="">` : `<span>${escapeHtml(shellSession.initials || 'A')}</span>`)
+        : '<i class="bx bx-user" aria-hidden="true"></i>';
       header.innerHTML = `
         <div class="container header-inner">
           <a class="brand" href="${escapeAttribute(appHref('/'))}" aria-label="MyAnjem Apps"><span class="brand-mark"><img src="${escapeAttribute(logoSource)}" alt="MyAnjem"></span></a>
           <nav class="ma-desktop-nav ma-app-desktop-nav" aria-label="Layanan MyAnjem">
             <a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a>
           </nav>
-          <div class="ma-mobile-header-actions"><a class="ma-mobile-header-account ma-app-shell-account" data-ma-app-shell-account href="${escapeAttribute(appHref('/account'))}" aria-label="Akun MyAnjem" title="Akun MyAnjem"><i class="bx bx-user" aria-hidden="true"></i></a><button class="ma-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="maMobileMenu" data-ma-menu-toggle><span></span><span></span><span></span></button></div>
+          <div class="ma-mobile-header-actions"><a class="ma-mobile-header-account ma-app-shell-account${shellSession.token ? ' is-authenticated' : ''}" data-ma-app-shell-account href="${escapeAttribute(shellSession.href || appHref('/account'))}" aria-label="${escapeAttribute(shellSession.token ? 'Buka akun ' + shellSession.name : 'Akun MyAnjem')}" title="${escapeAttribute(shellSession.token ? shellSession.name : 'Akun MyAnjem')}">${shellAccountContent}</a><button class="ma-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="maMobileMenu" data-ma-menu-toggle><span></span><span></span><span></span></button></div>
         </div>
         <nav class="ma-mobile-menu" id="maMobileMenu" aria-label="Menu layanan" hidden><a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Portal Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a></nav>`;
       const toggle = header.querySelector('[data-ma-menu-toggle]');
@@ -184,7 +189,7 @@
       {key:'home', href:appHref('/'), icon:'bx-home-alt-2', label:'Beranda'},
       {key:'track', href:appHref('/?tab=track'), icon:'bx-current-location', label:'Lacak'},
       {key:'tanya', href:appHref('/?tab=tanya'), icon:'bx-message-rounded-dots', label:'Tanya'},
-      {key:'help', href:appHref('/?tab=bantuan'), icon:'bx-help-circle', label:'Bantuan'},
+      {key:'help', href:'https://www.myanjem.my.id/about#help', icon:'bx-help-circle', label:'Bantuan'},
       {key:'account', href:appHref('/account'), icon:'bx-user-circle', label:'Akun'}
     ];
     const path = location.pathname.replace(/\/$/, '') || '/';
@@ -196,6 +201,23 @@
     const footer = document.querySelector('footer.site-footer, footer');
     if (footer && footer.parentNode) footer.parentNode.insertBefore(nav, footer);
     else if (!nav.isConnected) document.body.appendChild(nav);
+  }
+
+  function buildMainWebsiteShortcut(){
+    const existing = document.getElementById('maMainSiteShortcut');
+    if (!document.body || document.body.dataset.appShell !== 'true') {
+      existing?.remove();
+      return;
+    }
+    if (existing) return;
+    const link = document.createElement('a');
+    link.id = 'maMainSiteShortcut';
+    link.className = 'ma-main-site-fab';
+    link.href = 'https://www.myanjem.my.id/home';
+    link.setAttribute('aria-label', 'Kembali ke website utama MyAnjem');
+    link.title = 'Kembali ke website utama MyAnjem';
+    link.innerHTML = '<i class="bx bx-home-alt-2" aria-hidden="true"></i><span>Website utama</span>';
+    document.body.appendChild(link);
   }
 
   function findFooter(){
@@ -360,6 +382,7 @@
     findFooter();
     setupPwaInstall();
     buildMobileNavigation();
+    buildMainWebsiteShortcut();
     syncGlobalAuthUi();
     window.addEventListener('storage', event => {
       if (['ma2_rider_token','ma2_rider_snapshot','ma2_driver_token','ma2_driver_snapshot','ma2_seller_token','ma2_seller_snapshot','ma2_admin_token','ma2_admin_snapshot'].includes(event.key)) syncGlobalAuthUi();

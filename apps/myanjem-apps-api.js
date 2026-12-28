@@ -71,13 +71,20 @@
         body: body.toString(), signal: AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined
       });
     } catch (error) {
-      throw new Error('Tidak dapat menghubungi API MyAnjem. Periksa koneksi dan Cloudflare Worker.');
+      if (error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
+        throw new Error('Server MyAnjem terlalu lama merespons. Periksa koneksi lalu coba kembali.');
+      }
+      throw new Error('Koneksi ke API MyAnjem ditolak browser. Periksa izin Origin Cloudflare Worker untuk https://apps.myanjem.my.id dan pastikan Worker sudah di-deploy ulang.');
     }
     const text = await response.text();
     let result;
     try { result = JSON.parse(text); }
     catch (_) { throw new Error('Respons API tidak valid. Pastikan Cloudflare Worker dan deployment Apps Script sudah diperbarui.'); }
-    if (!response.ok || !result || result.ok !== true) throw new Error(result?.message || ('Permintaan gagal (HTTP ' + response.status + ').'));
+    if (!response.ok || !result || result.ok !== true) {
+      if (response.status === 403) throw new Error(result?.message || 'API menolak akses (HTTP 403). Pastikan https://apps.myanjem.my.id tercantum pada ALLOWED_ORIGINS Cloudflare Worker.');
+      if (response.status >= 500) throw new Error(result?.message || ('Server API MyAnjem bermasalah (HTTP ' + response.status + '). Periksa Worker dan deployment Apps Script.'));
+      throw new Error(result?.message || ('Permintaan gagal (HTTP ' + response.status + ').'));
+    }
     return result;
   }
   function esc(value) {

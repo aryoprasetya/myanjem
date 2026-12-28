@@ -5,7 +5,7 @@
   
   
   
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"><link rel="stylesheet" href="/apps/apps.css?v=7.0.12"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.12"><title>MyBakul · Marketplace MyAnjem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"><link rel="stylesheet" href="/apps/apps.css?v=7.0.14"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.14"><title>MyBakul · Marketplace MyAnjem</title>
 <style>
 :root{--bakul-pink:#e83e8c;--bakul-dark:#c92d75;--bakul-soft:#fff0f6;--bakul-line:#eee7ec;--bakul-ink:#28232a;--bakul-muted:#817984}
 .bakul-layout{padding-top:18px}
@@ -94,7 +94,8 @@
  .bakul-payment-option:last-child{grid-column:auto;}
 }
 @media print{body>*:not(#printReceipt){display:none!important}#printReceipt{display:block!important;position:static!important}}
-</style></head><body data-app-shell="true" data-page="mybakul"><header class="app-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/logo.png.png" alt="MyAnjem"></span></a></div></header>
+</style><link rel="stylesheet" href="/apps/form-controls.css?v=7.0.14">
+</head><body data-app-shell="true" data-page="mybakul"><header class="app-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/logo.png.png" alt="MyAnjem"></span></a></div></header>
 <main class="app-wrap app-content bakul-layout">
 <section class="bakul-hero">
   <div class="bakul-hero-copy">
@@ -123,7 +124,7 @@
 <div id="productModal" class="bakul-modal" aria-hidden="true"><div class="bakul-modal-card" role="dialog" aria-modal="true"><button id="closeProduct" class="app-btn light" style="float:right">Tutup ×</button><div id="productDetail"></div></div></div>
 <div id="cartModal" class="bakul-modal" aria-hidden="true"><div class="bakul-modal-card" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle"><button id="closeCart" class="app-btn light" type="button" aria-label="Tutup keranjang"><i class="bx bx-x" aria-hidden="true"></i><span>Tutup</span></button><div class="bakul-modal-heading"><h2 id="cartModalTitle">Keranjang MyBakul</h2></div><div id="cartItems"></div><div id="cartSummary"></div><div id="checkoutArea" hidden><div class="app-divider"></div><h3>Alamat pengiriman</h3><div class="bakul-checkout"><div class="bakul-suggest"><input id="checkoutAddress" placeholder="Cari nama jalan, lokasi atau alamat…" autocomplete="off"><div id="addressSuggestions" class="bakul-suggest-list" hidden></div></div><textarea id="buyerNote" rows="2" placeholder="Catatan untuk penjual/driver (opsional)" style="margin-top:9px"></textarea><input id="promoCode" placeholder="Kode promo (opsional)" style="margin-top:9px"><div class="bakul-payment-options" role="group" aria-label="Metode pembayaran ke penjual"><label class="bakul-payment-option"><input type="radio" name="paySeller" value="TRANSFER" checked> Transfer bank</label><label class="bakul-payment-option"><input type="radio" name="paySeller" value="EWALLET"> E-wallet</label><label class="bakul-payment-option"><input type="radio" name="paySeller" value="QRIS"> QRIS</label></div><div id="checkoutTotals"></div><button id="placeBakulOrder" class="app-btn primary" style="width:100%;margin-top:12px">Buat pesanan & lihat pembayaran langsung</button></div></div></div></div>
 <div id="appToastHost" class="app-toast-host" aria-live="polite"></div><div id="printReceipt" hidden></div>
-<script src="/myanjem-config.js?v=7.0.12"></script><script src="/apps/myanjem-apps-api.js?v=7.0.12"></script><script defer src="/myanjem-global.js?v=7.0.12"></script>
+<script src="/myanjem-config.js?v=7.0.14"></script><script src="/apps/myanjem-apps-api.js?v=7.0.14"></script><script defer src="/myanjem-global.js?v=7.0.14"></script>
 <script>
 (()=>{'use strict';const A=window.MyAnjemApps,$=id=>document.getElementById(id);let products=[],cart=loadCart(),currentProduct=null,selectedAddress=null,filtered=[],fareSettings={defaultBaseFare:6000,minimumFare:6000};const money=A.money,esc=A.esc;
 function loadCart(){try{const x=JSON.parse(localStorage.getItem('ma2_bakul_cart')||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}function saveCart(){localStorage.setItem('ma2_bakul_cart',JSON.stringify(cart));$('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}function fmt(n){return money(n)}

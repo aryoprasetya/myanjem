@@ -254,7 +254,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.12">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.14">
 
 <style id="myanjem-location-search-v6-11-4">
 .ma-location-field{position:relative;min-width:0}.ma-location-input-row{align-items:stretch}.ma-location-input-row input{min-width:0}.ma-location-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.ma-location-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0d8e4;background:#fff7fb;color:#a52b68;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}.ma-location-chip:hover{background:#ffeaf4;border-color:#eab1cc}.ma-location-hint{font-size:11px;color:#817985;margin-top:7px}.ma-location-hint code{background:#f7f2f6;padding:2px 5px;border-radius:5px;color:#66515e}.ma-share-hint{font-size:11px;color:#887b86;display:inline-flex;align-items:center;gap:4px}.ma-location-results:empty{display:none}.ma-location-results .suggestions{margin-top:7px;max-height:300px}.ma-location-results .suggestion{padding:10px 12px}.ma-place-result{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ma-place-result-main{min-width:0;display:grid;gap:2px}.ma-place-result-title{font-size:13px;font-weight:700;color:#302832;overflow-wrap:anywhere}.ma-place-result-subtitle{font-size:11px;color:#77717b;line-height:1.35;overflow-wrap:anywhere}.ma-place-result-meta{display:flex;align-items:center;gap:6px;flex:none}.ma-place-category{font-size:10px;color:#a52b68;background:#fff0f6;border-radius:99px;padding:3px 6px;white-space:nowrap}.ma-place-distance{font-size:10px;color:#77717b;white-space:nowrap}.ma-place-empty{padding:10px 12px;font-size:12px;color:#77717b}.ma-place-loading{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;color:#77717b}.ma-place-loading i{font-size:16px;color:#e83e8c;animation:ma-place-spin .8s linear infinite}@keyframes ma-place-spin{to{transform:rotate(360deg)}}
@@ -262,6 +262,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 </style>
 
 <style id="myanjem-fixed-service-mode">body[data-app-shell="true"] #vehicleChoices{display:none!important}body[data-app-shell="true"] .page-head h1{letter-spacing:-.5px}body[data-app-shell="true"] .service-mode-note{display:block}</style>
+<link rel="stylesheet" href="/apps/form-controls.css?v=7.0.14">
 </head>
 <body data-page="passenger" data-app-shell="true" data-service-mode="Mobil">
 <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -358,7 +359,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 </nav>
 <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
 <div id="modalHost"></div><div aria-live="polite" class="toast-host" id="toastHost"></div>
-<script src="/myanjem-config.js?v=7.0.12"></script><script src="/myanjem-turnstile.js?v=7.0.12"></script>
+<script src="/myanjem-config.js?v=7.0.14"></script><script src="/myanjem-turnstile.js?v=7.0.14"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>window.MYANJEM_SERVICE_MODE='Mobil';window.MYANJEM_SERVICE_LOCKED=true;</script>
@@ -444,7 +445,7 @@ async function apiPostFrame(action, payload = {}) {
   } catch (error) {
     const message = error && error.name === 'TimeoutError'
       ? 'Server terlalu lama merespons. Periksa status pesanan sebelum mengirim ulang.'
-      : 'Tidak dapat menghubungi API MyAnjem melalui Cloudflare Worker. Periksa URL Worker dan izin Origin.';
+      : 'Koneksi API MyAnjem ditolak browser. Pastikan apps.myanjem.my.id ada pada ALLOWED_ORIGINS Cloudflare Worker, lalu deploy ulang Worker.';
     throw new Error(message);
   }
 
@@ -460,9 +461,8 @@ async function apiPostFrame(action, payload = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(result && result.message
-      ? result.message
-      : 'Server MyAnjem merespons HTTP ' + response.status + '.');
+    if (response.status === 403) throw new Error(result && result.message ? result.message : 'API menolak Origin Apps. Periksa ALLOWED_ORIGINS pada Cloudflare Worker.');
+    throw new Error(result && result.message ? result.message : 'Server MyAnjem merespons HTTP ' + response.status + '.');
   }
   if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
     throw new Error('Format respons API MyAnjem tidak valid.');
@@ -541,10 +541,11 @@ async function apiPostFrame(action, payload = {}) {
     const host=$('passengerOrderHistory');if(!host)return;const list=orders||[];
     host.innerHTML=list.length?list.slice(0,10).map(o=>`<div class="item-card"><div class="item-top"><div><b>${esc(o.orderId)}</b><div class="tiny muted">${formatDate(o.createdAt)}</div></div><span class="status ${String(o.orderStatus).toLowerCase()}">${esc(statusText[o.orderStatus]||o.orderStatus)}</span></div><div class="route-mini"><div><b>Jemput</b><span>${esc(o.pickupAddress)}</span></div><div><b>Tujuan</b><span>${esc(o.dropoffAddress)}</span></div></div>${o.voucherCode?`<div class="tiny muted">Voucher ${esc(o.voucherCode)} · Hemat ${money(o.discountAmount||0)}</div>`:''}<div class="item-top"><b>${money(o.fare)}</b><button class="btn btn-light btn-sm" type="button" onclick="openPassengerHistoryOrder('${esc(o.orderId)}','${esc(o.riderPhone)}')">Lihat perjalanan</button></div></div>`).join(''):'<div class="empty">Belum ada perjalanan dari akun ini.</div>';
   }
-  function openPassengerHistoryOrder(orderId,phone){currentOrder=null;$('trackCode').value=orderId;$('trackPhone').value=phone;openTrack();lookupOrder()}
+  function openPassengerHistoryOrder(orderId,phone){currentOrder=null;showTrackView();$('trackCode').value=orderId;$('trackPhone').value=phone;lookupOrder()}
   function goHome(){stopTrackingPoll();if(!$('homeView')){routeTo('home');return;}hideViews();$('homeView').classList.remove('hidden');setMobileActive('home');window.scrollTo({top:0,behavior:'smooth'});}
   function enterRole(role){const pageFor={rider:'passenger',driver:'driver',admin:'admin'}[role]||'home';if(!$(role+'View')){routeTo(pageFor);return;}hideViews();stopTrackingPoll();$(role+'View').classList.remove('hidden');setMobileActive(role==='rider'?'book':role);window.scrollTo({top:0,behavior:'smooth'});if(role==='rider'){setTimeout(()=>ensureMap('riderMap'),160);refreshQuote();loadPublicDrivers();}if(role==='driver'){routeTo('driver');return;}if(role==='admin'){if(adminToken)refreshAdmin();}}
-  function openTrack(){const params=new URLSearchParams();if(currentOrder?.orderId){localStorage.setItem('ma2_last_order',JSON.stringify(currentOrder));params.set('order',currentOrder.orderId)}location.href='/track'+(params.toString()?'?'+params.toString():'')}
+  function showTrackView(){hideViews();$('trackView').classList.remove('hidden');setMobileActive('track');window.scrollTo({top:0,behavior:'smooth'});}
+  function openTrack(){if(currentOrder?.orderId){localStorage.setItem('ma2_last_order',JSON.stringify(currentOrder));$('trackCode').value=currentOrder.orderId;$('trackPhone').value=currentOrder.riderPhone||riderData?.phone||'';}showTrackView();if($('trackCode').value&&$('trackPhone').value)lookupOrder()}
   function toast(message,type=''){const host=$('toastHost'),node=document.createElement('div');node.className='toast '+type;node.textContent=message;host.appendChild(node);setTimeout(()=>node.remove(),3700)}
   function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||'Memproses…'}else if(btn.dataset.old){btn.textContent=btn.dataset.old;delete btn.dataset.old}}
   function openModal(title,body,buttons=''){ $('modalHost').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${esc(title)}</h3><div class="small muted" style="margin:8px 0 18px">${body}</div><div class="item-actions">${buttons||'<button class="btn btn-primary" onclick="closeModal()">Tutup</button>'}</div></div></div>`; }
@@ -956,7 +957,7 @@ async function apiPostFrame(action, payload = {}) {
 
   /* ---------------------- SMALL UTILITIES ---------------------- */
   function formatDate(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
-  async function boot(){updateLogo();try{const r=await apiCall('bootstrap');settings={...settings,...r.settings};if($('payQrisChoice')){$('payQrisChoice').classList.toggle('hidden',!settings.qrisImageUrl);$('qrisAvailabilityNote').textContent=settings.qrisImageUrl?'Pembayaran QRIS diverifikasi admin secara manual.':'Untuk QRIS & transfer konfirmasi langsung ke driver ya!'}}catch(e){toast('Pengaturan belum termuat: '+e.message,'error')}try{const raw=localStorage.getItem('ma2_last_order')||sessionStorage.getItem('ma2_last_order');if(raw)currentOrder=JSON.parse(raw)}catch(e){}if(PAGE==='home'){goHome()}else if(PAGE==='passenger'){if(location.hash==='#track')openTrack();else if(!(await restoreRiderSession()))showPassengerGate();setScheduleMinimums();loadPublicDrivers();refreshOrderTurnstile();if(availabilityPollTimer)clearInterval(availabilityPollTimer);availabilityPollTimer=setInterval(()=>{if(PAGE==='passenger'&&!$('riderView').classList.contains('hidden'))loadPublicDrivers()},20000);}else if(PAGE==='driver'){routeTo('driver')}else if(PAGE==='admin'){enterRole('admin')}if(!BACKEND_MODE){const n=document.querySelector('#adminAuth .notice');if(n)n.textContent='Mode demo lokal aktif. Atur API_URL pada file HTML untuk menghubungkan database MyAnjem.';setTimeout(()=>toast('Mode demo lokal aktif. Data hanya tersimpan di browser ini.','error'),900)}}
+  async function boot(){updateLogo();try{const r=await apiCall('bootstrap');settings={...settings,...r.settings};if($('payQrisChoice')){$('payQrisChoice').classList.toggle('hidden',!settings.qrisImageUrl);$('qrisAvailabilityNote').textContent=settings.qrisImageUrl?'Pembayaran QRIS diverifikasi admin secara manual.':'Untuk QRIS & transfer konfirmasi langsung ke driver ya!'}}catch(e){toast('Pengaturan belum termuat: '+e.message,'error')}try{const raw=localStorage.getItem('ma2_last_order')||sessionStorage.getItem('ma2_last_order');if(raw)currentOrder=JSON.parse(raw)}catch(e){}if(PAGE==='home'){goHome()}else if(PAGE==='passenger'){const params=new URLSearchParams(location.search);const requestedTrack=params.get('track')||params.get('order')||'';if(requestedTrack||location.hash==='#track'){await restoreRiderSession();showTrackView();const requestedId=requestedTrack||(currentOrder?.orderId||'');if(requestedId)$('trackCode').value=requestedId;const matchingLast=currentOrder&&(!requestedId||currentOrder.orderId===requestedId);$('trackPhone').value=(riderData&&riderData.phone)|| (matchingLast?currentOrder.riderPhone:'') || '';if($('trackCode').value&&$('trackPhone').value)await lookupOrder();}else if(!(await restoreRiderSession()))showPassengerGate();setScheduleMinimums();loadPublicDrivers();refreshOrderTurnstile();if(availabilityPollTimer)clearInterval(availabilityPollTimer);availabilityPollTimer=setInterval(()=>{if(PAGE==='passenger'&&!$('riderView').classList.contains('hidden'))loadPublicDrivers()},20000);}else if(PAGE==='driver'){routeTo('driver')}else if(PAGE==='admin'){enterRole('admin')}if(!BACKEND_MODE){const n=document.querySelector('#adminAuth .notice');if(n)n.textContent='Mode demo lokal aktif. Data hanya tersimpan di browser ini.';setTimeout(()=>toast('Mode demo lokal aktif. Data hanya tersimpan di browser ini.','error'),900)}}
   window.addEventListener('beforeunload',()=>{stopDriverGps();stopTrackingPoll()});
   boot();
   </script>
@@ -1003,6 +1004,6 @@ async function apiPostFrame(action, payload = {}) {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=7.0.12"></script>
+<script defer src="/myanjem-global.js?v=7.0.14"></script>
 </body>
 </html>
