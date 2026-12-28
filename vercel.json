@@ -1,72 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/apps/index.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/apps/account.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/account",
-      "permanent": true
-    },
-    {
-      "source": "/apps/myride.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/myride",
-      "permanent": true
-    },
-    {
-      "source": "/apps/mycar.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/mycar",
-      "permanent": true
-    },
-    {
-      "source": "/apps/mybakul.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/mybakul",
-      "permanent": true
-    },
-    {
-      "source": "/apps/mybakul-listing.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/mybakul/listing",
-      "permanent": true
-    },
-    {
       "source": "/apps/mybakul-admin.html",
       "has": [
         {
@@ -74,40 +8,18 @@
           "value": "apps\\.myanjem\\.my\\.id"
         }
       ],
-      "destination": "/mybakul/admin",
-      "permanent": true
+      "destination": "/mybakul/admin?tab=mybakul",
+      "permanent": false
     },
     {
-      "source": "/apps/driver.html",
+      "source": "/apps/mybakul-admin.html",
       "has": [
         {
           "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
+          "value": "www\\.myanjem\\.my\\.id"
         }
       ],
-      "destination": "/driver",
-      "permanent": true
-    },
-    {
-      "source": "/apps/invoice.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/invoice",
-      "permanent": true
-    },
-    {
-      "source": "/apps/share-location.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/share-location",
+      "destination": "https://apps.myanjem.my.id/mybakul/admin?tab=mybakul",
       "permanent": true
     },
     {
@@ -134,17 +46,6 @@
     },
     {
       "source": "/myanjem/apps",
-      "has": [
-        {
-          "type": "host",
-          "value": "apps\\.myanjem\\.my\\.id"
-        }
-      ],
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/apps/",
       "has": [
         {
           "type": "host",
@@ -405,6 +306,16 @@
   ],
   "rewrites": [
     {
+      "source": "/mybakul/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "apps\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "/admin.html?tab=mybakul"
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -504,7 +415,7 @@
     },
     {
       "source": "/mybakul/admin",
-      "destination": "/apps/mybakul-admin.html"
+      "destination": "/admin.html?tab=mybakul"
     },
     {
       "source": "/mybakul/listing",

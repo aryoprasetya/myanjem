@@ -1,15 +1,14 @@
-/* MyAnjem Apps Service Worker v7.0.14 — apps.myanjem.my.id */
-const CACHE_NAME='myanjem-apps-v7.0.14';
+/* MyAnjem Apps Service Worker v7.0.15 — apps.myanjem.my.id */
+const CACHE_NAME='myanjem-apps-v7.0.15';
 const SHELL=[
   '/offline.html',
   '/apps/manifest.webmanifest',
-  '/apps/apps.css?v=7.0.14',
-  '/apps/form-controls.css?v=7.0.14',
-  '/apps/myanjem-apps-api.js?v=7.0.14',
-  '/myanjem-consistency.css?v=7.0.14',
-  '/myanjem-global.js?v=7.0.14',
-  '/myanjem-config.js?v=7.0.14',
-  '/myanjem-turnstile.js?v=7.0.14',
+  '/apps/apps.css?v=7.0.12',
+  '/apps/myanjem-apps-api.js?v=7.0.12',
+  '/myanjem-consistency.css?v=7.0.12',
+  '/myanjem-global.js?v=7.0.12',
+  '/myanjem-config.js?v=7.0.12',
+  '/myanjem-turnstile.js?v=7.0.12',
   '/',
   '/myride',
   '/mycar',
@@ -26,6 +25,7 @@ const SHELL=[
   '/apps/assets/services/myservice.webp',
   '/driver',
   '/invoice',
+  '/track',
   '/share-location'
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
@@ -36,7 +36,7 @@ function cacheCopy(event,request,response){
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put(request,copy)).catch(()=>undefined));
 }
 function noCacheNavigation(path){
-  return path.startsWith('/api/')||['/account','/driver','/invoice','/mybakul/listing','/mybakul/admin','/share-location'].includes(path);
+  return path.startsWith('/api/')||['/account','/driver','/invoice','/track','/mybakul/listing','/mybakul/admin','/share-location'].includes(path);
 }
 function isStaticAsset(path){return /\.(?:js|css|png|webp|jpg|jpeg|webmanifest|svg|woff2?)$/i.test(path);}
 self.addEventListener('fetch',event=>{

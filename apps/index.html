@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.10">
-  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.10">
+  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.15">
+  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.15">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#e83e8c"><meta name="description" content="MyAnjem Apps — MyRide, MyCar, MyBakul dan layanan terintegrasi.">
   <link rel="canonical" href="https://apps.myanjem.my.id/"><link rel="manifest" href="/apps/manifest.webmanifest">
@@ -12,13 +12,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-  <link rel="stylesheet" href="/apps/apps.css?v=7.0.14"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.14">
+  <link rel="stylesheet" href="/apps/apps.css?v=7.0.15"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.15">
   <title>MyAnjem Apps</title>
-  <style>.app-tab-view{display:none}.app-tab-view.active{display:block}.app-order-card{border:1px solid var(--app-line);border-radius:13px;padding:13px;background:#fff}.app-order-card strong{font-size:13px}.app-order-card small{display:block;color:var(--app-muted);font-size:11px;margin-top:4px}</style>
-<style id="apps-track-history-v7-0-13">
-.app-track-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--app-line)}.app-track-pagination span{color:var(--app-muted);font-size:11px;font-weight:800;white-space:nowrap}.app-track-pagination .app-btn{min-height:38px;padding:8px 10px;font-size:11px}.app-track-pagination button:disabled{opacity:.4;cursor:not-allowed}.app-order-code{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.app-track-partial-note{margin:10px 0 0;font-size:11px}@media(max-width:380px){.app-track-pagination{gap:5px}.app-track-pagination .app-btn{padding:7px 8px;font-size:10px}.app-track-pagination span{font-size:10px}}
-</style>
-<link rel="stylesheet" href="/apps/form-controls.css?v=7.0.14">
+  <style>
+    .app-tab-view{display:none}.app-tab-view.active{display:block}
+    .app-order-card{border:1px solid var(--app-line);border-radius:14px;padding:13px;background:#fff;min-width:0}
+    .app-order-card strong{font-size:13px;overflow-wrap:anywhere}
+    .app-order-card small{display:block;color:var(--app-muted);font-size:11px;margin-top:4px}
+    .apps-track-list{display:grid;gap:9px}
+    .apps-track-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--app-line);border-radius:13px;background:#fff;min-width:0}
+    .apps-track-main{display:flex;align-items:flex-start;gap:10px;min-width:0}
+    .apps-track-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#fff0f6;color:#c92d75;font-size:20px}
+    .apps-track-copy{min-width:0}.apps-track-copy strong{display:block;color:#302832;font-size:12px;font-weight:1000;overflow-wrap:anywhere}.apps-track-copy small{display:block;margin-top:4px;color:#8c828d;font-size:10px;line-height:1.4}
+    .apps-track-side{display:grid;justify-items:end;gap:8px}.apps-track-open{min-height:34px;padding:7px 10px;font-size:11px;white-space:nowrap}
+    .apps-track-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--app-line)}
+    .apps-track-pages{display:flex;gap:5px;align-items:center}.apps-track-page{width:32px;height:32px;border:1px solid var(--app-line);border-radius:9px;background:#fff;color:#776d79;font:800 11px Nunito,Arial,sans-serif}.apps-track-page.active{border-color:#edbdd3;background:#fff0f6;color:#c92d75}
+    .apps-track-detail{margin-top:14px;padding:15px;border:1px solid #f0dce7;border-radius:15px;background:#fffafd;min-width:0}.apps-track-detail h3{margin:0 0 10px;font-size:16px}.apps-track-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.apps-track-detail-item{padding:10px;border:1px solid #f0e9ef;border-radius:10px;background:#fff;min-width:0}.apps-track-detail-item small{display:block;color:#918692;font-size:10px}.apps-track-detail-item b{display:block;margin-top:4px;color:#37303a;font-size:12px;overflow-wrap:anywhere}.apps-track-detail-events{display:grid;gap:8px;margin-top:12px}.apps-track-detail-event{padding-left:12px;border-left:2px solid #edbdd3}.apps-track-detail-event b{font-size:11px}.apps-track-detail-event small{display:block;color:#8c828d;font-size:10px;margin-top:3px}
+    @media(max-width:600px){.apps-track-row{grid-template-columns:minmax(0,1fr);gap:9px}.apps-track-side{display:flex;justify-content:space-between;align-items:center;justify-items:stretch;padding-left:49px}.apps-track-open{flex:0 0 auto}.apps-track-detail-grid{grid-template-columns:minmax(0,1fr)}}
+  
+    /* v7.0.15 final: dedicated tracking view layout and mobile-safe actions */
+    .apps-track-row,.apps-track-detail,.apps-track-detail-item{min-width:0;overflow-wrap:anywhere}
+    .apps-track-side{min-width:0}
+    .apps-track-open{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+    .apps-track-detail{scroll-margin-top:88px}
+    @media(max-width:600px){.apps-track-pagination{flex-wrap:wrap}.apps-track-pagination>.app-btn{flex:1 1 120px;justify-content:center}.apps-track-pages{order:-1;flex:1 1 100%;justify-content:center}.apps-track-detail{padding:12px}.apps-track-detail .app-row{flex-wrap:wrap;min-width:0}}
+  </style>
 </head>
 <body data-app-shell="true" data-page="apps">
   <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/" aria-label="MyAnjem Apps"><span class="brand-mark"><img src="/logo.png.png" alt="MyAnjem"></span></a></div></header>
@@ -68,9 +86,9 @@
           <span class="apps-service-count"><i class="bx bx-check-circle" aria-hidden="true"></i> 3 layanan aktif</span>
         </div>
         <div class="apps-service-shortcuts">
-          <a class="apps-shortcut" href="/myride" aria-label="Buka MyRide"><span class="apps-shortcut-icon"><img src="/apps/assets/services/myride.webp" alt="" loading="eager"></span><!--<b></b>--><small>Motor</small></a>
-          <a class="apps-shortcut" href="/mycar" aria-label="Buka MyCar"><span class="apps-shortcut-icon"><img src="/apps/assets/services/mycar.webp" alt="" loading="eager"></span><!--<b></b>--><small>Mobil</small></a>
-          <a class="apps-shortcut" href="/mybakul" aria-label="Buka MyBakul"><span class="apps-shortcut-icon"><img src="/apps/assets/services/mybakul.webp" alt="" loading="eager"></span><!--<b></b>--><small>Belanja</small></a>
+          <a class="apps-shortcut" href="/myride" aria-label="Buka MyRide"><span class="apps-shortcut-icon"><img src="/apps/assets/services/myride.webp" alt="" loading="eager"></span><b>MyRide</b><small>Motor</small></a>
+          <a class="apps-shortcut" href="/mycar" aria-label="Buka MyCar"><span class="apps-shortcut-icon"><img src="/apps/assets/services/mycar.webp" alt="" loading="eager"></span><b>MyCar</b><small>Mobil</small></a>
+          <a class="apps-shortcut" href="/mybakul" aria-label="Buka MyBakul"><span class="apps-shortcut-icon"><img src="/apps/assets/services/mybakul.webp" alt="" loading="eager"></span><b>MyBakul</b><small>Belanja</small></a>
           <div class="apps-shortcut is-locked" aria-disabled="true" aria-label="MyJastip, layanan terkunci" title="Layanan belum tersedia"><span class="apps-shortcut-icon"><img src="/apps/assets/services/myjastip.webp" alt=""></span><span class="apps-shortcut-lock" aria-hidden="true"><i class="bx bx-lock-alt"></i></span><b>MyJastip</b></div>
           <div class="apps-shortcut is-locked" aria-disabled="true" aria-label="MyJoki, layanan terkunci" title="Layanan belum tersedia"><span class="apps-shortcut-icon"><img src="/apps/assets/services/myjoki.webp" alt=""></span><span class="apps-shortcut-lock" aria-hidden="true"><i class="bx bx-lock-alt"></i></span><b>MyJoki</b></div>
           <div class="apps-shortcut is-locked" aria-disabled="true" aria-label="MyLaundry, layanan terkunci" title="Layanan belum tersedia"><span class="apps-shortcut-icon"><img src="/apps/assets/services/mylaundry.webp" alt=""></span><span class="apps-shortcut-lock" aria-hidden="true"><i class="bx bx-lock-alt"></i></span><b>MyLaundry</b></div>
@@ -97,7 +115,7 @@
     <section id="appsTrackView" class="app-tab-view">
       <div class="app-heading"><div><span class="app-kicker"><i class="bx bx-current-location"></i> Aktivitas akun</span><h1>Lacak & riwayat</h1><p>Perjalanan dan pesanan MyBakul dari akun yang sama.</p></div><a href="/account" class="app-btn light">Akun saya</a></div>
       <div id="appsTrackContent" class="app-card"><div class="app-empty">Memuat riwayat akun…</div></div>
-      <div class="app-row" style="margin-top:12px"><a class="app-btn light" href="/myride#track">Lacak dengan kode pesanan</a><a class="app-btn light" href="/mybakul#orders">Pesanan MyBakul</a></div>
+      <div class="app-row" style="margin-top:12px"><a class="app-btn light" href="/track">Pelacakan perjalanan</a><a class="app-btn light" href="/mybakul">Buka MyBakul</a></div>
     </section>
 
     <section id="appsAskView" class="app-tab-view">
@@ -116,8 +134,8 @@
     </section>
   </main>
   <div id="appToastHost" class="app-toast-host" aria-live="polite"></div>
-  <script src="/myanjem-config.js?v=7.0.14"></script><script src="/apps/myanjem-apps-api.js?v=7.0.14"></script>
-  <script defer src="/myanjem-global.js?v=7.0.14"></script>
+  <script src="/myanjem-config.js?v=7.0.15"></script><script src="/apps/myanjem-apps-api.js?v=7.0.15"></script>
+  <script defer src="/myanjem-global.js?v=7.0.15"></script>
   <script>
   (function(){
     'use strict';
@@ -228,69 +246,50 @@
     initHomeBannerCarousel();
     window.addEventListener('ma:authchange',applyRiderGreeting);
     window.addEventListener('storage',event=>{if(!event.key||/^ma2_(active_role|.*_token|.*_snapshot)$/.test(event.key))applyRiderGreeting();});
-    let trackRows=[];
-    let trackPage=1;
-    const trackPageSize=3;
-    function renderTrackPage(){
+    let trackRows=[],trackPage=1,trackDetailKey='',trackLoading=false;
+    const TRACK_PAGE_SIZE=3;
+    const trackStatusLabel={REQUESTED:'Mencari driver',ACCEPTED:'Driver menerima',ARRIVED:'Driver tiba',ON_TRIP:'Dalam perjalanan',COMPLETED:'Selesai',CANCELLED:'Dibatalkan',WAITING_SELLER_PAYMENT:'Menunggu pembayaran',PROCESSING:'Diproses penjual',READY:'Menunggu driver',PICKED_UP:'Dalam pengantaran',DELIVERED:'Terkirim'};
+    function trackStatusClass(status){return ['COMPLETED','DELIVERED'].includes(status)?'good':['CANCELLED','REJECTED'].includes(status)?'bad':'warn';}
+    function renderTrackRows(){
       const host=$('appsTrackContent');
-      if(!host)return;
-      const totalPages=Math.max(1,Math.ceil(trackRows.length/trackPageSize));
-      trackPage=Math.min(Math.max(1,trackPage),totalPages);
-      const start=(trackPage-1)*trackPageSize;
-      const visible=trackRows.slice(start,start+trackPageSize);
-      if(!trackRows.length){host.innerHTML='<div class="app-empty"><i class="bx bx-receipt" style="font-size:28px"></i><p>Belum ada riwayat pesanan pada akun ini.</p></div>';return;}
-      host.innerHTML='<div class="app-list">'+visible.map(o=>{
-        const href=o.type==='ride'
-          ? (o.vehicleType==='Mobil'?'/mycar':'/myride')+'?track='+encodeURIComponent(o.trackId)+'#track'
-          : '/mybakul#orders';
-        return `<article class="app-order-card"><div class="app-row" style="justify-content:space-between;align-items:center;gap:10px"><strong class="app-order-code">${A.esc(o.id)}</strong><a class="app-btn light" href="${href}">${o.type==='ride'?'Lacak':'Detail'} <i class="bx bx-right-arrow-alt"></i></a></div></article>`;
-      }).join('')+'</div>'+
-      `<div class="app-track-pagination" aria-label="Halaman riwayat"><button type="button" class="app-btn light" data-track-prev ${trackPage<=1?'disabled':''}><i class="bx bx-chevron-left"></i> Sebelumnya</button><span>Halaman ${trackPage} dari ${totalPages}</span><button type="button" class="app-btn light" data-track-next ${trackPage>=totalPages?'disabled':''}>Berikutnya <i class="bx bx-chevron-right"></i></button></div>`;
-      host.querySelector('[data-track-prev]')?.addEventListener('click',()=>{trackPage--;renderTrackPage();});
-      host.querySelector('[data-track-next]')?.addEventListener('click',()=>{trackPage++;renderTrackPage();});
+      const pages=Math.max(1,Math.ceil(trackRows.length/TRACK_PAGE_SIZE));
+      trackPage=Math.min(Math.max(1,trackPage),pages);
+      const start=(trackPage-1)*TRACK_PAGE_SIZE;
+      const visible=trackRows.slice(start,start+TRACK_PAGE_SIZE);
+      const rows=visible.map(row=>`<article class="apps-track-row"><div class="apps-track-main"><span class="apps-track-icon"><i class="bx ${row.type==='ride'?(row.vehicleType==='CAR'?'bx-car':'bx-cycling'):'bx-shopping-bag'}"></i></span><div class="apps-track-copy"><strong>${A.esc(row.displayId)}</strong><small>${row.type==='ride'?(row.vehicleType==='CAR'?'MyCar':'MyRide'):'MyBakul'} · ${A.esc(A.date(row.date))}</small></div></div><div class="apps-track-side"><span class="app-status ${trackStatusClass(row.status)}">${A.esc(trackStatusLabel[row.status]||row.status||'—')}</span><button type="button" class="app-btn light apps-track-open" data-track-open="${A.esc(row.key)}">Lihat detail <i class="bx bx-chevron-right"></i></button></div></article>`).join('');
+      const pagination=pages>1?`<div class="apps-track-pagination"><button type="button" class="app-btn light" data-track-page="${trackPage-1}" ${trackPage<=1?'disabled':''}><i class="bx bx-chevron-left"></i> Sebelumnya</button><div class="apps-track-pages">${Array.from({length:pages},(_,i)=>i+1).map(n=>`<button type="button" class="apps-track-page ${n===trackPage?'active':''}" data-track-page="${n}" aria-label="Halaman ${n}" ${n===trackPage?'aria-current="page"':''}>${n}</button>`).join('')}</div><button type="button" class="app-btn light" data-track-page="${trackPage+1}" ${trackPage>=pages?'disabled':''}>Berikutnya <i class="bx bx-chevron-right"></i></button></div>`:'';
+      const detailHost=trackDetailKey?'<div id="appsTrackDetail" class="apps-track-detail"><div class="app-empty">Memuat rincian pesanan…</div></div>':'';
+      host.innerHTML=trackRows.length?`<div class="apps-track-list">${rows}</div>${pagination}${detailHost}`:`<div class="app-empty"><i class="bx bx-receipt" style="font-size:27px;color:#d77da5"></i><p>Belum ada riwayat pesanan di akun ini.</p><a class="app-btn primary" href="/myride">Pesan perjalanan</a> <a class="app-btn light" href="/mybakul">Belanja MyBakul</a></div>`;
+      host.querySelectorAll('[data-track-page]').forEach(button=>button.addEventListener('click',()=>{const next=Number(button.dataset.trackPage);if(next>=1&&next<=pages){trackPage=next;trackDetailKey='';renderTrackRows();}}));
+      host.querySelectorAll('[data-track-open]').forEach(button=>button.addEventListener('click',()=>openTrackDetail(button.dataset.trackOpen)));
+    }
+    async function openTrackDetail(key,refresh=false){
+      const row=trackRows.find(item=>item.key===key);if(!row)return;
+      if(!refresh)trackDetailKey=key;
+      const host=$('appsTrackContent');let detail=host.querySelector('#appsTrackDetail');
+      if(!detail){renderTrackRows();detail=$('appsTrackContent').querySelector('#appsTrackDetail');}
+      if(!detail)return;
+      detail.innerHTML='<div class="app-empty"><i class="bx bx-loader-alt bx-spin"></i><p>Memuat rincian pesanan…</p></div>';
+      try{
+        if(row.type==='ride'){
+          const token=A.token('rider');const result=await A.call('riderTrackOrder',{token,orderId:row.raw.orderId});const o=result.order||{},driver=result.driver||null;
+          detail.innerHTML=`<div class="app-row" style="justify-content:space-between;align-items:center"><h3>Rincian ${o.vehicleType==='CAR'?'MyCar':'MyRide'}</h3><button type="button" class="app-btn light" data-track-close><i class="bx bx-x"></i> Tutup</button></div><div class="app-row" style="justify-content:space-between;margin-bottom:12px"><b>${A.esc(o.orderId)}</b><span class="app-status ${trackStatusClass(o.orderStatus)}">${A.esc(trackStatusLabel[o.orderStatus]||o.orderStatus)}</span></div><div class="apps-track-detail-grid"><div class="apps-track-detail-item"><small>Lokasi jemput</small><b>${A.esc(o.pickupAddress||'—')}</b></div><div class="apps-track-detail-item"><small>Tujuan</small><b>${A.esc(o.dropoffAddress||'—')}</b></div><div class="apps-track-detail-item"><small>Driver</small><b>${A.esc(driver?.name||'Menunggu driver')}</b></div><div class="apps-track-detail-item"><small>Tarif</small><b>${A.money(o.fare)}</b></div><div class="apps-track-detail-item"><small>Metode pembayaran</small><b>${A.esc(o.paymentMethod||'—')}</b></div><div class="apps-track-detail-item"><small>Status pembayaran</small><b>${A.esc(o.paymentStatus||'—')}</b></div></div>${o.pickupLat&&o.dropoffLat?`<div style="margin-top:12px"><a class="app-btn light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o.pickupLat+','+o.pickupLng)}&destination=${encodeURIComponent(o.dropoffLat+','+o.dropoffLng)}"><i class="bx bx-map"></i> Buka rute di Maps</a></div>`:''}<div class="apps-track-detail-events">${(result.events||[]).map(event=>`<div class="apps-track-detail-event"><b>${A.esc(event.message)}</b><small>${A.esc(A.date(event.createdAt))}</small></div>`).join('')||'<small class="app-muted">Belum ada pembaruan status.</small>'}</div>`;
+        }else{
+          const o=row.raw,payment=o.sellerPayment||{};
+          detail.innerHTML=`<div class="app-row" style="justify-content:space-between;align-items:center"><h3>Rincian MyBakul</h3><button type="button" class="app-btn light" data-track-close><i class="bx bx-x"></i> Tutup</button></div><div class="app-row" style="justify-content:space-between;margin-bottom:12px"><b>${A.esc(o.receiptNumber||o.orderId)}</b><span class="app-status ${trackStatusClass(o.orderStatus)}">${A.esc(trackStatusLabel[o.orderStatus]||o.orderStatus)}</span></div><div class="apps-track-detail-grid"><div class="apps-track-detail-item"><small>Toko</small><b>${A.esc(o.storeName||'MyBakul')}</b></div><div class="apps-track-detail-item"><small>Alamat pengiriman</small><b>${A.esc(o.dropoffAddress||'—')}</b></div><div class="apps-track-detail-item"><small>Driver motor</small><b>${A.esc(o.driverName||'Menunggu driver')}</b></div><div class="apps-track-detail-item"><small>Ongkir</small><b>${A.money(o.shippingFee)}</b></div></div><div style="margin-top:12px"><b style="font-size:12px">Produk</b>${(o.items||[]).map(item=>`<div class="app-row" style="justify-content:space-between;margin-top:7px"><span>${A.esc(item.name)} × ${Number(item.qty||0)}</span><b>${A.money(item.lineTotal)}</b></div>`).join('')}</div><div class="app-row" style="justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--app-line)"><b>Total kepada penjual</b><strong>${A.money(o.totalAmount)}</strong></div><div class="apps-track-detail-item" style="margin-top:10px"><small>Informasi pembayaran langsung ke penjual</small><b>${A.esc(payment.bankName||'')} ${A.esc(payment.bankAccount||'')} ${A.esc(payment.ewalletName||'')} ${A.esc(payment.ewalletNumber||'')}</b>${payment.qrisImageUrl?`<img src="${A.esc(payment.qrisImageUrl)}" alt="QRIS penjual" style="display:block;width:min(180px,100%);margin-top:9px">`:''}</div><small class="app-muted" style="display:block;margin-top:10px">Pembayaran produk dan ongkir dilakukan langsung kepada penjual.</small>`;
+        }
+        detail.querySelector('[data-track-close]')?.addEventListener('click',()=>{trackDetailKey='';detail.remove();});
+      }catch(error){detail.innerHTML=`<div class="app-row" style="justify-content:space-between"><b>Rincian belum dapat dimuat</b><button type="button" class="app-btn light" data-track-close>Tutup</button></div><p class="app-muted">${A.esc(error.message||'Terjadi kesalahan.')}</p>`;detail.querySelector('[data-track-close]')?.addEventListener('click',()=>{trackDetailKey='';detail.remove();});}
     }
     async function loadTrack(){
-      const host=$('appsTrackContent');
-      if(!host)return;
-      if(!A||typeof A.call!=='function'||typeof A.token!=='function'){
-        host.innerHTML='<div class="app-empty"><i class="bx bx-wifi-off" style="font-size:28px"></i><p>Modul aplikasi belum termuat sempurna.</p><button class="app-btn primary" type="button" onclick="location.reload()">Muat ulang aplikasi</button></div>';
-        return;
-      }
-      const riderToken=A.token('rider');
-      if(!riderToken){
-        host.innerHTML='<div class="app-empty"><i class="bx bx-user-circle" style="font-size:28px"></i><p>Masuk ke akun penumpang untuk melihat riwayat MyRide, MyCar dan MyBakul.</p><a class="app-btn primary" href="/account?role=rider">Masuk sekarang</a></div>';
-        return;
-      }
-      host.innerHTML='<div class="app-empty"><i class="bx bx-loader-alt bx-spin" style="font-size:25px"></i><p>Memuat riwayat pesanan…</p></div>';
-      try{
-        const results=await Promise.allSettled([
-          A.call('riderMe',{token:riderToken}),
-          A.call('buyerBakulOrders',{riderToken})
-        ]);
-        const rideResult=results[0],goodsResult=results[1];
-        if(rideResult.status==='rejected'&&goodsResult.status==='rejected'){
-          const message=String(rideResult.reason?.message||goodsResult.reason?.message||'Koneksi API tidak tersedia.');
-          host.innerHTML=`<div class="app-empty"><i class="bx bx-error-circle" style="font-size:28px"></i><p>${A.esc(message)}</p><button class="app-btn primary" type="button" id="retryTrackLoad">Coba lagi</button></div>`;
-          host.querySelector('#retryTrackLoad')?.addEventListener('click',loadTrack);
-          return;
-        }
-        const trips=rideResult.status==='fulfilled'?(rideResult.value.orders||[]):[];
-        const goods=goodsResult.status==='fulfilled'?(goodsResult.value.orders||[]):[];
-        trackRows=[
-          ...trips.map(o=>({type:'ride',id:o.orderId,trackId:o.orderId,vehicleType:String(o.vehicleType||'Motor'),date:o.createdAt})),
-          ...goods.map(o=>({type:'bakul',id:o.receiptNumber||o.orderId,trackId:o.orderId,date:o.createdAt}))
-        ].filter(o=>o.id).sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime()).slice(0,100);
-        trackPage=1;
-        renderTrackPage();
-        if(rideResult.status==='rejected'||goodsResult.status==='rejected'){
-          const note=document.createElement('p');note.className='app-muted app-track-partial-note';
-          note.textContent='Sebagian riwayat belum dapat dimuat. Tarik ulang untuk mencoba lagi.';
-          host.appendChild(note);
-        }
-      }catch(error){
-        host.innerHTML=`<div class="app-empty"><i class="bx bx-error-circle" style="font-size:28px"></i><p>${A.esc(error.message||'Riwayat tidak dapat dimuat.')}</p><button class="app-btn primary" type="button" id="retryTrackLoad">Coba lagi</button></div>`;
-        host.querySelector('#retryTrackLoad')?.addEventListener('click',loadTrack);
-      }
+      const host=$('appsTrackContent');const riderToken=A.token('rider');if(!riderToken){host.innerHTML='<div class="app-empty"><i class="bx bx-user-circle" style="font-size:28px"></i><p>Masuk ke akun penumpang untuk melihat riwayat MyRide, MyCar dan MyBakul.</p><a class="app-btn primary" href="/account?role=rider">Masuk sekarang</a></div>';return}
+      host.innerHTML='<div class="app-empty"><i class="bx bx-loader-alt bx-spin"></i><p>Memuat riwayat pesanan…</p></div>';
+      const results=await Promise.allSettled([A.call('riderMe',{token:riderToken}),A.call('buyerBakulOrders',{riderToken})]);
+      const trips=results[0].status==='fulfilled'?(results[0].value.orders||[]):[];const goods=results[1].status==='fulfilled'?(results[1].value.orders||[]):[];
+      if(results.every(x=>x.status==='rejected')){host.innerHTML=`<div class="app-empty"><i class="bx bx-error-circle" style="font-size:26px;color:#c92d75"></i><p>Riwayat tidak dapat dimuat: ${A.esc(results[0].reason?.message||results[1].reason?.message||'Periksa koneksi API.')}</p><button class="app-btn primary" type="button" id="retryTrack">Coba lagi</button></div>`;$('retryTrack').onclick=loadTrack;return}
+      trackRows=[...trips.map(o=>({key:'ride:'+o.orderId,type:'ride',id:o.orderId,displayId:o.orderId,status:o.orderStatus,date:o.createdAt,vehicleType:o.vehicleType||'MOTOR',raw:o})),...goods.map(o=>({key:'bakul:'+o.orderId,type:'bakul',id:o.orderId,displayId:o.receiptNumber||o.orderId,status:o.orderStatus,date:o.createdAt,raw:o}))].sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
+      trackPage=1;trackDetailKey='';renderTrackRows();
+      const failed=results.filter(x=>x.status==='rejected');if(failed.length){const note=document.createElement('p');note.className='app-muted';note.style.margin='10px 2px 0';note.textContent='Sebagian riwayat belum dapat dimuat. Coba muat ulang untuk memperbarui semua pesanan.';host.append(note);}
     }
     if(location.hash==='#orders'){selectTab('track')}
   })();

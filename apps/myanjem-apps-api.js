@@ -71,20 +71,13 @@
         body: body.toString(), signal: AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined
       });
     } catch (error) {
-      if (error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
-        throw new Error('Server MyAnjem terlalu lama merespons. Periksa koneksi lalu coba kembali.');
-      }
-      throw new Error('Koneksi ke API MyAnjem ditolak browser. Periksa izin Origin Cloudflare Worker untuk https://apps.myanjem.my.id dan pastikan Worker sudah di-deploy ulang.');
+      throw new Error('Tidak dapat menghubungi API MyAnjem. Periksa koneksi dan Cloudflare Worker.');
     }
     const text = await response.text();
     let result;
     try { result = JSON.parse(text); }
     catch (_) { throw new Error('Respons API tidak valid. Pastikan Cloudflare Worker dan deployment Apps Script sudah diperbarui.'); }
-    if (!response.ok || !result || result.ok !== true) {
-      if (response.status === 403) throw new Error(result?.message || 'API menolak akses (HTTP 403). Pastikan https://apps.myanjem.my.id tercantum pada ALLOWED_ORIGINS Cloudflare Worker.');
-      if (response.status >= 500) throw new Error(result?.message || ('Server API MyAnjem bermasalah (HTTP ' + response.status + '). Periksa Worker dan deployment Apps Script.'));
-      throw new Error(result?.message || ('Permintaan gagal (HTTP ' + response.status + ').'));
-    }
+    if (!response.ok || !result || result.ok !== true) throw new Error(result?.message || ('Permintaan gagal (HTTP ' + response.status + ').'));
     return result;
   }
   function esc(value) {
@@ -110,15 +103,47 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
     return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
   }
-  async function geocode(query) {
+  async function geocode(query, options = {}) {
+    const q = String(query || '').trim().slice(0, 120);
+    if (q.length < 2) return [];
     const url = new URL('/api/geocode', window.location.origin);
     url.searchParams.set('mode', 'search');
-    url.searchParams.set('q', String(query || '').slice(0, 120));
-    url.searchParams.set('limit', '7');
-    const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
-    if (!response.ok) throw new Error('Pencarian lokasi belum tersedia. Coba kembali.');
+    url.searchParams.set('q', q);
+    url.searchParams.set('limit', String(Math.max(1, Math.min(12, Number(options.limit) || 9))));
+    url.searchParams.set('zoom', String(Math.max(1, Math.min(18, Number(options.zoom) || 15))));
+    const near = options.near || options.bias || null;
+    if (near && Number.isFinite(Number(near.lat)) && Number.isFinite(Number(near.lng))) {
+      url.searchParams.set('lat', String(Number(near.lat)));
+      url.searchParams.set('lon', String(Number(near.lng)));
+      url.searchParams.set('location_bias_scale', String(Math.max(0, Math.min(1, Number(options.locationBiasScale) || 0.15))));
+    }
+    if (options.nearbyMall) url.searchParams.set('nearbyMall', '1');
+    const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: options.signal });
+    if (!response.ok) {
+      let detail = '';
+      try { detail = (await response.json()).message || ''; } catch (_) {}
+      throw new Error(detail || 'Pencarian lokasi belum tersedia. Coba kembali.');
+    }
     const data = await response.json();
     return Array.isArray(data.features) ? data.features : [];
+  }
+  async function reverseGeocode(lat, lng, options = {}) {
+    const latitude = Number(lat), longitude = Number(lng);
+    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+      throw new Error('Koordinat lokasi tidak valid.');
+    }
+    const url = new URL('/api/geocode', window.location.origin);
+    url.searchParams.set('mode', 'reverse');
+    url.searchParams.set('lat', String(latitude));
+    url.searchParams.set('lon', String(longitude));
+    const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: options.signal });
+    if (!response.ok) {
+      let detail = '';
+      try { detail = (await response.json()).message || ''; } catch (_) {}
+      throw new Error(detail || 'Alamat dari koordinat belum dapat ditemukan.');
+    }
+    const data = await response.json();
+    return Array.isArray(data.features) ? data.features[0] || null : null;
   }
   async function imageData(file, maxDimension = 1400, quality = 0.82) {
     if (!file || !String(file.type || '').startsWith('image/')) throw new Error('Pilih file gambar yang valid.');
@@ -148,5 +173,5 @@
     });
     return { mimeType: blob.type, base64: dataUrl };
   }
-  window.MyAnjemApps = Object.freeze({ apiUrl, call, token, saveSession, clearSession, esc, money, date, notify, haversine, geocode, imageData });
+  window.MyAnjemApps = Object.freeze({ apiUrl, call, token, saveSession, clearSession, esc, money, date, notify, haversine, geocode, reverseGeocode, imageData });
 })(window);

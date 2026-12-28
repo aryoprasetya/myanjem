@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.10">
-  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.10">
+  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.15">
+  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.15">
 <link rel="canonical" href="https://apps.myanjem.my.id/driver">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MyAnjem"><meta property="og:title" content="Portal Driver MyAnjem"><meta property="og:description" content="Portal mitra pengemudi MyAnjem."><meta property="og:url" content="https://apps.myanjem.my.id/driver"><meta property="og:image" content="https://www.myanjem.my.id/logo.png.png">
@@ -198,8 +198,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
 </style>
 
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.14">
-<link rel="stylesheet" href="/apps/form-controls.css?v=7.0.14">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.15">
 </head>
 <body data-page="driver" data-app-shell="true">
   <header class="app-header" role="banner"><div class="container header-inner"><a class="brand" href="/" aria-label="MyAnjem — Beranda"><span class="brand-mark" id="brandMark"><img src="/logo.png.png" alt="Logo MyAnjem"></span></a></div></header>
@@ -242,7 +241,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   <!--<nav class="mobile-bottom" aria-label="Navigasi utama"><a data-nav="home" href="/" class=""><i class="bx bx-home-alt-2"></i>Beranda</a><a data-nav="book" href="/myride" class=""><i class="bx bx-map-pin"></i>Pesan</a><a data-nav="track" href="/?tab=track" class=""><i class="bx bx-current-location"></i>Lacak</a><a data-nav="about" href="/about" class=""><i class="bx bx-info-circle"></i>Tentang</a><a data-nav="mentalhealth" href="/mentalhealth" aria-label="Sehat Jiwa"><i class="bx bx-brain"></i>Sehat Jiwa</a><a data-nav="account" href="/account" class=""><i class="bx bx-user-circle"></i>Akun</a></nav>-->
   <footer class="footer"><div class="container">© <span id="footerYear"></span> MyAnjem · Your Ride, Your Way.</div></footer>
   <div id="modalHost"></div><div id="toastHost" class="toast-host" aria-live="polite"></div>
-  <script src="/myanjem-config.js?v=7.0.14"></script><script src="/myanjem-turnstile.js?v=7.0.14"></script>
+  <script src="/myanjem-config.js?v=7.0.15"></script><script src="/myanjem-turnstile.js?v=7.0.15"></script>
 <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
@@ -329,7 +328,7 @@ async function apiPostFrame(action, payload = {}) {
   } catch (error) {
     const message = error && error.name === 'TimeoutError'
       ? 'Server terlalu lama merespons. Periksa status pesanan sebelum mengirim ulang.'
-      : 'Koneksi API MyAnjem ditolak browser. Pastikan apps.myanjem.my.id ada pada ALLOWED_ORIGINS Cloudflare Worker, lalu deploy ulang Worker.';
+      : 'Tidak dapat menghubungi API MyAnjem melalui Cloudflare Worker. Periksa URL Worker dan izin Origin.';
     throw new Error(message);
   }
 
@@ -345,8 +344,9 @@ async function apiPostFrame(action, payload = {}) {
   }
 
   if (!response.ok) {
-    if (response.status === 403) throw new Error(result && result.message ? result.message : 'API menolak Origin Apps. Periksa ALLOWED_ORIGINS pada Cloudflare Worker.');
-    throw new Error(result && result.message ? result.message : 'Server MyAnjem merespons HTTP ' + response.status + '.');
+    throw new Error(result && result.message
+      ? result.message
+      : 'Server MyAnjem merespons HTTP ' + response.status + '.');
   }
   if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
     throw new Error('Format respons API MyAnjem tidak valid.');
@@ -845,6 +845,6 @@ async function toggleDriverOnline() {
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=7.0.14"></script>
+<script defer src="/myanjem-global.js?v=7.0.15"></script>
 </body>
 </html>

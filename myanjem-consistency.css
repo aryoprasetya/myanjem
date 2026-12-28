@@ -239,66 +239,15 @@ body[data-app-shell="true"] .ma-mobile-header-account.ma-app-shell-account span{
 body[data-app-shell="true"] .ma-mobile-header-account.ma-app-shell-account i{font-size:21px;line-height:1}
 
 
-/* MyAnjem Apps: floating, highlighted Tanya tab in the mobile bottom navigation. */
+/* v7.0.15 — clean highlighted Tanya action, single surface without stacked pills. */
 @media(max-width:760px){
- .mobile-bottom a.nav-tanya{position:relative!important;z-index:2!important;flex:1.12 1 20%!important;gap:1px!important;transform:translateY(-8px)!important;background:transparent!important;color:var(--ma-accent-dark,#c92d75)!important;font-weight:900!important}
- .mobile-bottom a.nav-tanya i{width:49px!important;height:49px!important;display:grid!important;place-items:center!important;border:4px solid #fff!important;border-radius:17px!important;background:linear-gradient(145deg,#f05b9c,#c92d75)!important;color:#fff!important;font-size:25px!important;line-height:1!important;box-shadow:0 6px 16px rgba(201,45,117,.27)!important;transform:none!important}
- .mobile-bottom a.nav-tanya span{padding:2px 7px!important;border-radius:99px!important;background:#fff!important;color:var(--ma-accent-dark,#c92d75)!important;font-size:9px!important;font-weight:1000!important;letter-spacing:.1px!important}
- .mobile-bottom a.nav-tanya.active{background:transparent!important}
+ .mobile-bottom a.nav-tanya{position:relative!important;z-index:2!important;flex:1.08 1 20%!important;gap:2px!important;transform:translateY(-5px)!important;padding:2px 2px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ma-accent-dark,#c92d75)!important;font-weight:900!important}
+ .mobile-bottom a.nav-tanya i{width:46px!important;height:46px!important;min-width:46px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:15px!important;background:linear-gradient(145deg,#ef6bab,#cf347c)!important;color:#fff!important;font-size:24px!important;line-height:1!important;box-shadow:0 7px 16px rgba(201,45,117,.22)!important;transform:none!important;transition:transform .18s ease,box-shadow .18s ease!important}
+ .mobile-bottom a.nav-tanya span{display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ma-accent-dark,#c92d75)!important;font-size:9px!important;font-weight:900!important;letter-spacing:.1px!important;line-height:1.1!important}
+ .mobile-bottom a.nav-tanya.active{background:transparent!important;color:var(--ma-accent-dark,#c92d75)!important}
+ .mobile-bottom a.nav-tanya:active i{transform:scale(.94)!important;box-shadow:0 3px 9px rgba(201,45,117,.2)!important}
 }
-
-/* v7.0.12 — dedicated Apps subdomain navigation polish */
 body[data-app-shell="true"] .mobile-bottom{grid-template-columns:repeat(5,minmax(0,1fr));}
 body[data-app-shell="true"] .mobile-bottom a{min-width:0;}
-body[data-app-shell="true"] .mobile-bottom a.nav-tanya{transform:translateY(-8px);}
-@media(max-width:380px){body[data-app-shell="true"] .mobile-bottom a span{font-size:9px;}}
-
-
-/* v7.0.14 — refined Apps bottom navigation and main website shortcut */
-@media(max-width:760px){
-  body[data-app-shell="true"] .mobile-bottom a.nav-tanya{
-    position:relative!important;isolation:isolate!important;z-index:3!important;
-    flex:1.12 1 20%!important;gap:2px!important;transform:translateY(-9px)!important;
-    background:transparent!important;color:var(--ma-accent-dark,#c92d75)!important;
-  }
-  body[data-app-shell="true"] .mobile-bottom a.nav-tanya::before{
-    content:"";position:absolute;z-index:-1;top:0;left:50%;width:58px;height:58px;
-    transform:translateX(-50%);border-radius:50%;background:#fff;
-    box-shadow:0 0 0 1px rgba(232,62,140,.08),0 7px 20px rgba(201,45,117,.13);
-  }
-  body[data-app-shell="true"] .mobile-bottom a.nav-tanya i{
-    display:grid!important;place-items:center!important;width:50px!important;height:50px!important;
-    border:3px solid #fff!important;border-radius:50%!important;
-    background:linear-gradient(145deg,#f45ca1 0%,#d82f80 58%,#bd286e 100%)!important;
-    color:#fff!important;font-size:25px!important;line-height:1!important;
-    box-shadow:0 7px 17px rgba(201,45,117,.28)!important;
-    transform:translateY(-1px)!important;
-  }
-  body[data-app-shell="true"] .mobile-bottom a.nav-tanya span{
-    position:relative;z-index:1;padding:2px 9px!important;border-radius:99px!important;
-    background:#fff!important;color:#c92d75!important;font-size:9px!important;
-    font-weight:1000!important;letter-spacing:.1px!important;
-  }
-  body[data-app-shell="true"] .mobile-bottom a.nav-tanya.active i{
-    background:linear-gradient(145deg,#ed4b98 0%,#bd246c 100%)!important;
-    box-shadow:0 8px 20px rgba(201,45,117,.34)!important;
-  }
-}
-.ma-main-site-fab{
-  position:fixed;left:20px;bottom:22px;z-index:940;
-  width:48px;height:48px;display:grid;place-items:center;
-  border:1px solid rgba(232,62,140,.16);border-radius:50%;
-  background:#fff;color:#c92d75;text-decoration:none!important;
-  box-shadow:0 7px 22px rgba(40,24,35,.14);
-  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
-}
-.ma-main-site-fab i{font-size:23px;line-height:1}
-.ma-main-site-fab span{position:absolute;left:58px;white-space:nowrap;padding:7px 10px;border-radius:9px;background:#29232b;color:#fff;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transform:translateX(-4px);transition:opacity .18s,transform .18s}
-.ma-main-site-fab:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(40,24,35,.18);background:#fff7fb}
-.ma-main-site-fab:hover span,.ma-main-site-fab:focus-visible span{opacity:1;transform:translateX(0)}
-@media(max-width:640px){
- .ma-main-site-fab{left:13px;bottom:calc(88px + env(safe-area-inset-bottom));width:43px;height:43px}
- .ma-main-site-fab i{font-size:21px}
- .ma-main-site-fab span{display:none}
-}
-@media(prefers-reduced-motion:reduce){.ma-main-site-fab,.ma-main-site-fab span{transition:none!important}}
+body[data-app-shell="true"] .mobile-bottom a.nav-tanya{transform:translateY(-5px)!important;}
+@media(max-width:380px){body[data-app-shell="true"] .mobile-bottom a span{font-size:9px;}.mobile-bottom a.nav-tanya i{width:43px!important;height:43px!important;min-width:43px!important;border-radius:14px!important;font-size:22px!important;}}
