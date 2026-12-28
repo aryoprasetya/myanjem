@@ -1,0 +1,38 @@
+/* MyAnjem Apps — shared form control system v7.0.14 */
+:root{
+  --ma-control-height:46px;
+  --ma-control-border:#e8e1e7;
+  --ma-control-text:#28232a;
+  --ma-control-muted:#817984;
+  --ma-control-focus:#e59abe;
+  --ma-control-ring:rgba(232,62,140,.10);
+  --ma-control-radius:11px;
+}
+body[data-app-shell="true"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),select,textarea){
+  box-sizing:border-box!important;width:100%;max-width:100%;min-width:0;
+  min-height:var(--ma-control-height);padding:11px 13px;
+  border:1px solid var(--ma-control-border);border-radius:var(--ma-control-radius);
+  background:#fff;color:var(--ma-control-text);
+  font:600 13px/1.4 Nunito,Arial,sans-serif;
+  outline:none;box-shadow:none;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+body[data-app-shell="true"] textarea{min-height:104px;resize:vertical}
+body[data-app-shell="true"] :is(input,select,textarea)::placeholder{color:#aaa1ab;opacity:1}
+body[data-app-shell="true"] :is(input,select,textarea):focus{border-color:var(--ma-control-focus);box-shadow:0 0 0 4px var(--ma-control-ring);background:#fff}
+body[data-app-shell="true"] :is(input,select,textarea):disabled,
+body[data-app-shell="true"] :is(input,select,textarea)[readonly]{background:#f7f5f7;color:#837985;cursor:not-allowed}
+body[data-app-shell="true"] :is(.field,.app-field,.account-field,.listing-auth form>div,.admin-bakul-login) > label,
+body[data-app-shell="true"] :is(.field,.app-field,.account-field,.listing-auth form>div,.admin-bakul-login) label{
+  display:block;margin:0 0 6px;color:#5f5661;font:800 11px/1.4 Nunito,Arial,sans-serif;
+}
+body[data-app-shell="true"] :is(.input-row,.app-otp-row,.listing-otp-row,.voucher-entry){min-width:0}
+body[data-app-shell="true"] :is(.input-row,.app-otp-row,.listing-otp-row) > input{min-width:0;flex:1 1 auto}
+body[data-app-shell="true"] input[type="checkbox"],body[data-app-shell="true"] input[type="radio"]{width:auto;min-height:0;accent-color:#e83e8c}
+body[data-app-shell="true"] input[type="file"]{max-width:100%;min-width:0;font:600 12px Nunito,Arial,sans-serif}
+body[data-app-shell="true"] button:focus-visible,body[data-app-shell="true"] a:focus-visible{outline:3px solid rgba(232,62,140,.25);outline-offset:2px}
+@media(max-width:640px){
+  body[data-app-shell="true"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),select,textarea){font-size:16px;}
+  body[data-app-shell="true"] :is(.input-row,.app-otp-row,.listing-otp-row){min-width:0;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){body[data-app-shell="true"] :is(input,select,textarea){transition:none}}
