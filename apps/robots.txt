@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /driver
+Disallow: /invoice
+Disallow: /mybakul/admin
+Disallow: /mybakul/listing
+Sitemap: https://apps.myanjem.my.id/sitemap.xml
