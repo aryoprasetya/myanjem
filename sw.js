@@ -1,14 +1,14 @@
-/* MyAnjem Apps Service Worker v7.0.17 — apps.myanjem.my.id */
-const CACHE_NAME='myanjem-apps-v7.0.17';
+/* MyAnjem Apps Service Worker v7.0.18 — apps.myanjem.my.id */
+const CACHE_NAME='myanjem-apps-v7.0.18';
 const SHELL=[
   '/offline.html',
   '/apps/manifest.webmanifest',
-  '/apps/apps.css?v=7.0.17',
-  '/apps/myanjem-apps-api.js?v=7.0.17',
-  '/myanjem-consistency.css?v=7.0.17',
-  '/myanjem-global.js?v=7.0.17',
-  '/myanjem-config.js?v=7.0.17',
-  '/myanjem-turnstile.js?v=7.0.17',
+  '/apps/apps.css?v=7.0.18',
+  '/apps/myanjem-apps-api.js?v=7.0.18',
+  '/myanjem-consistency.css?v=7.0.18',
+  '/myanjem-global.js?v=7.0.18',
+  '/myanjem-config.js?v=7.0.18',
+  '/myanjem-turnstile.js?v=7.0.18',
   '/',
   '/myride',
   '/mycar',
@@ -26,6 +26,7 @@ const SHELL=[
   '/driver',
   '/invoice',
   '/track',
+  '/account',
   '/share-location'
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));

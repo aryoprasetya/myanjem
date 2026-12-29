@@ -173,5 +173,5 @@
     });
     return { mimeType: blob.type, base64: dataUrl };
   }
-  window.MyAnjemApps = Object.freeze({ apiUrl, call, token, saveSession, clearSession, esc, money, date, notify, haversine, geocode, reverseGeocode, imageData });
+  window.MyAnjemApps = Object.freeze({ version: '7.0.18', apiUrl, call, token, saveSession, clearSession, esc, money, date, notify, haversine, geocode, reverseGeocode, imageData });
 })(window);

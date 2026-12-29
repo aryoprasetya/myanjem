@@ -84,6 +84,7 @@ button:hover i.bx{transform:translateY(-1px) scale(1.06)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .mobile-bottom{justify-content:stretch;gap:0}.mobile-bottom a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;color:#8d8490;white-space:nowrap}.mobile-bottom a.active{color:var(--pink-dark)}@media(max-width:640px){.mobile-bottom{display:flex}.mobile-bottom a{flex:1 1 0;min-width:0}}@media(max-width:380px){.mobile-bottom a{font-size:9px}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 <style>
 /* V4: logo transparan utuh + bottom navigation dengan slot sama lebar */
@@ -94,6 +95,7 @@ button:hover i.bx{transform:translateY(-1px) scale(1.06)}
 .mobile-bottom button i.bx{font-size:21px;line-height:1.1}
 @media(max-width:380px){.mobile-bottom button{font-size:9px!important}.mobile-bottom button i.bx{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 <style id="myanjem-shared-navigation">
 .mobile-bottom{display:flex;align-items:stretch;justify-content:stretch;gap:0;padding:6px max(5px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));}
@@ -103,6 +105,7 @@ button:hover i.bx{transform:translateY(-1px) scale(1.06)}
 @media(max-width:640px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}.mobile-bottom{position:fixed;z-index:950;bottom:0;left:0;right:0;height:76px;background:#fff;border-top:1px solid #eee8ed;box-shadow:0 -4px 18px rgba(35,24,32,.045)}.mobile-bottom a{font-size:10px}}
 @media(max-width:380px){.mobile-bottom a{font-size:9px}.mobile-bottom a i{font-size:19px}}
 @media(min-width:641px){.mobile-bottom{position:fixed;z-index:950;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid #eee8ed;box-shadow:0 -4px 18px rgba(35,24,32,.045)}body{padding-bottom:72px}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 <style id="myanjem-consistent-header">
 .app-header{height:72px!important;min-height:72px!important;background:#fff!important;border-bottom:1px solid #eee8ed!important;display:flex!important;align-items:center!important;position:sticky!important;top:0!important;z-index:1000!important;box-shadow:0 2px 12px rgba(35,24,32,.045)!important}
@@ -249,6 +252,7 @@ button:hover i.bx{transform:translateY(-1px) scale(1.06)}
     font-size: 10px;
   }
 }
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 
 <style id="myanjem-appearance-system">
@@ -326,6 +330,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 :root[data-ma-theme="dark"] .ma-appearance-mode,:root[data-ma-theme="dark"] .ma-custom-color{background:#19151d;color:#f3edf2;border-color:#4a3d4d}
 :root[data-ma-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.72)!important}
 @media(prefers-reduced-motion:reduce){.ma-appearance-panel.open{animation:none}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 
 
@@ -341,8 +346,9 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 :root[data-ma-theme="dark"] .holiday-ticker-track{color:#e9dfe8}
 @media(max-width:640px){.holiday-ticker{width:calc(100% - 24px);margin:13px auto 15px;min-height:40px}.holiday-ticker-track{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.holiday-ticker-marquee{animation:none;transform:none}.holiday-ticker-marquee span[aria-hidden="true"]{display:none}.holiday-ticker-track{white-space:normal}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
-  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.15">
+  <link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.18">
 <script type="application/ld+json">{
  "@context":"https://schema.org",
  "@type":"Organization",
@@ -445,6 +451,7 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
   .home-info-nav{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.home-info-dialog{animation:none!important}.home-info-close,.home-info-nav{transition:none!important}}
+.service-icon .bx{display:block;font-size:25px;line-height:1}
 </style>
 
 </head>
@@ -486,8 +493,8 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
           <a class="service-card" href="https://apps.myanjem.my.id/mybakul"><div class="service-icon"><i class="bx bx-store"></i></div><h3>MyBakul</h3><p>Temukan produk listing lokal dan pesan pengiriman oleh driver motor.</p><span class="btn btn-primary">Belanja di MyBakul</span></a>
           <div class="service-card"><div class="service-icon"><i class="bx bx-package"></i></div><h3>MyJastip</h3><p>Layanan titip belanja sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
           <div class="service-card"><div class="service-icon"><i class="bx bx-book-open"></i></div><h3>MyJoki</h3><p>Layanan bantuan tugas sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
-          <div class="service-card"><div class="service-icon"><i class="bx bx-dryer" aria-hidden="true"></i></div><h3>MyLaundry</h3><p>Layanan laundry sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
-          <div class="service-card"><div class="service-icon"><i class="bx bx-bucket" aria-hidden="true"></i></div><h3>MyCleaner</h3><p>Layanan kebersihan sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
+          <div class="service-card"><div class="service-icon"><i class="bx bxs-dryer" aria-hidden="true"></i></div><h3>MyLaundry</h3><p>Layanan laundry sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
+          <div class="service-card"><div class="service-icon"><i class="bx bx-sparkle" aria-hidden="true"></i></div><h3>MyCleaner</h3><p>Layanan kebersihan sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
           <div class="service-card"><div class="service-icon"><i class="bx bx-wrench"></i></div><h3>MyService</h3><p>Layanan jasa dan perbaikan sedang dalam pengembangan.</p><span class="btn btn-light">Coming Soon</span></div>
         </div>
         <div class="hero-buttons" style="justify-content:center;margin-top:22px"><a class="btn btn-primary" href="https://apps.myanjem.my.id/"><i class="bx bx-grid-alt"></i> Buka seluruh layanan di Web App</a></div>
@@ -928,6 +935,6 @@ body{background:var(--ma-bg)!important;color:var(--ma-text)}
 })();
 </script>
 
-<script defer src="/myanjem-global.js?v=7.0.16"></script>
+<script defer src="/myanjem-global.js?v=7.0.18"></script>
 </body>
 </html>

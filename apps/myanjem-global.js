@@ -41,16 +41,14 @@
       rider:  { token:'ma2_rider_token',  snapshot:'ma2_rider_snapshot',  href:appHref('/account?role=rider'),  label:'Penumpang' },
       driver: { token:'ma2_driver_token', snapshot:'ma2_driver_snapshot', href:appHref('/account?role=driver'), label:'Driver' },
       seller: { token:'ma2_seller_token', snapshot:'ma2_seller_snapshot', href:appHref('/account?role=seller'), label:'Listing' },
-      admin:  { token:'ma2_admin_token',  snapshot:'ma2_admin_snapshot',  href:appHref('/mybakul/admin'), label:'Admin' }
     };
     const path = location.pathname.replace(/\/+$/, '') || '/';
     const activeRole = readValue('ma2_active_role');
     let routeRole = '';
     if (path === '/driver' || path.startsWith('/driver/')) routeRole = 'driver';
-    else if (path.startsWith('/mybakul/admin') || path.startsWith('/admin')) routeRole = 'admin';
     else if (path.startsWith('/mybakul/listing')) routeRole = 'seller';
     const preferredRole = routeRole || (definitions[activeRole] ? activeRole : '');
-    const order = [preferredRole, 'rider','driver','seller','admin'].filter((role, index, all) => role && all.indexOf(role) === index);
+    const order = [preferredRole, 'rider','driver','seller'].filter((role, index, all) => role && all.indexOf(role) === index);
     for (const role of order){
       const def = definitions[role];
       const token = readValue(def.token);
@@ -94,7 +92,7 @@
       if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,/i.test(storedLogo)) logoSource = storedLogo;
       else if (/^https:\/\//i.test(storedLogo)) logoSource = storedLogo;
     } catch (_) {}
-    const accountLabel = session.role === 'driver' ? 'Portal driver' : session.role === 'admin' ? 'Panel admin' : 'Akun saya';
+    const accountLabel = session.role === 'driver' ? 'Portal driver' : 'Akun saya';
     const accountControl = session.token
       ? `<a class="ma-profile-link" data-ma-account-link href="${session.href}" aria-label="Buka ${accountLabel} ${escapeAttribute(name)}" title="${accountLabel}">${photo ? `<img src="${escapeAttribute(photo)}" alt="">` : `<span>${escapeHtml(initial)}</span>`}</a>`
       : `<a class="ma-login-link" data-ma-account-link href="${escapeAttribute(appHref('/'))}">Buka Web App</a>`;
@@ -107,7 +105,7 @@
         <div class="container header-inner">
           <a class="brand" href="${escapeAttribute(appHref('/'))}" aria-label="MyAnjem Apps"><span class="brand-mark"><img src="${escapeAttribute(logoSource)}" alt="MyAnjem"></span></a>
           <nav class="ma-desktop-nav ma-app-desktop-nav" aria-label="Layanan MyAnjem">
-            <a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a>
+            <a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/?tab=tanya'))}">Tanya</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a>
           </nav>
           <div class="ma-mobile-header-actions"><a class="ma-mobile-header-account ma-app-shell-account" data-ma-app-shell-account href="${escapeAttribute(appHref('/account'))}" aria-label="Akun MyAnjem" title="Akun MyAnjem"><i class="bx bx-user" aria-hidden="true"></i></a><button class="ma-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="maMobileMenu" data-ma-menu-toggle><span></span><span></span><span></span></button></div>
         </div>
@@ -293,7 +291,7 @@
     const name = String(profile.name || (session.role === 'driver' ? 'Driver MyAnjem' : session.role === 'admin' ? 'Admin MyAnjem' : 'Akun MyAnjem')).trim();
     const initial = (name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || 'A').toUpperCase();
     const photo = safeProfilePhoto(profile);
-    const accountLabel = session.role === 'driver' ? 'Portal driver' : session.role === 'admin' ? 'Panel admin' : 'Akun saya';
+    const accountLabel = session.role === 'driver' ? 'Portal driver' : 'Akun saya';
 
     const updateAccountLink = link => {
       if (!link) return;
