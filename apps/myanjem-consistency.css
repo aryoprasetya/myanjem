@@ -252,9 +252,22 @@ body[data-app-shell="true"] .mobile-bottom a{min-width:0;}
 body[data-app-shell="true"] .mobile-bottom a.nav-tanya{transform:translateY(-5px)!important;}
 @media(max-width:380px){body[data-app-shell="true"] .mobile-bottom a span{font-size:9px;}.mobile-bottom a.nav-tanya i{width:43px!important;height:43px!important;min-width:43px!important;border-radius:14px!important;font-size:22px!important;}}
 
-/* v7.0.18 — profile image geometry: fixed square source and circular viewport */
+/* v7.0.19 — profile image geometry: fixed square source and circular viewport */
 .driver-avatar,.driver-avatar-photo{box-sizing:border-box;width:48px;height:48px;min-width:48px;max-width:48px;flex:0 0 48px;aspect-ratio:1/1;display:block;overflow:hidden;border-radius:50%;object-fit:cover;object-position:center;}
 .driver-avatar{display:inline-grid;place-items:center;}
 .driver-avatar img,.driver-avatar-photo img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;}
 .ma-profile-link{box-sizing:border-box;aspect-ratio:1/1;overflow:hidden;border-radius:50%;}
 .ma-profile-link img,.ma-mobile-header-account.ma-profile-link img{display:block;width:100%;height:100%;min-width:100%;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;}
+
+
+
+/* v7.0.19 — header account photo must fill a true square circular viewport. */
+.ma-profile-link,.ma-app-shell-account{position:relative!important;display:block!important;box-sizing:border-box!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;flex:0 0 42px!important;aspect-ratio:1/1!important;padding:0!important;overflow:hidden!important;border-radius:50%!important;line-height:0!important;}
+.ma-profile-link>img,.ma-app-shell-account>img,.ma-mobile-header-account.ma-profile-link>img{position:absolute!important;inset:0!important;display:block!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;transform:none!important;}
+.ma-profile-link>span,.ma-app-shell-account>span{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;line-height:1!important;}
+
+/* v7.0.19 — keep real profile photographs circular without stretching source images. */
+.profile-photo-preview img{display:block!important;box-sizing:border-box;width:112px!important;height:112px!important;min-width:112px!important;max-width:112px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;overflow:hidden!important;}
+.driver-avatar:not(.placeholder){display:block!important;box-sizing:border-box;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;overflow:hidden!important;}
+.driver-avatar.placeholder{display:inline-grid!important;place-items:center!important;}
+.driver-avatar-photo{display:block!important;box-sizing:border-box;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;overflow:hidden!important;}

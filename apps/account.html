@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.18">
-  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.18">
+  <link rel="icon" type="image/png" href="/logo.png.png?v=7.0.19">
+  <link rel="shortcut icon" type="image/png" href="/logo.png.png?v=7.0.19">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e83e8c"><meta name="description" content="Akun terpadu MyAnjem untuk penumpang, driver, dan listing MyBakul.">
 <link rel="canonical" href="https://apps.myanjem.my.id/account"><link rel="manifest" href="/apps/manifest.webmanifest">
@@ -11,7 +11,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-<link rel="stylesheet" href="/apps/apps.css?v=7.0.18"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.18">
+<link rel="stylesheet" href="/apps/apps.css?v=7.0.19"><link rel="stylesheet" href="/myanjem-consistency.css?v=7.0.19">
 <title>Akun Terpadu · MyAnjem Apps</title>
 <style>
 body[data-page="apps-account"] [hidden]{display:none!important}.account-layout{width:min(1060px,calc(100% - 36px));margin:22px auto;min-width:0}.account-heading{margin-bottom:20px}.account-heading h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1px;margin:6px 0}.account-heading p{max-width:700px;margin:0;color:var(--app-muted);font-size:13px;line-height:1.65}
@@ -164,7 +164,7 @@ body[data-page="apps-account"] [hidden]{display:none!important}.account-layout{w
     <div class="account-profile"><div class="account-avatar" id="loggedAvatar"><i class="bx bx-user"></i></div><div class="account-profile-copy"><span class="app-kicker" id="loggedRoleLabel">Akun aktif</span><h2 id="loggedName">—</h2><p id="loggedMeta">—</p></div><button id="quickPhotoButton" class="account-quick-photo" type="button" hidden><i class="bx bx-camera"></i> Foto profil</button></div>
     <nav class="account-rider-menu" id="riderAccountMenu" hidden aria-label="Menu akun penumpang">
       <section class="account-menu-group"><h3>Transaksi & lokasi</h3><div class="account-menu-card">
-        <a class="account-menu-row" href="/track"><span class="account-menu-icon"><i class="bx bx-receipt"></i></span><span class="account-menu-copy"><b>Riwayat Pesanan</b><small>Pantau status dan lihat pesanan sebelumnya</small></span><i class="bx bx-chevron-right account-menu-arrow"></i></a>
+        <a class="account-menu-row" href="/riwayat"><span class="account-menu-icon"><i class="bx bx-receipt"></i></span><span class="account-menu-copy"><b>Riwayat Pesanan</b><small>Pantau status dan lihat pesanan sebelumnya</small></span><i class="bx bx-chevron-right account-menu-arrow"></i></a>
       </div></section>
       <section class="account-menu-group"><h3>Bantuan & informasi</h3><div class="account-menu-card">
         <a class="account-menu-row" href="https://www.myanjem.my.id/about#help"><span class="account-menu-icon"><i class="bx bx-help-circle"></i></span><span class="account-menu-copy"><b>Pusat Bantuan</b><small>Temukan jawaban dan bantuan layanan</small></span><i class="bx bx-chevron-right account-menu-arrow"></i></a>
@@ -221,7 +221,7 @@ body[data-page="apps-account"] [hidden]{display:none!important}.account-layout{w
   </section>
 </main>
 <div id="appToastHost" class="app-toast-host" aria-live="polite"></div>
-<script src="/myanjem-config.js?v=7.0.18"></script><script src="/apps/myanjem-apps-api.js?v=7.0.18"></script><script defer src="/myanjem-global.js?v=7.0.18"></script>
+<script src="/myanjem-config.js?v=7.0.19"></script><script src="/apps/myanjem-apps-api.js?v=7.0.19"></script><script defer src="/myanjem-global.js?v=7.0.19"></script>
 <script>
 (()=>{'use strict';const A=window.MyAnjemApps,$=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const validRoles=['rider','driver','seller'];const storedRole=(()=>{try{return localStorage.getItem('ma2_active_role')||sessionStorage.getItem('ma2_active_role')||''}catch(_){return ''}})();const firstStoredRole=validRoles.find(r=>{try{return !!(localStorage.getItem('ma2_'+r+'_token')||sessionStorage.getItem('ma2_'+r+'_token'))}catch(_){return false}});let role=validRoles.includes(params.get('role'))?params.get('role'):(validRoles.includes(storedRole)&&firstStoredRole?storedRole:(firstStoredRole||'rider'));
 const meta={rider:['Penumpang','ma2_rider_token','ma2_rider_snapshot','/'],driver:['Driver','ma2_driver_token','ma2_driver_snapshot','/driver'],seller:['Listing MyBakul','ma2_seller_token','ma2_seller_snapshot','/mybakul/listing']};let currentAccount=null;

@@ -1,6 +1,39 @@
 {
   "redirects": [
     {
+      "source": "/toko",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "https://apps.myanjem.my.id/toko",
+      "permanent": true
+    },
+    {
+      "source": "/tanya",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "https://apps.myanjem.my.id/tanya",
+      "permanent": true
+    },
+    {
+      "source": "/riwayat",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "https://apps.myanjem.my.id/riwayat",
+      "permanent": true
+    },
+    {
       "source": "/apps/mybakul-admin.html",
       "has": [
         {
@@ -217,7 +250,7 @@
           "value": "www\\.myanjem\\.my\\.id"
         }
       ],
-      "destination": "https://apps.myanjem.my.id/?tab=track",
+      "destination": "https://apps.myanjem.my.id/riwayat",
       "permanent": true
     },
     {
@@ -306,6 +339,26 @@
   ],
   "rewrites": [
     {
+      "source": "/toko",
+      "has": [
+        {
+          "type": "host",
+          "value": "apps\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "/apps/toko.html"
+    },
+    {
+      "source": "/riwayat",
+      "has": [
+        {
+          "type": "host",
+          "value": "apps\\.myanjem\\.my\\.id"
+        }
+      ],
+      "destination": "/apps/riwayat.html"
+    },
+    {
       "source": "/mybakul/admin",
       "has": [
         {
@@ -343,7 +396,7 @@
           "value": "apps\\.myanjem\\.my\\.id"
         }
       ],
-      "destination": "/apps/index.html?tab=track"
+      "destination": "/apps/riwayat.html"
     },
     {
       "source": "/tanya",
@@ -353,7 +406,7 @@
           "value": "apps\\.myanjem\\.my\\.id"
         }
       ],
-      "destination": "/apps/index.html?tab=tanya"
+      "destination": "/apps/tanya.html"
     },
     {
       "source": "/bantuan",
@@ -536,6 +589,18 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/apps/riwayat",
+      "destination": "/apps/riwayat.html"
+    },
+    {
+      "source": "/apps/tanya",
+      "destination": "/apps/tanya.html"
+    },
+    {
+      "source": "/apps/toko",
+      "destination": "/apps/toko.html"
     }
   ]
 }

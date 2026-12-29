@@ -105,11 +105,11 @@
         <div class="container header-inner">
           <a class="brand" href="${escapeAttribute(appHref('/'))}" aria-label="MyAnjem Apps"><span class="brand-mark"><img src="${escapeAttribute(logoSource)}" alt="MyAnjem"></span></a>
           <nav class="ma-desktop-nav ma-app-desktop-nav" aria-label="Layanan MyAnjem">
-            <a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/?tab=tanya'))}">Tanya</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a>
+            <a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/riwayat'))}">Riwayat</a><a href="${escapeAttribute(appHref('/tanya'))}">Tanya</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a>
           </nav>
           <div class="ma-mobile-header-actions"><a class="ma-mobile-header-account ma-app-shell-account" data-ma-app-shell-account href="${escapeAttribute(appHref('/account'))}" aria-label="Akun MyAnjem" title="Akun MyAnjem"><i class="bx bx-user" aria-hidden="true"></i></a><button class="ma-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="maMobileMenu" data-ma-menu-toggle><span></span><span></span><span></span></button></div>
         </div>
-        <nav class="ma-mobile-menu" id="maMobileMenu" aria-label="Menu layanan" hidden><a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Portal Listing</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a></nav>`;
+        <nav class="ma-mobile-menu" id="maMobileMenu" aria-label="Menu layanan" hidden><a href="${escapeAttribute(appHref('/'))}">Beranda Apps</a><a href="${escapeAttribute(appHref('/myride'))}">MyRide</a><a href="${escapeAttribute(appHref('/mycar'))}">MyCar</a><a href="${escapeAttribute(appHref('/mybakul'))}">MyBakul</a><a href="${escapeAttribute(appHref('/mybakul/listing'))}">Portal Listing</a><a href="${escapeAttribute(appHref('/riwayat'))}">Riwayat</a><a href="${escapeAttribute(appHref('/tanya'))}">Tanya</a><a href="${escapeAttribute(appHref('/account'))}">Akun</a></nav>`;
       const toggle = header.querySelector('[data-ma-menu-toggle]');
       const menu = header.querySelector('#maMobileMenu');
       const setMenu = open => { if (!toggle || !menu) return; menu.hidden = !open; toggle.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
@@ -180,15 +180,15 @@
     if (!nav) { nav = document.createElement('nav'); nav.className = 'mobile-bottom'; }
     const items = [
       {key:'home', href:appHref('/'), icon:'bx-home-alt-2', label:'Beranda'},
-      {key:'track', href:appHref('/track'), icon:'bx-history', label:'Riwayat'},
-      {key:'tanya', href:appHref('/?tab=tanya'), icon:'bx-message-rounded-dots', label:'Tanya'},
+      {key:'track', href:appHref('/riwayat'), icon:'bx-history', label:'Riwayat'},
+      {key:'tanya', href:appHref('/tanya'), icon:'bx-message-rounded-dots', label:'Tanya'},
       {key:'help', href:'https://www.myanjem.my.id/about#help', icon:'bx-help-circle', label:'Bantuan'},
       {key:'account', href:appHref('/account'), icon:'bx-user-circle', label:'Akun'}
     ];
     const path = location.pathname.replace(/\/$/, '') || '/';
     const tab = new URLSearchParams(location.search).get('tab') || '';
     const active = (path === '/' || path === '/apps' || path === '/home' || path === '/myanjem/apps') ? (tab === 'track' ? 'track' : tab === 'tanya' ? 'tanya' : tab === 'bantuan' ? 'help' : 'home')
-      : path === '/track' ? 'track' : path === '/tanya' ? 'tanya' : path === '/bantuan' ? 'help' : path === '/account' || path === '/apps/account' || path === '/myanjem/apps/account' ? 'account' : path === '/mybakul/listing' || path === '/mybakul/admin' ? 'account' : path === '/mybakul' || path === '/myride' || path === '/mycar' ? 'home' : ''; 
+      : (path === '/track' || path === '/riwayat') ? 'track' : path === '/tanya' ? 'tanya' : path === '/bantuan' ? 'help' : path === '/account' || path === '/apps/account' || path === '/myanjem/apps/account' ? 'account' : path === '/mybakul/listing' || path === '/mybakul/admin' ? 'account' : path === '/mybakul' || path === '/myride' || path === '/mycar' || path === '/toko' ? 'home' : ''; 
     nav.setAttribute('aria-label', 'Navigasi MyAnjem Apps');
     nav.innerHTML = items.map(item => `<a data-nav="${item.key}" class="${item.key === 'tanya' ? 'nav-tanya ' : ''}${active === item.key ? 'active' : ''}" href="${item.href}"${active === item.key ? ' aria-current="page"' : ''}><i class="bx ${item.icon}" aria-hidden="true"></i><span>${item.label}</span></a>`).join('');
     const footer = document.querySelector('footer.site-footer, footer');
