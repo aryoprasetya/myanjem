@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <link rel="icon" type="image/png" href="/logo.png.png?v=1.0.0"><link rel="shortcut icon" type="image/png" href="/logo.png.png?v=1.0.0">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e83e8c"><meta name="description" content="Lihat jumlah dan perkiraan jarak mitra driver MyAnjem di sekitar lokasi Anda.">
+  <link rel="canonical" href="https://apps.myanjem.my.id/driver-terdekat"><link rel="manifest" href="/apps/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="/apps/apps.css?v=1.0.0-r8"><link rel="stylesheet" href="/myanjem-consistency.css?v=1.0.0-r8">
+  <title>Driver Terdekat · MyAnjem</title>
+  <style>
+    .nearby-page{max-width:850px;margin:0 auto;padding-bottom:35px}
+    .nearby-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #f0dce7;border-radius:19px;background:linear-gradient(125deg,#fff4f9 0%,#fff 70%);box-shadow:0 8px 22px rgba(55,31,45,.045)}
+    .nearby-kicker{display:inline-flex;align-items:center;gap:6px;color:#bd3976;font-size:10px;font-weight:1000;letter-spacing:.8px}
+    .nearby-hero h1{margin:8px 0 7px;color:#302832;font-size:clamp(24px,4vw,32px);line-height:1.15;letter-spacing:-.8px}
+    .nearby-hero p{max-width:620px;margin:0;color:#817681;font-size:13px;line-height:1.65}
+    .nearby-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+    .nearby-stat{padding:14px;border:1px solid #eee8ed;border-radius:14px;background:#fff;box-shadow:0 3px 11px rgba(40,25,36,.025)}
+    .nearby-stat small{display:block;color:#8a808a;font-size:10px;font-weight:800}
+    .nearby-stat b{display:block;margin-top:5px;color:#342d36;font-size:23px;font-weight:1000;line-height:1.1}
+    .nearby-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .nearby-controls .field{flex:1 1 170px;min-width:0;margin:0}
+    .nearby-controls .field label{display:block;margin-bottom:5px;color:#6d626d;font-size:11px;font-weight:900}
+    .nearby-controls select{width:100%;min-height:43px;padding:9px 11px;border:1px solid #e9e3e9;border-radius:11px;background:#fff;color:#37303a;font:700 12px Nunito,Arial,sans-serif}
+    .nearby-location-btn{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:0;border-radius:11px;background:#c92d75;color:white;font:900 12px Nunito,Arial,sans-serif;cursor:pointer}
+    .nearby-location-btn:disabled{opacity:.65;cursor:wait}
+    .nearby-privacy{display:flex;align-items:flex-start;gap:10px;margin:13px 0;padding:13px;border:1px solid #dcecdf;border-radius:13px;background:#f5fbf6;color:#536d59;font-size:11px;line-height:1.6}
+    .nearby-privacy i{flex:0 0 auto;margin-top:1px;color:#31864a;font-size:19px}
+    .nearby-list{display:grid;gap:9px;margin-top:12px}
+    .nearby-driver-card{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #eee8ed;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(40,25,36,.025)}
+    .nearby-driver-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#fff0f6;color:#c92d75;font-size:23px}
+    .nearby-driver-copy{flex:1;min-width:0}.nearby-driver-copy b{display:block;color:#342d36;font-size:13px;font-weight:1000}.nearby-driver-copy small{display:block;margin-top:3px;color:#8b818c;font-size:10px}
+    .nearby-driver-side{display:grid;justify-items:end;align-content:center;gap:7px;flex:0 0 auto;min-width:124px}.nearby-distance{color:#bd3976;font-size:11px;font-weight:1000;letter-spacing:.1px}
+    .nearby-status{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:29px;max-width:100%;padding:6px 10px;border:1px solid #d9eddf;border-radius:9px;background:linear-gradient(180deg,#f4fbf6 0%,#eaf6ee 100%);color:#237744;font-size:10px;font-weight:900;line-height:1.2;text-align:center;white-space:nowrap;box-shadow:0 2px 5px rgba(35,119,68,.045)}
+    .nearby-status i{flex:0 0 auto;font-size:13px;line-height:1}
+    .nearby-status.busy{border-color:#f2e2c8;background:linear-gradient(180deg,#fff9ef 0%,#fff2df 100%);color:#98601c;box-shadow:0 2px 5px rgba(152,96,28,.045)}
+    .nearby-empty{padding:22px 15px;border:1px dashed #e8dfe7;border-radius:14px;background:#fff;color:#867c87;text-align:center;font-size:12px;line-height:1.7}
+    .nearby-empty i{display:block;margin-bottom:5px;color:#c5b5c1;font-size:28px}
+    .nearby-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:19px}
+    .nearby-action{display:flex;align-items:center;gap:10px;min-width:0;min-height:66px;padding:11px 13px;border:1px solid #eee5eb;border-radius:14px;background:#fff;color:#332b35;text-decoration:none;box-shadow:0 4px 13px rgba(45,29,40,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .nearby-action:hover{transform:translateY(-2px);border-color:#e7b7cf;box-shadow:0 8px 19px rgba(45,29,40,.075)}
+    .nearby-action:focus-visible{outline:3px solid rgba(201,45,117,.28);outline-offset:3px}
+    .nearby-action-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:12px;background:#fff0f6;color:#c92d75;font-size:21px}
+    .nearby-action-copy{display:grid;gap:3px;min-width:0;flex:1}
+    .nearby-action-copy strong{font-size:11px;line-height:1.25;font-weight:1000}
+    .nearby-action-copy small{color:#918591;font-size:9px;line-height:1.3}
+    .nearby-action-arrow{flex:0 0 auto;color:#b79baa;font-size:17px}
+    .nearby-action.is-primary{border-color:#eac4d7;background:linear-gradient(135deg,#fff8fb 0%,#fff 100%)}
+    .nearby-action.is-primary .nearby-action-icon{background:#c92d75;color:#fff}
+    .nearby-action.is-account .nearby-action-icon{background:#f3f0f4;color:#665b68}
+    .nearby-muted{color:#928894;font-size:10px}
+    @media(max-width:700px){.nearby-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nearby-action{min-height:62px;padding:10px}.nearby-action.is-account{grid-column:1/-1}.nearby-action.is-account .nearby-action-copy{display:flex;align-items:center;justify-content:space-between;flex-direction:row}}
+    @media(max-width:560px){.nearby-hero{padding:17px;border-radius:15px}.nearby-stats{gap:7px}.nearby-stat{padding:10px;border-radius:11px}.nearby-stat b{font-size:19px}.nearby-stat small{font-size:9px}.nearby-controls{display:grid;grid-template-columns:1fr 1fr}.nearby-controls .field{grid-column:span 1}.nearby-location-btn{grid-column:1/-1;width:100%}.nearby-driver-card{align-items:center;padding:11px;gap:9px}.nearby-driver-icon{width:37px;height:37px;flex-basis:37px;font-size:20px}.nearby-driver-copy b{font-size:12px}.nearby-driver-side{min-width:104px;max-width:122px;gap:6px}.nearby-status{min-height:27px;padding:5px 7px;gap:4px;font-size:9px;white-space:normal}.nearby-status i{font-size:12px}.nearby-actions{margin-top:16px}.nearby-action-copy strong{font-size:10px}.nearby-action-copy small{font-size:8px}}
+  </style>
+</head>
+<body data-app-shell="true" data-page="driver-nearby">
+  <header class="app-header"><div class="container header-inner"><a class="brand" href="/" aria-label="MyAnjem Apps"><span class="brand-mark"><img src="/logo.png.png" alt="MyAnjem"></span></a></div></header>
+  <main class="app-wrap app-content nearby-page">
+    <section class="nearby-hero"><span class="nearby-kicker"><i class="bx bx-radar"></i> JARINGAN MITRA MYANJEM</span><h1>Driver terdekat</h1><p>Lihat jumlah mitra yang sedang aktif dan perkiraan jarak mereka dari lokasimu. Identitas serta lokasi presisi driver tidak ditampilkan.</p></section>
+    <section class="nearby-stats" aria-live="polite" aria-busy="true">
+      <div class="nearby-stat"><small>Semua mitra aktif</small><b id="nearbyTotal">—</b></div>
+      <div class="nearby-stat"><small>Siap menerima</small><b id="nearbyAvailable">—</b></div>
+      <div class="nearby-stat"><small>Driver motor · mobil</small><b id="nearbySplit">— · —</b></div>
+    </section>
+    <section class="nearby-controls" aria-label="Filter driver">
+      <div class="field"><label for="nearbyVehicle">Jenis layanan</label><select id="nearbyVehicle"><option value="">Semua layanan</option><option value="Motor">MyRide · Motor</option><option value="Mobil">MyCar · Mobil</option></select></div>
+      <div class="field"><label for="nearbyRadius">Jangkauan pencarian</label><select id="nearbyRadius"><option value="5">5 km</option><option value="10">10 km</option><option value="20" selected>20 km</option><option value="30">30 km</option></select></div>
+      <button class="nearby-location-btn" id="nearbyUseLocation" type="button"><i class="bx bx-current-location"></i> Gunakan lokasi saya</button>
+    </section>
+    <div class="nearby-privacy"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span><b>Privasi driver terlindungi.</b> Halaman ini tidak menampilkan nama asli, foto, nomor telepon, nomor kendaraan, ID, maupun titik GPS presisi. Jarak ditampilkan secara perkiraan. Lokasi perangkatmu hanya dikirim untuk menghitung jarak dan tidak disimpan oleh MyAnjem.</span></div>
+    <section aria-labelledby="nearbyListTitle"><div class="app-row" style="align-items:center;justify-content:space-between;gap:8px"><h2 id="nearbyListTitle" style="margin:0;font-size:16px">Mitra di sekitar kamu</h2><small class="nearby-muted" id="nearbyUpdated">Jumlah aktif diperbarui berkala</small></div><div class="nearby-list" id="nearbyDriverList"><div class="nearby-empty"><i class="bx bx-map-pin"></i>Aktifkan lokasi untuk melihat perkiraan jarak mitra di sekitar kamu.</div></div></section>
+    <nav class="nearby-actions" aria-label="Akses cepat">
+      <a class="nearby-action is-primary" href="/myride"><span class="nearby-action-icon"><i class="bx bx-cycling" aria-hidden="true"></i></span><span class="nearby-action-copy"><strong>Pesan MyRide</strong><small>Perjalanan motor</small></span><i class="bx bx-chevron-right nearby-action-arrow" aria-hidden="true"></i></a>
+      <a class="nearby-action is-primary" href="/mycar"><span class="nearby-action-icon"><i class="bx bx-car" aria-hidden="true"></i></span><span class="nearby-action-copy"><strong>Pesan MyCar</strong><small>Perjalanan mobil</small></span><i class="bx bx-chevron-right nearby-action-arrow" aria-hidden="true"></i></a>
+      <a class="nearby-action is-account" href="/account"><span class="nearby-action-icon"><i class="bx bx-user-circle" aria-hidden="true"></i></span><span class="nearby-action-copy"><strong>Akun Saya</strong><small>Profil dan pengaturan akun</small></span><i class="bx bx-chevron-right nearby-action-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </main>
+  <div id="appToastHost" class="app-toast-host" aria-live="polite"></div>
+  <script src="/myanjem-config.js?v=1.0.0"></script><script src="/apps/myanjem-apps-api.js?v=1.0.0-r8"></script><script defer src="/myanjem-global.js?v=1.0.0-r8"></script>
+  <script>
+  (function(){
+    'use strict';
+    const A=window.MyAnjemApps,$=id=>document.getElementById(id);
+    let lastPosition=null,refreshTimer=null,refreshing=false;
+    const vehicleParam=new URLSearchParams(location.search).get('vehicle');
+    if(['Motor','Mobil'].includes(vehicleParam))$('nearbyVehicle').value=vehicleParam;
+    function renderStats(data){
+      const online=data.onlineByVehicle||{},available=data.availableByVehicle||{};
+      $('nearbyTotal').textContent=Number(data.totalActive||0);
+      $('nearbyAvailable').textContent=Number(data.totalAvailable||0);
+      $('nearbySplit').textContent=(Number(online.Motor||0))+' · '+(Number(online.Mobil||0));
+      document.querySelector('.nearby-stats')?.setAttribute('aria-busy','false');
+    }
+    function renderList(items,hasLocation){
+      const host=$('nearbyDriverList');
+      if(!hasLocation){host.innerHTML='<div class="nearby-empty"><i class="bx bx-map-pin"></i>Tekan <b>Gunakan lokasi saya</b> untuk menghitung mitra terdekat. Jumlah driver aktif tetap dapat dilihat tanpa membagikan lokasi.</div>';return;}
+      if(!items.length){host.innerHTML='<div class="nearby-empty"><i class="bx bx-search-alt"></i>Belum ada mitra aktif dengan lokasi terbaru pada jangkauan ini. Coba perluas jangkauan atau periksa kembali beberapa saat lagi.</div>';return;}
+      host.innerHTML=items.map((driver,index)=>{
+        const isCar=driver.vehicleType==='Mobil';
+        const status=driver.available?'<span class="nearby-status" aria-label="Siap menerima pesanan"><i class="bx bx-check-circle" aria-hidden="true"></i><span>Siap menerima pesanan</span></span>':'<span class="nearby-status busy" aria-label="Sedang bertugas"><i class="bx bx-time-five" aria-hidden="true"></i><span>Sedang bertugas</span></span>';
+        const rating=Number(driver.rating)>0?'★ '+Number(driver.rating).toFixed(1):'Mitra terverifikasi';
+        return '<article class="nearby-driver-card"><span class="nearby-driver-icon"><i class="bx '+(isCar?'bx-car':'bx-cycling')+'" aria-hidden="true"></i></span><span class="nearby-driver-copy"><b>'+A.esc(driver.label||('Mitra '+(index+1)))+'</b><small>'+(isCar?'MyCar · Mobil':'MyRide · Motor')+' · '+A.esc(rating)+'</small></span><span class="nearby-driver-side"><strong class="nearby-distance">'+A.esc(driver.distanceLabel||'Jarak perkiraan')+'</strong>'+status+'</span></article>';
+      }).join('');
+    }
+    async function refreshNearby(){
+      if(refreshing)return;refreshing=true;
+      try{
+        const payload={vehicleType:$('nearbyVehicle').value,radiusKm:Number($('nearbyRadius').value)||20};
+        if(lastPosition){payload.lat=lastPosition.lat;payload.lng=lastPosition.lng;}
+        const data=await A.call('nearbyDrivers',payload);
+        renderStats(data);renderList(data.drivers||[],!!lastPosition);
+        $('nearbyUpdated').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      }catch(error){A.notify(error.message||'Data driver belum dapat dimuat.','error');}
+      finally{refreshing=false;}
+    }
+    function requestLocation(){
+      const button=$('nearbyUseLocation');
+      if(!navigator.geolocation){A.notify('Browser tidak mendukung akses lokasi.','error');return;}
+      button.disabled=true;button.innerHTML='<i class="bx bx-loader-alt bx-spin"></i> Meminta izin lokasi…';
+      navigator.geolocation.getCurrentPosition(position=>{
+        lastPosition={lat:position.coords.latitude,lng:position.coords.longitude};
+        button.disabled=false;button.innerHTML='<i class="bx bx-current-location"></i> Perbarui lokasi saya';
+        refreshNearby();
+      },error=>{
+        button.disabled=false;button.innerHTML='<i class="bx bx-current-location"></i> Gunakan lokasi saya';
+        const messages={1:'Izin lokasi ditolak. Kamu tetap dapat melihat jumlah driver aktif.',2:'Lokasi perangkat tidak tersedia. Coba lagi.',3:'Permintaan lokasi terlalu lama. Coba lagi.'};
+        A.notify(messages[error.code]||'Lokasi tidak dapat diakses.','error');
+      },{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+    }
+    $('nearbyUseLocation').addEventListener('click',requestLocation);
+    $('nearbyVehicle').addEventListener('change',refreshNearby);
+    $('nearbyRadius').addEventListener('change',refreshNearby);
+    refreshNearby();
+    refreshTimer=setInterval(()=>{if(!document.hidden)refreshNearby();},30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNearby();});
+    window.addEventListener('pagehide',()=>{if(refreshTimer)clearInterval(refreshTimer);},{once:true});
+  })();
+  </script>
+</body></html>
